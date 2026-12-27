@@ -55,9 +55,10 @@ class SmallDatabase(TestCase):
             save_tactic(db, TACTIC)
         previous = store.use(self.path)
         self.addCleanup(store.use, previous)
-        offline = mock.patch.object(source, 'download', side_effect=SourceError('network used'))
-        offline.start()
-        self.addCleanup(offline.stop)
+        for patch in (mock.patch.object(source, 'download', side_effect=SourceError('network used')),
+                      mock.patch.object(source, 'CACHE', Path(folder.name) / 'cache')):
+            patch.start()
+            self.addCleanup(patch.stop)
 
     def printed(self, module, *arguments):
         with redirect_stdout(io.StringIO()) as output:

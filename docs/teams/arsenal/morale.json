@@ -1,0 +1,214 @@
+{
+  "updated": "2026-12-27",
+  "news": [
+    {
+      "date": "2026-12-24",
+      "title": "Arteta confirmed Saka's progress but pushed back his return",
+      "source": "The Independent",
+      "url": "https://www.independent.co.uk/sport/football/arsenal-crystal-palace-bukayo-saka-injury-mikel-arteta-b3107683.html",
+      "outlets": 3,
+      "about": [
+        "Bukayo Saka"
+      ],
+      "impact": 1,
+      "why": "After two months without playing, a return that is close gives reason for optimism, although there is no exact date yet."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Tzolis's first goal and Havertz's winner against Manchester United",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4800032/key-talking-points-from-sundays-matches/",
+      "outlets": 5,
+      "about": [
+        "Christos Tzolis",
+        "Kai Havertz"
+      ],
+      "impact": 1,
+      "why": "The 3:2 win kept a six-point lead at Christmas, and the new signing finally scored for the club."
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Real Madrid scored four goals against Arsenal in one half",
+      "source": "NBC Sports",
+      "url": "https://www.nbcsports.com/soccer/news/mikel-arteta-reaction-what-did-arsenal-boss-say-after-home-loss-to-real-madrid",
+      "outlets": 4,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "After five draws in a row, the 2:4 at home sharpened questions about the defence, whose mistakes the coach also pointed out."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Saliba made his first start of the season against Brentford",
+      "source": "The Independent",
+      "url": "https://www.independent.co.uk/sport/football/william-saliba-arsenal-team-news-rice-brentford-b3095706.html",
+      "outlets": 3,
+      "about": [
+        "William Saliba"
+      ],
+      "impact": 2,
+      "why": "After a long break with a back injury the defender can compete for a regular place again."
+    },
+    {
+      "date": "2026-10-27",
+      "title": "Fleetwood knocked Arsenal out of the EFL Cup on penalties",
+      "source": "NBC Sports",
+      "url": "https://www.nbcsports.com/soccer/news/arsenal-knocked-out-of-league-cup-by-league-two-side-fleetwood-town",
+      "outlets": 5,
+      "about": [
+        "Bruno Guimarães"
+      ],
+      "impact": -2,
+      "why": "Going out to a fourth-tier club is especially painful for Guimarães, whose penalty was saved by the goalkeeper."
+    },
+    {
+      "date": "2026-10-07",
+      "title": "Arteta extended his contract to June 2030",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4729976",
+      "outlets": 4,
+      "about": [
+        "team"
+      ],
+      "impact": 2,
+      "why": "After the title the club confirmed its trust in the coach, so the players know who they will be working with."
+    },
+    {
+      "date": "2026-08-16",
+      "title": "Arsenal won the Community Shield 3:0 against Manchester City",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4688773",
+      "outlets": 4,
+      "about": [
+        "Martin Ødegaard",
+        "Riccardo Calafiori",
+        "Christos Tzolis"
+      ],
+      "impact": 2,
+      "why": "The first trophy of the season brought a goal for the captain and two assists straight away for the new signing Tzolis."
+    },
+    {
+      "date": "2026-08-08",
+      "title": "Bruno Guimarães moved from Newcastle to Arsenal",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4682480/five-reasons-why-arsenal-have-signed-guimaraes",
+      "outlets": 4,
+      "about": [
+        "Bruno Guimarães"
+      ],
+      "impact": 1,
+      "why": "The Brazilian got the chance to defend the title in a team where the coach can use him in several positions."
+    },
+    {
+      "date": "2026-05-30",
+      "title": "PSG beat Arsenal on penalties in the Champions League final",
+      "source": "UEFA",
+      "url": "https://www.uefa.com/news-media/news/02a5-20c02e59f219-15e92acdc717-1000/",
+      "outlets": 4,
+      "about": [
+        "Gabriel Magalhães",
+        "Kai Havertz"
+      ],
+      "impact": -2,
+      "why": "Arsenal led through Havertz's goal but lost the trophy when Gabriel failed to score the last penalty."
+    },
+    {
+      "date": "2026-05-19",
+      "title": "Arsenal won the Premier League for the first time in 22 years",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4662306/arsenal-win-2025-26-premier-league-title",
+      "outlets": 4,
+      "about": [
+        "David Raya",
+        "Declan Rice",
+        "Gabriel Magalhães"
+      ],
+      "impact": 2,
+      "why": "After three second places in a row the team finally won the title, and Raya won the Golden Glove for the third time running."
+    }
+  ],
+  "players": {
+    "Gabriel Magalhães": {
+      "news": 0,
+      "health": 0,
+      "why": "His role in the title-winning defence and the miss in the final send different signals. Available, but after five full matches in a row his freshness is in question."
+    },
+    "David Raya": {
+      "news": 1,
+      "health": 0,
+      "why": "A third Golden Glove in a row confirmed his contribution to the title. He has been playing without a break; there is no data on fatigue."
+    },
+    "Martin Ødegaard": {
+      "news": 1,
+      "health": 0,
+      "why": "The captain scored in the Community Shield after a season of injuries. Ready to play, but lately he has been starting all the time."
+    },
+    "Declan Rice": {
+      "news": 1,
+      "health": 0,
+      "why": "The Premier League recognised the midfielder's contribution to the title through goals and assists. Available; freshness is hard to judge given the busy schedule."
+    },
+    "Ezri Konsa": {
+      "news": 0,
+      "health": 1,
+      "why": "He called the competition with Saliba healthy. Available; he has played only half of the possible minutes in the last five matches.",
+      "url": "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta"
+    },
+    "Noni Madueke": {
+      "news": 1,
+      "health": 0,
+      "why": "Arteta noted his progress in creating chances. With Saka absent he plays regularly; his freshness is not confirmed.",
+      "url": "https://www.skysports.com/football/news/13609559/noni-madueke-has-become-a-different-player-says-mikel-arteta-as-winger-finds-new-level-of-creativity-and-efficiency"
+    },
+    "Kai Havertz": {
+      "news": 1,
+      "health": 1,
+      "why": "The winning goal against Manchester United adds confidence. Available, and rotation has given him breathers."
+    },
+    "Bruno Guimarães": {
+      "news": 0,
+      "health": 0,
+      "why": "The move to the champions and the miss in the Fleetwood shoot-out balance each other out. Available, with a heavy playing load."
+    },
+    "Riccardo Calafiori": {
+      "news": 1,
+      "health": 1,
+      "why": "He opened the scoring in the Community Shield. Available, and has lately had enough rest between starts."
+    },
+    "Ben White": {
+      "news": 1,
+      "health": 1,
+      "why": "After the win over United he said it was easy for him to get into the game with these team-mates. Available, and has had breathers through rotation.",
+      "url": "https://www.nbcsports.com/soccer/live/arsenal-vs-manchester-united-live-updates-score-goals-highlights-stats-2026-december-20"
+    },
+    "Christos Tzolis": {
+      "news": 1,
+      "health": 1,
+      "why": "After two assists in the Community Shield he finally got his first goal for Arsenal. Ready to play, alternating starts with rest."
+    },
+    "Bukayo Saka": {
+      "news": 1,
+      "health": -2,
+      "why": "Arteta is pleased with the pace of his recovery, but after the hip injury he is not yet ready to play against Palace."
+    },
+    "William Saliba": {
+      "news": 1,
+      "health": 2,
+      "why": "The coach has trusted him with a starting place again after lengthy treatment on his back. He is already back getting game time."
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": 1,
+      "why": "The club extended the contract of the coach who led the team to the title. This gives the staff time to work with the updated squad.",
+      "url": "https://www.premierleague.com/en/news/4729976"
+    },
+    "pressure": {
+      "mark": 1,
+      "why": "At Christmas the champions had a six-point cushion over Manchester City. Such a lead gives room for error even after a difficult run.",
+      "url": "https://www.premierleague.com/en/news/4800032/key-talking-points-from-sundays-matches/"
+    }
+  },
+  "conclusion": "The mood is steady. After five draws and a defeat by Real Madrid, two wins in a row have restored the team's confidence. The first goal for Arsenal matters especially to Tzolis, and the return to the starting lineup after injury to Saliba. Saka is the one most short of game time, and the coach is not rushing his return."
+}

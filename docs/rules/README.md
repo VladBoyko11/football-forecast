@@ -1,0 +1,16 @@
+# Rules
+
+| Rule | What it covers |
+|---|---|
+| [data.md](data.md) | Where to get numbers and what to do when there are none |
+| [team-docs.md](team-docs.md) | Team files, description, a new team |
+| [form.md](form.md) | Current form, home and away |
+| [lineups.md](lineups.md) | Previous, expected and official lineups, absences |
+| [ratings.md](ratings.md) | Player ratings: scale, calculation, limits |
+| [coach.md](coach.md) | Coach: career, formations, results against clubs |
+| [morale.md](morale.md) | Morale: criteria, weights, choosing 10 news stories |
+| [forecast.md](forecast.md) | User response, calculation, accuracy on past matches |
+| [character.md](character.md) | What kind of game to expect, what tempo and a deep block change |
+| [betting.md](betting.md) | Choosing the best BetKing selection, settlement rules, reading the line |
+| [language.md](language.md) | Everything stored is in English |
+| [context-editing.md](context-editing.md) | One owner per fact, links |

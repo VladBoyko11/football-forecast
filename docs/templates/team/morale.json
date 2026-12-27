@@ -1,0 +1,38 @@
+{
+  "updated": "YYYY-MM-DD",
+  "news": [
+    {
+      "date": "YYYY-MM-DD",
+      "title": "Gist of the event in up to 12 words",
+      "source": "Outlet name",
+      "url": "https://page-open-to-robots",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "Why this matters for the mood, one sentence"
+    }
+  ],
+  "players": {
+    "Name as in the command output": {
+      "news": 0,
+      "health": 0,
+      "why": "One or two sentences giving the reason for both scores",
+      "url": "https://page-the-explanation-rests-on"
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": 0,
+      "why": "Coach and dressing room, one or two sentences",
+      "url": "https://page-the-explanation-rests-on"
+    },
+    "pressure": {
+      "mark": 0,
+      "why": "Pressure and targets, one or two sentences",
+      "url": "https://page-the-explanation-rests-on"
+    }
+  },
+  "conclusion": "3–5 sentences: what the mood is, what holds it up, what weighs on it, whom it concerns, what could change it"
+}

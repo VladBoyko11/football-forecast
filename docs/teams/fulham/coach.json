@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-27",
+  "coach": "Álvaro Arbeloa",
+  "coach_id": "58906",
+  "career": [
+    {
+      "club": "Real Madrid Castilla",
+      "team_id": null,
+      "from": "2025-05-28",
+      "to": "2026-01-11",
+      "role": "reserve team coach",
+      "formation": "4-3-3, 4-2-3-1",
+      "summary": "After several years in Real's academy he ran their reserve team for half a season, and from there moved up to the first team in January.",
+      "url": "https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/"
+    },
+    {
+      "club": "Real Madrid",
+      "team_id": "186",
+      "from": "2026-01-12",
+      "to": "2026-05-23",
+      "role": "head coach",
+      "formation": "4-4-2, 4-3-3",
+      "summary": "Replaced Xabi Alonso mid-season, finished second in La Liga, reached the Champions League quarter-final, won no trophies and left in the summer.",
+      "url": "https://www.foxsports.com/stories/soccer/alvaro-arbeloa-real-madrid-jose-mourinho"
+    },
+    {
+      "club": "Fulham",
+      "team_id": "54",
+      "from": "2026-07-07",
+      "to": null,
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Came in on a three-year deal after Marco Silva. In his first season the side are on the edge of the relegation zone and have gone nine rounds in a row without a win.",
+      "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627"
+    }
+  ],
+  "style": [
+    {
+      "text": "In the summer he drilled attacks down the flanks: the full-backs, above all the left one, constantly pushed forward to create a two against one or three against two there.",
+      "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627"
+    },
+    {
+      "text": "At Castilla he wanted a high press immediately after losing the ball. Against stronger opponents he more often drops into a mid block, and into a low one to hold on to a score.",
+      "url": "https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/"
+    },
+    {
+      "text": "At Fulham he says that his side feel better when they control the ball and worse in an open game. They can press aggressively, but sometimes have to drop deeper.",
+      "url": "https://www.skysports.com/football/news/13605752/alvaro-arbeloa-exclusive-fulham-head-coach-on-early-mistakes-seeing-out-games-and-getting-the-best-from-gonzalo-garcia"
+    },
+    {
+      "text": "He rarely changes formation during a match. Instead he changes players' roles and the height of the defence, and adapts the system to those available.",
+      "url": "https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/"
+    },
+    {
+      "text": "He names the weak points himself: second balls, duels, set pieces, long throws and the first 15 minutes. Because of them Brentford settled the match with two early goals.",
+      "url": "https://www.premierleague.com/en/news/4791800/post-brentford-press-conference"
+    }
+  ],
+  "conclusion": "Arbeloa has no single formation across his career: at Castilla [the base was 4-3-3](https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/), at Real in the Champions League [4-4-2, six matches out of eight](coach.md#by-club), and [an analysis of the game against Manchester City](https://totalfootballanalysis.com/match-analysis/manchester-city-real-madrid-ucl-2025-2026-tactical-analysis-tactics) confirms this. At Fulham he kept the club's usual [4-2-3-1, 17 matches out of 20](tactics.md#team-formations), but in the last two rounds he went with [3-4-2-1 and 4-3-3](lineups.md#all-lineups-this-season) and lost 0:3 and 0:4, although with 4-3-3 in November he drew 1:1 at Manchester City. The [3-4-2-1 formation is awkward for him, four defeats in four matches](coach.md#against-opposing-formations), while away his Fulham are sturdier: [three defeats in ten matches against six at home](coach.md#current-coach). The goal difference in his Premier League matches is [worse than expected of a club of this strength](coach.md#current-coach), by 0.55 per match with a standard error of 0.41, so this may partly be chance. Expect 4-2-3-1; the attacks down the flanks that he drilled in the summer are less visible during the season: [12.5 crosses per match, 15th place](tactics.md#style-of-play)."
+}

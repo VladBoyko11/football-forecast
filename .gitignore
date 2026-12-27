@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.key
+*.pem
+*.log
+.cache/
+_bmad/render/
+_bmad/custom/*.user.toml
+
+data/

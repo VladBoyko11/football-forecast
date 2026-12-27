@@ -1,0 +1,232 @@
+{
+  "updated": "2026-12-27",
+  "news": [
+    {
+      "date": "2026-12-26",
+      "title": "Egan equalised in the game against Liverpool, no home defeats",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/egan-lauds-hulls-band-of-brothers-after-liverpool-draw-2026-12-26",
+      "outlets": 5,
+      "about": [
+        "John Egan",
+        "Sorba Thomas"
+      ],
+      "impact": 1,
+      "why": "A point against the league's fourth-placed side without the top scorer keeps up belief in the home run."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "McBurnie out for three to four weeks with a hip injury",
+      "source": "Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/news/no-christmas-cheer-for-hull-as-mcburnie-injury-details-emerge-after-spurs-heroics_611256.html",
+      "outlets": 6,
+      "about": [
+        "Oliver McBurnie"
+      ],
+      "impact": -2,
+      "why": "The side lost their top scorer during the busiest stretch of the season, just when he was scoring almost every round."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "A 2:0 win over Tottenham lifted the newcomers to sixth place",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/hull-city-vs-tottenham-hotspur/report/559589",
+      "outlets": 9,
+      "about": [
+        "Oliver McBurnie",
+        "Konstantinos Tzolakis"
+      ],
+      "impact": 2,
+      "why": "Five rounds unbeaten and 24 points after 15 matches — the best start by a Premier League newcomer in twenty years."
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Iroegbunam out for about three months with a hamstring injury",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4771610/predicted-line-ups-for-premier-league-teams-in-matchweek-12",
+      "outlets": 5,
+      "about": [
+        "Tim Iroegbunam"
+      ],
+      "impact": -1,
+      "why": "Jakirović called it a big blow, because midfield was already short of fit players."
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Draw with Ipswich extended the winless run to seven rounds",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/hull-city-vs-ipswich-town/report/559529",
+      "outlets": 8,
+      "about": [
+        "Tim Iroegbunam",
+        "Oliver McBurnie"
+      ],
+      "impact": -1,
+      "why": "The side again lost a lead, and the fine start to the season began to be forgotten."
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Jakirović signed a new two-year contract",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-au/football/premier-league/articles/hull-city-boss-jakirovic-signs-new-contract-2026-09-04",
+      "outlets": 6,
+      "about": [
+        "team"
+      ],
+      "impact": 2,
+      "why": "The club tied down the coach who took it into the Premier League, and removed the question of his future."
+    },
+    {
+      "date": "2026-09-03",
+      "title": "Egan extended his contract by two years",
+      "source": "Irish Examiner",
+      "url": "https://www.irishexaminer.com/sport/soccer/arid-41906545.html",
+      "outlets": 4,
+      "about": [
+        "John Egan"
+      ],
+      "impact": 1,
+      "why": "The experienced defender remained a pillar of the defence, although in the summer the club bought many new players."
+    },
+    {
+      "date": "2026-08-22",
+      "title": "Newcomers beat Manchester United 2:0 in the first round",
+      "source": "NBC Sports",
+      "url": "https://www.nbcsports.com/soccer/news/manchester-united-shocked-by-newly-promoted-hull-city-on-opening-day",
+      "outlets": 12,
+      "about": [
+        "Semi Ajayi",
+        "Nobel Mendy",
+        "Regan Slater"
+      ],
+      "impact": 2,
+      "why": "A side tipped to finish last saw at once that their plan works in the Premier League too."
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Tzolakis moved from Olympiacos for what was then a record fee",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/hull-sign-goalkeeper-tzolakis-for-club-record-fee-2026-08-05",
+      "outlets": 6,
+      "about": [
+        "Konstantinos Tzolakis"
+      ],
+      "impact": 1,
+      "why": "The goalkeeper's five-year contract showed that the owner is prepared to invest in survival."
+    },
+    {
+      "date": "2026-05-23",
+      "title": "A McBurnie goal in the 95th minute returned Hull City to the Premier League",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11095/13545408/hull-promoted-to-the-premier-league-oli-mcburnie-says-it-was-written-for-me-to-score-the-play-off-final-winner-at-wembley",
+      "outlets": 11,
+      "about": [
+        "Oliver McBurnie"
+      ],
+      "impact": 2,
+      "why": "Victory over Middlesbrough in the play-off final returned the club to the top flight for the first time since 2017."
+    }
+  ],
+  "players": {
+    "Konstantinos Tzolakis": {
+      "news": 1,
+      "health": 0,
+      "why": "Football365 picked him in its team of the season, as he has the most saves in the league. Available, has not missed a single Premier League minute.",
+      "url": "https://www.football365.com/news/premier-league-team-of-the-season-so-far-2026-27"
+    },
+    "Regan Slater": {
+      "news": 1,
+      "health": 0,
+      "why": "In London against Crystal Palace he provided an assist from a corner and scored himself. Available, but plays with almost no rest.",
+      "url": "https://www.premierleague.com/en/news/4771127/report"
+    },
+    "Semi Ajayi": {
+      "news": 0,
+      "health": 0,
+      "why": "Scored the first goal of the season against Manchester United, and there is no recent news about him. Available, has played the last five matches without being substituted."
+    },
+    "John Egan": {
+      "news": 2,
+      "health": 0,
+      "why": "A new contract and a goal against Liverpool, his first in the Premier League since 2020. Available."
+    },
+    "Oliver McBurnie": {
+      "news": 1,
+      "health": -2,
+      "why": "Seven Premier League goals made him the hero of the season. Because of a hip injury he is expected no earlier than mid-January, although the first reports spoke of three to four weeks.",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-liverpool-prediction-team-news-lineups_611771.html"
+    },
+    "Mohamed Belloumi": {
+      "news": 1,
+      "health": -1,
+      "why": "According to Goal, Arsenal are monitoring him, while he himself is focused on Hull City. In December Sports Mole wrote of minor Achilles and calf problems.",
+      "url": "https://www.goal.com/en/news/the-big-dream-arsenal-monitoring-son-of-algeria-legend/blt8ecae15cfccf748d"
+    },
+    "Nobel Mendy": {
+      "news": 0,
+      "health": -1,
+      "why": "No recent news apart from medical. In the autumn he had concussion and groin and knee injuries, and is now doubtful with his hip.",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/news/hull-dealt-fresh-gbp21m-injury-problem-before-brighton-clash_609225.html"
+    },
+    "Lewie Coyle": {
+      "news": 0,
+      "health": -1,
+      "why": "No news apart from health. The captain missed Liverpool because of the concussion protocol.",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-vs-liverpool-injury-suspension-lists-predicted-xis_611774.html"
+    },
+    "Ryan Giles": {
+      "news": 0,
+      "health": -1,
+      "why": "No news apart from health. The calf has troubled him since mid-December, and he missed the last two matches.",
+      "url": "https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day"
+    },
+    "Matt Crooks": {
+      "news": 0,
+      "health": 0,
+      "why": "Celebrated a goal against Tottenham that was credited to the goalkeeper, but has the most yellow cards in the Premier League and could get a two-match suspension. Available.",
+      "url": "https://www.sportsmole.co.uk/football/chelsea/feature/which-premier-league-players-are-at-risk-of-yellow-card-suspension_611659.html"
+    },
+    "Lucas Gourna-Douath": {
+      "news": 1,
+      "health": 0,
+      "why": "In early December scored for the club for the first time and secured a starting place. No injuries, but will miss Leeds through suspension.",
+      "url": "https://www.skysports.com/football/bournemouth-vs-hull-city/report/559575"
+    },
+    "Joe Gelhardt": {
+      "news": 0,
+      "health": 0,
+      "why": "No news about his relationship with the club. In December returned from a hip injury, but is hardly playing yet.",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/mcburnie-returns-in-double-change-predicted-hull-xi-vs-tottenham_611077.html"
+    },
+    "Matt Targett": {
+      "news": 0,
+      "health": -2,
+      "why": "No news apart from health. Has not played since September because of his ankle, and recovery is going more slowly than expected.",
+      "url": "https://www.livescore.com/en/news/football/premier-league/man-city-vs-hull-city-injury-updates-tigers-dealt-a-major-injury-blow-man-city-square/"
+    },
+    "Tim Iroegbunam": {
+      "news": 0,
+      "health": -2,
+      "why": "Jakirović called him very important to the side. After hamstring surgery he will not play until about March.",
+      "url": "https://www.cpfc.co.uk/news/match-previews/the-opposite-view-hulls-jakirovic-on-franks-priniciples-of-play/"
+    },
+    "Sorba Thomas": {
+      "news": 1,
+      "health": 0,
+      "why": "His delivery produced the goal against Liverpool. Available, has started the last five matches."
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": 2,
+      "why": "Egan calls the team a brotherhood, and Jakirović explains the results by unity. The coach's new contract backs this up, and there are no signs of conflict in the news.",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/jakirovic-togetherness-letting-hull-punch-above-their-weight-2026-12-15"
+    },
+    "pressure": {
+      "mark": 1,
+      "why": "The aim is to stay in the Premier League, and eighth place is well ahead of it. According to TEAMtalk, the owner is already thinking about European competitions, but McBurnie himself plays down such talk.",
+      "url": "https://www.goal.com/en-us/news/oli-mcburnie-plays-down-top-four-talk-hull-city-sixth-premier-league/bltf52d255d7e3125e5"
+    }
+  },
+  "conclusion": "Morale is good: a side tipped for relegation are eighth after 17 rounds and have not yet lost at home. They are held up by unity, trust in Jakirović with his new contract and the December wins over Bournemouth and Tottenham. Injuries weigh on them: McBurnie is out, by the more recent estimate, until at least mid-January, Iroegbunam until about March, and there is a shortage of full-backs. The one in the best shape is Egan, with a new contract and a goal against Liverpool; it is hardest for Targett, who has not played since September. The matches against Leeds, Sunderland and Nottingham Forest and the January transfer window could change the mood."
+}

@@ -1,0 +1,120 @@
+{
+  "updated": "2026-12-27",
+  "coach": "Roberto De Zerbi",
+  "coach_id": "47376",
+  "career": [
+    {
+      "club": "Darfo Boario",
+      "team_id": null,
+      "from": "2013-11-19",
+      "to": "2014-06-30",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "First coaching job: 5 wins in 22 matches. The source does not explain why he left.",
+      "url": "https://en.wikipedia.org/wiki/Roberto_De_Zerbi"
+    },
+    {
+      "club": "Foggia",
+      "team_id": null,
+      "from": "2014-07-01",
+      "to": "2016-08-14",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Won the Coppa Italia for Serie C clubs and only just missed out on promotion.",
+      "url": "https://www.skysports.com/football/news/12701756/what-will-de-zerbi-bring-to-brighton"
+    },
+    {
+      "club": "Palermo",
+      "team_id": null,
+      "from": "2016-09-06",
+      "to": "2016-11-30",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "His first experience in Serie A lasted less than three months: he was sacked after a poor start.",
+      "url": "https://www.skysports.com/football/news/12701756/what-will-de-zerbi-bring-to-brighton"
+    },
+    {
+      "club": "Benevento",
+      "team_id": null,
+      "from": "2017-10-23",
+      "to": "2018-06-30",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Took over the Serie A newcomers mid-season. The team was relegated, but its football was praised.",
+      "url": "https://www.skysports.com/football/news/12701756/what-will-de-zerbi-bring-to-brighton"
+    },
+    {
+      "club": "Sassuolo",
+      "team_id": null,
+      "from": "2018-07-01",
+      "to": "2021-05-24",
+      "role": "head coach",
+      "formation": "4-2-3-1, 4-3-3",
+      "summary": "After finishing 11th, he finished eighth in Serie A twice in a row. Left after three seasons.",
+      "url": "https://learning.coachesvoice.com/cv/roberto-de-zerbi-brighton-shakhtar-sassuolo-tactics/"
+    },
+    {
+      "club": "Shakhtar",
+      "team_id": "455",
+      "from": "2021-05-25",
+      "to": "2022-07-11",
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Won the Ukrainian Super Cup and was top of the league when the war stopped him.",
+      "url": "https://www.skysports.com/football/news/12701756/what-will-de-zerbi-bring-to-brighton"
+    },
+    {
+      "club": "Brighton",
+      "team_id": "36",
+      "from": "2022-09-18",
+      "to": "2024-05-19",
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Took the club to sixth place and its first European season, then finished 11th. They parted by mutual agreement.",
+      "url": "https://www.premierleague.com/en/news/2975168"
+    },
+    {
+      "club": "Marseille",
+      "team_id": "144",
+      "from": "2024-07-01",
+      "to": "2026-02-11",
+      "role": "head coach",
+      "formation": "4-2-3-1, 3-4-2-1",
+      "summary": "In his first season finished second in Ligue 1. Left by mutual agreement after a 0:5 defeat by PSG.",
+      "url": "https://www.goal.com/en-us/lists/roberto-de-zerbi-demands-marseille-board-what-he-wants-to-stay-as-manager/bltecdb17d0c1d8a49d"
+    },
+    {
+      "club": "Tottenham Hotspur",
+      "team_id": "6",
+      "from": "2026-03-31",
+      "to": null,
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Saved the club from relegation in the final round. Started the new Premier League season without a win, and put things right in October.",
+      "url": "https://www.goal.com/en-us/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01"
+    }
+  ],
+  "style": [
+    {
+      "text": "From the goalkeeper the team plays short and deliberately draws the press onto itself. Tonali and Fernandes stand right in front of the centre-backs, and the ball looks for Maddison behind the opponents' backs.",
+      "url": "https://www.goal.com/en-us/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01"
+    },
+    {
+      "text": "Without the ball the team usually presses high, with a high defensive line. The trigger for the wingers is a pass to a full-back standing with his back to the pitch.",
+      "url": "https://www.goal.com/en-us/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01"
+    },
+    {
+      "text": "The width comes from the full-backs by the touchlines and high-positioned wingers. In attack there are often five up front, swapping places.",
+      "url": "https://learning.coachesvoice.com/cv/roberto-de-zerbi-brighton-shakhtar-sassuolo-tactics/"
+    },
+    {
+      "text": "When behind, he does not wait for the closing stages. Against Fulham he made three substitutions at half-time: Bergvall was to speed up the game, Kudus to add another attacking player.",
+      "url": "https://www.goal.com/en-gb/news/roberto-de-zerbi-tottenham-arsenal-north-london-derby-courage/blt7b95e6526fb2a07e"
+    },
+    {
+      "text": "Against a stronger opponent he may give up the ball. Against Arsenal the team dropped into a compact 4-4-2 block and hardly pressed. He did the same with Marseille against PSG.",
+      "url": "https://www.fourfourtwo.com/competition/how-roberto-de-zerbis-secret-marseille-blueprint-stunned-arsenal-and-left-mikel-arteta-with-no-answer"
+    }
+  ],
+  "conclusion": "The main formation of his [career in the data](coach.md#formations) is 4-2-3-1: 98 matches, 76%. At Tottenham the share is even higher, [21 of 26](coach.md#formations), because the team is used to building attacks through two holding midfielders. The data and the published reports agree here; only at Marseille did he switch to three centre-backs because of injuries to defenders. The comfortable opponents are [Bournemouth, 4 wins in 5 matches, and Crystal Palace, 3-2-0](coach.md#against-premier-league-clubs). He has not beaten Fulham in 4 matches, nor Manchester City in 4. With Tottenham he takes [1.77 points per match at home, 1.08 away](coach.md#current-coach). Expect long spells of possession and a high press, but against the strongest sides a possible retreat into a compact block."
+}

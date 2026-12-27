@@ -1,0 +1,212 @@
+{
+  "updated": "2026-12-27",
+  "news": [
+    {
+      "date": "2026-12-26",
+      "title": "Everton lost 0:2 to Sunderland, the stadium booed the side",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/everton-vs-sunderland/report/559607",
+      "outlets": 6,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "Seven rounds without a win and three defeats in a row: the fans' patience is running out, and the coach himself admitted that the booing after the first half was deserved."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Moyes criticised Barry and the side's desire after the defeat by Forest",
+      "source": "LiveScore",
+      "url": "https://www.livescore.com/en/news/football/premier-league/i-wanted-him-to-act-like-a-6ft-4in-centre-forward-david-moyes-slams-thierno-barry-and-blasts-evertons-lack-of-desire-after-forest-loss-goal/",
+      "outlets": 5,
+      "about": [
+        "Thierno Barry",
+        "Harrison Armstrong"
+      ],
+      "impact": -1,
+      "why": "A public rebuke of the only genuine striker puts pressure on the side, although the coach later said that all was well with Barry."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Everton thrashed Fleetwood and reached the EFL Cup semi-final",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/fleetwood-vs-everton/report/579049",
+      "outlets": 8,
+      "about": [
+        "Thierno Barry",
+        "James Tarkowski",
+        "Tyrique George"
+      ],
+      "impact": 2,
+      "why": "It is the club's first semi-final since 2015/16 and the main hope of the season, with two matches against Manchester City ahead."
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Brentford thrashed Everton 4:0, Tarkowski sent off",
+      "source": "Irish Examiner",
+      "url": "https://www.irishexaminer.com/sport/soccer/arid-41941629.html",
+      "outlets": 10,
+      "about": [
+        "James Tarkowski"
+      ],
+      "impact": -2,
+      "why": "The heavy defeat ended a good run, and the captain received a three-match suspension. The side have not won in the Premier League since that evening."
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Grealish apologised to the fans after a breach of discipline",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/jack-grealish-apologizes-after-controversial-everton-suspension-2026-11-13",
+      "outlets": 12,
+      "about": [
+        "Jack Grealish"
+      ],
+      "impact": -1,
+      "why": "The club suspended one of its most talented players for several matches, and without him the side happened to keep winning."
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Victory at Newcastle lifted Everton to seventh place",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/newcastle-united-vs-everton/report/559532",
+      "outlets": 9,
+      "about": [
+        "Thierno Barry",
+        "Kiernan Dewsbury-Hall"
+      ],
+      "impact": 1,
+      "why": "A second win over Newcastle in five days showed what the side can do when they feel confident."
+    },
+    {
+      "date": "2026-10-09",
+      "title": "The owners put Everton up for sale",
+      "source": "Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/everton/news/moyes-sympathises-with-everton-fans-after-surprise-ownership-decision_606572.html",
+      "outlets": 10,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "It is unknown who will run the club and whether there will be money in January, and Moyes's contract expires in the summer."
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Ndiaye moved to Manchester City on the last day of the window",
+      "source": "theScore",
+      "url": "https://www.thescore.com/news/3589755/ndiaye-has-chance-of-a-lifetime-after-joining-man-city-for-reported-%C2%A3-65-m",
+      "outlets": 12,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "The club sold one of its most dangerous players and did not sign a new striker: Balogun's move from Monaco collapsed."
+    },
+    {
+      "date": "2026-08-30",
+      "title": "After a fan protest Everton refused to sell Armstrong",
+      "source": "TEAMtalk",
+      "url": "https://www.teamtalk.com/news/everton-call-off-harrison-armstrong-nottingham-forest-move-after-fan-backlash",
+      "outlets": 6,
+      "about": [
+        "Harrison Armstrong"
+      ],
+      "impact": 1,
+      "why": "The young midfielder saw that the fans were fully behind him, and stayed with the side."
+    },
+    {
+      "date": "2026-05-24",
+      "title": "Everton finished the season with seven matches without a win",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/tottenham-1-0-everton-palhinha-bundles-home-to-ensure-safety-2026-05-24",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "In the spring the side were fighting for Europe but finished 13th, and the current run recalls that same slump."
+    }
+  ],
+  "players": {
+    "Jordan Pickford": {
+      "news": 0,
+      "health": 0,
+      "why": "No major news, his contract runs to 2029. Available, has played every minute of the season.",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/pickford-targeting-european-places-with-everton-after-contract-extension-2025-10-16"
+    },
+    "Kiernan Dewsbury-Hall": {
+      "news": 1,
+      "health": 0,
+      "why": "England head coach Tuchel said that he is very close to a first call-up. Available, has started every match of the season.",
+      "url": "https://www.sportsmole.co.uk/football/england/news/tuchel-makes-feelings-clear-on-dewsbury-hall-after-england-omission_608603.html"
+    },
+    "Vitalii Mykolenko": {
+      "news": 1,
+      "health": 0,
+      "why": "In June signed a new contract to summer 2029. Available, but there is almost no replacement on the left.",
+      "url": "https://www.premierleague.com/en/news/4673841/mykolenko-signs-new-everton-deal"
+    },
+    "Thierno Barry": {
+      "news": 0,
+      "health": 0,
+      "why": "Took the side into the EFL Cup semi-final with two goals, and three days later received a public rebuke from the coach. Available, although in mid-December he had an ankle problem."
+    },
+    "James Garner": {
+      "news": 1,
+      "health": 0,
+      "why": "In January signed a contract to summer 2030. Has served a suspension for five yellow cards, available.",
+      "url": "https://www.premierleague.com/en/news/4567764/garner-signs-long-term-everton-contract"
+    },
+    "James Tarkowski": {
+      "news": 0,
+      "health": 0,
+      "why": "A red card at Brentford cost him three matches, but on his return he opened the scoring in the EFL Cup quarter-final. No injuries."
+    },
+    "Jarrad Branthwaite": {
+      "news": 0,
+      "health": 1,
+      "why": "Manchester United are reportedly interested in him, but Everton do not want to sell. After last year's hip injuries his workload is no longer limited.",
+      "url": "https://www.livescore.com/en/news/football/premier-league/everton-midfielder-set-for-spell-on-the-sidelines-hayters/"
+    },
+    "Harrison Armstrong": {
+      "news": 1,
+      "health": 0,
+      "why": "The club refused to sell him after a protest from the stands, and at Nottingham he scored his first senior goal for Everton. Available."
+    },
+    "Merlin Röhl": {
+      "news": 0,
+      "health": 0,
+      "why": "He was substituted at half-time in the match against Sunderland, with no separate criticism from the coach. Available.",
+      "url": "https://www.skysports.com/football/everton-vs-sunderland/report/559607"
+    },
+    "Tyrique George": {
+      "news": 1,
+      "health": 0,
+      "why": "In July moved from Chelsea permanently, on a four-year deal. Scored in the EFL Cup quarter-final, available.",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/everton-announce-permanent-signing-of-chelsea-forward-george-2026-07-06"
+    },
+    "Jack Grealish": {
+      "news": -1,
+      "health": 0,
+      "why": "Apologised after a breach of discipline and returned, but his future after the loan is unclear. Fit, will not play against Manchester City under the terms of the loan."
+    },
+    "Ainsley Maitland-Niles": {
+      "news": -1,
+      "health": 0,
+      "why": "After a successful debut he was blamed for goals conceded and lost his place on the right. Available.",
+      "url": "https://www.sportsmole.co.uk/football/everton/predicted-lineups/maitland-niles-dropped-against-old-club-predicted-everton-xi-vs-arsenal_607427.html"
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": -1,
+      "why": "The coach publicly reproached the side for a lack of desire, his contract runs to the end of the season, and about a dozen players are also seeing out their current deals. There is no open conflict in the news.",
+      "url": "https://goal.com/en-gb/news/everton-boss-david-moyes-admits-club-rocky-waters-600th-game-charge-winless-run-hits-six/blt67d5f82924deeaf9"
+    },
+    "pressure": {
+      "mark": -1,
+      "why": "Five points to the relegation zone, a thin squad, the club is up for sale. The EFL Cup semi-final gives a goal, but also adds matches.",
+      "url": "https://www.irishexaminer.com/sport/soccer/arid-41954521.html"
+    }
+  },
+  "conclusion": "Results are spoiling the mood: in early November the side were seventh, but from 23 November they have not won any of seven Premier League matches, and they are booed at home. On top of this come the sale of the club, a thin squad and Moyes's contract, which expires in the summer. What keeps the side going is the EFL Cup: a semi-final against Manchester City awaits them. This matters most for Barry, because there is no other genuine striker in the squad, and for Grealish, who has returned to the lineup after a breach of discipline. Wins in the next rounds and a new striker in January could change the mood."
+}

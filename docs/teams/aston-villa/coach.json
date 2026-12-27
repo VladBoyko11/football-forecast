@@ -1,0 +1,120 @@
+{
+  "updated": "2026-12-27",
+  "coach": "Unai Emery",
+  "coach_id": "37569",
+  "career": [
+    {
+      "club": "Lorca Deportiva",
+      "team_id": null,
+      "from": "2004-12-21",
+      "to": "2006-06-22",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Finished playing and went straight on to manage his own club, taking it to Spain's second division in his first season.",
+      "url": "https://en.wikipedia.org/wiki/Unai_Emery"
+    },
+    {
+      "club": "Almería",
+      "team_id": null,
+      "from": "2006-06-22",
+      "to": "2008-05-22",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Won promotion to La Liga for the first time in the club's history and finished eighth there in the debut season.",
+      "url": "https://en.wikipedia.org/wiki/Unai_Emery"
+    },
+    {
+      "club": "Valencia",
+      "team_id": null,
+      "from": "2008-05-22",
+      "to": "2012-05-14",
+      "role": "head coach",
+      "formation": "4-4-2",
+      "summary": "After a sixth place he finished third three times in a row; his contract was not extended.",
+      "url": "https://learning.coachesvoice.com/cv/unai-emery-aston-villa-tactics-style-of-play/"
+    },
+    {
+      "club": "Spartak Moscow",
+      "team_id": "205",
+      "from": "2012-07-01",
+      "to": "2012-11-25",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Sacked after a 1:5 home defeat by Dynamo Moscow, with the team lying seventh.",
+      "url": "https://uefa.com/uefachampionsleague/news/0203-0e814362b230-22abd02ce16a-1000--spartak-dismiss-emery-after-derby-defeat"
+    },
+    {
+      "club": "Sevilla",
+      "team_id": "179",
+      "from": "2013-01-14",
+      "to": "2016-06-12",
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Won the Europa League three times in a row and left of his own accord.",
+      "url": "https://www.fourfourtwo.com/features/fourfourtwos-50-best-football-managers-world-2015-no7"
+    },
+    {
+      "club": "Paris Saint-Germain",
+      "team_id": "149",
+      "from": "2016-06-28",
+      "to": "2018-05-14",
+      "role": "head coach",
+      "formation": "4-2-3-1, 4-3-3",
+      "summary": "Won the 2017/18 French title, took both domestic cups twice and left at the end of the season.",
+      "url": "https://learning.coachesvoice.com/cv/unai-emery-aston-villa-tactics-style-of-play/"
+    },
+    {
+      "club": "Arsenal",
+      "team_id": "3",
+      "from": "2018-05-23",
+      "to": "2019-11-29",
+      "role": "head coach",
+      "formation": "4-2-3-1, 4-3-3",
+      "summary": "Fifth place in the Premier League and a lost Europa League final; sacked after seven matches without a win.",
+      "url": "https://totalfootballanalysis.com/head-coach-analysis/unai-emery-at-arsenal-tactical-analysis"
+    },
+    {
+      "club": "Villarreal",
+      "team_id": "449",
+      "from": "2020-07-23",
+      "to": "2022-10-25",
+      "role": "head coach",
+      "formation": "4-4-2, 4-2-3-1",
+      "summary": "Won the 2020/21 Europa League and left for Aston Villa, who paid the release fee.",
+      "url": "https://totalfootballanalysis.com/article/unai-emery-at-villarreal-2020-21-tactical-analysis-tactics"
+    },
+    {
+      "club": "Aston Villa",
+      "team_id": "7",
+      "from": "2022-11-01",
+      "to": null,
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Won the 2025/26 Europa League, twice took the club into the Champions League, and in December 2026 signed a contract to 2031.",
+      "url": "https://learning.coachesvoice.com/cv/manchester-united-aston-villa-tactics-november-2026/"
+    }
+  ],
+  "style": [
+    {
+      "text": "Without the ball the 4-2-3-1 becomes a compact 4-4-2. The team does not chase the opponent up to their goal but meets them in the middle third and forces them out to the flanks.",
+      "url": "https://www.goal.com/en/news/aston-villa-paris-saint-germain-tactics-board-unai-emery-luis-enrique-/blt2a01520c5b782d5e"
+    },
+    {
+      "text": "Playing out from the back is bait: the goalkeeper lines up with the centre-backs and waits for the press. One full-back holds the width, the winger on his side moves inside, and there are then four players there.",
+      "url": "https://www.premierleague.com/en/news/4750680/cottage-tactico-new-faces-same-villa"
+    },
+    {
+      "text": "As soon as the opponent takes the bait, Villa burst into the free space as if it were a counter-attack. Emery was already using this move at Valencia, Sevilla and Villarreal.",
+      "url": "https://www.fourfourtwo.com/competition/what-is-unai-emerys-false-counter-inside-the-unnamed-tactical-trick-aston-villa-might-have-perfected-after-15-years"
+    },
+    {
+      "text": "When ahead, he pulls the team back into a 4-4-2 low block. At Old Trafford the defence became too narrow in doing so, and a two-goal lead disappeared.",
+      "url": "https://learning.coachesvoice.com/cv/manchester-united-aston-villa-tactics-november-2026/"
+    },
+    {
+      "text": "When behind, he does not wait: at 0:3 down to Crystal Palace he brought on the youngsters Alysson and Mbaye at half-time, and both scored.",
+      "url": "https://skysports.com/football/aston-villa-vs-crystal-palace/report/559574"
+    }
+  ],
+  "conclusion": "Emery's main formation over his career is 4-2-3-1, [197 matches, or 60% of those where the formation is known](coach.md#formations). At Villa he sticks to it even more firmly, this season [in all 25 matches](tactics.md#team-formations), while the 4-4-2 from Villarreal has remained as the defensive shape. At PSG the data show mostly 4-3-3, because only the Champions League is visible there, and in the league, according to published reports, he alternated it with 4-2-3-1. A comfortable opponent is [Fulham, 8 wins in 10 matches](coach.md#against-premier-league-clubs); awkward ones are Liverpool (2 wins in 15) and Manchester United (3 in 17). Expect a compact 4-4-2 without the ball, quick breaks after the opponent presses, and deep defending as soon as Villa go ahead."
+}

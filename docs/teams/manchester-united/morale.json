@@ -1,0 +1,219 @@
+{
+  "updated": "2026-12-27",
+  "news": [
+    {
+      "date": "2026-12-20",
+      "title": "A 2:3 defeat to Arsenal left United bottom at Christmas",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13626285/arsenal-3-2-man-utd-mauricio-pochettino-says-being-in-bottom-three-at-christmas-a-disaster-as-mikel-arteta-fumes-at-penalty",
+      "outlets": 9,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "The coach personally called a place in the bottom three a disaster, and teams that are bottom at Christmas have almost always gone down, although the second half at Arsenal gave a little hope."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Fans blocked the team bus, the match against Coventry kicked off 95 minutes late",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13620946/gary-neville-says-man-utd-fan-protest-will-go-down-in-history-and-must-have-had-an-impact-on-owners",
+      "outlets": 12,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "The anger is aimed at the owners rather than the players, and they won the match, but they have to play in the middle of a war between the stands and the club."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "The club parted with director of football Jason Wilcox",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13618716/jason-wilcox-leaves-manchester-united-director-of-football-role-with-the-club-in-the-premier-league-relegation-zone",
+      "outlets": 6,
+      "about": [
+        "team"
+      ],
+      "impact": 0,
+      "why": "A person whom both the stands and Martínez were unhappy with has gone, but before the most important January window the club are left without anyone in charge of transfers."
+    },
+    {
+      "date": "2026-11-25",
+      "title": "A Lammens error in Lisbon took away Pochettino's first win",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13616618/man-utd-goalkeeper-senne-lammens-criticised-for-howler-in-sporting-draw-by-jamie-carragher",
+      "outlets": 8,
+      "about": [
+        "Senne Lammens"
+      ],
+      "impact": -1,
+      "why": "The goalkeeper who steadied the defence last season is now under criticism, and the coach had to stand up for them publicly."
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Mauricio Pochettino appointed head coach for two and a half years",
+      "source": "Goal",
+      "url": "https://www.goal.com/en/news/mauricio-pochettino-manchester-united-manager-usmnt-liverpool/bltce123719a1128621",
+      "outlets": 9,
+      "about": [
+        "team"
+      ],
+      "impact": 1,
+      "why": "The club finally got a coach with great Premier League experience, one they had wanted for many years, although it has not yet given a boost to results."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Michael Carrick sacked after the club's worst start in the Premier League",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13606106/man-utd-sack-michael-carrick-with-mauricio-pochettino-set-to-be-appointed-after-worst-start-to-premier-league-season",
+      "outlets": 10,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "The coach under whom these same players finished third in the spring has gone, and almost all the staff with them."
+    },
+    {
+      "date": "2026-10-25",
+      "title": "Carrick left Fernandes on the bench after the player's criticism of the tactics",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13603513/bruno-fernandes-manchester-united-captain-dropped-for-crucial-premier-league-game-against-bournemouth",
+      "outlets": 9,
+      "about": [
+        "Bruno Fernandes"
+      ],
+      "impact": -1,
+      "why": "The captain and the coach fell out publicly, without the captain the team lost 0:3 to Bournemouth, and less than three weeks later the coach was gone."
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Martínez criticised the board over transfers, then apologised",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13599725/lisandro-martinez-man-utd-defender-apologises-for-outburst-and-holds-talks-with-jason-wilcox-and-michael-carrick",
+      "outlets": 12,
+      "about": [
+        "Lisandro Martínez"
+      ],
+      "impact": -2,
+      "why": "An experienced player said out loud that the squad was too weak, at least one teammate disagreed, and everyone saw the crack in the team."
+    },
+    {
+      "date": "2026-05-03",
+      "title": "Mainoo's goal against Liverpool took United back into the Champions League",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11661/13538573/man-utd-3-2-liverpool-kobbie-mainoos-winner-secures-champions-league-qualification-after-premier-league-epic",
+      "outlets": 6,
+      "about": [
+        "Kobbie Mainoo",
+        "team"
+      ],
+      "impact": 2,
+      "why": "Almost all of these players beat Liverpool 3:2 in the spring and finished third, so they know they can do better."
+    },
+    {
+      "date": "2026-01-05",
+      "title": "Ruben Amorim sacked after a row with the board",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13490674/ruben-amorim-sacked-why-manchester-united-felt-they-had-no-choice-but-to-remove-portuguese-coach",
+      "outlets": 12,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "This is the first of two coaching changes in a year: the players are getting used to new demands for the third time."
+    }
+  ],
+  "players": {
+    "Senne Lammens": {
+      "news": -1,
+      "health": 0,
+      "why": "After errors in Lisbon they were criticised by Carragher, and former captain Ashley Young said a competitor might arrive in the winter. Pochettino stood up for them and still starts them. No injury news found, the workload is heavy.",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/news/far-too-many-mistakes-is-lammens-man-utd-future-now-in-doubt_609952.html"
+    },
+    "Bruno Fernandes": {
+      "news": 0,
+      "health": 0,
+      "why": "The club extended the contract to 2028, and the captain is sure the team will not go down. But they rejected two new offers and put off talks, and in October sat on the bench after criticising the tactics. In November missed training because of a virus, but played the whole of the last five matches.",
+      "url": "https://www.skysports.com/football/news/13617215/bruno-fernandes-man-utd-activate-captains-12-month-option-to-extend-contract-which-now-ends-in-2028"
+    },
+    "Bryan Mbeumo": {
+      "news": 0,
+      "health": -1,
+      "why": "Against Brentford and Newcastle Pochettino put them on the bench and publicly disagreed that the attack is sharper with them, but then they started four matches in a row. According to reports, they were limping after the Arsenal match.",
+      "url": "https://www.sportsmole.co.uk/football/injury-news/feature/de-ligt-mbeumo-update-man-united-injury-suspension-list-vs-forest_611781.html"
+    },
+    "Diogo Dalot": {
+      "news": -1,
+      "health": 0,
+      "why": "In November they were booed by their own fans after the 4:4 with Aston Villa, although Neville stood up for them and pointed out that the right-back is constantly played on the left. Rumours of an exit rest on an anonymous account, so they are not counted. No injury news found.",
+      "url": "https://www.football365.com/news/dalot-response-delight-pochettino-gary-neville-man-utd-star"
+    },
+    "Harry Maguire": {
+      "news": 0,
+      "health": 0,
+      "why": "The contract ends in the summer, and the club can extend it by another year, but there is no news about this. On TEAMtalk, Evra advises making them captain instead of Fernandes. At the start of December took it easy in one training session because of discomfort, but is playing again.",
+      "url": "https://www.skysports.com/football/news/13624416/man-utd-transfer-news-january-window-plans-bruno-fernandes-future-and-potential-outgoings-analysed"
+    },
+    "Youri Tielemans": {
+      "news": -1,
+      "health": 1,
+      "why": "A sending-off in Lisbon cost them the match against Leipzig, and their pairing with Mainoo was sharply criticised, and the coach dropped it. Only came off the bench against Arsenal. No injury news found, the workload is moderate.",
+      "url": "https://www.teamtalk.com/manchester-united/man-utd-livid-andrey-santos-undroppable-mauricio-pochettino-finally-ditches-woeful-pairing"
+    },
+    "Kobbie Mainoo": {
+      "news": 0,
+      "health": 0,
+      "why": "In the spring signed a contract to 2031 and scored the goal that took the club back into the Champions League. Now they are criticised for a lack of pace, and at the start of December they missed matches through illness; started again against Arsenal.",
+      "url": "https://www.football365.com/news/opinion-kobbie-mainoo-luxury-pochettino-cant-aford-shocking-stat-man-utd-future-doubt"
+    },
+    "Matheus Cunha": {
+      "news": 0,
+      "health": -1,
+      "why": "After two matches on the bench scored twice against Coventry, and before Arsenal said honestly that there was a lot of doubt in the team and called for a change of attitude. Had a minor injury after Leipzig, missed a match and returned only as a substitute.",
+      "url": "https://www.skysports.com/football/news/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal"
+    },
+    "Lisandro Martínez": {
+      "news": -2,
+      "health": -1,
+      "why": "After criticising the board in October they were reportedly fined. The contract ends in the summer, the club are unlikely to extend it and are ready to sell as early as the winter. Has missed the last four matches and is not ready for Forest either.",
+      "url": "https://www.skysports.com/football/news/13624416/man-utd-transfer-news-january-window-plans-bruno-fernandes-future-and-potential-outgoings-analysed"
+    },
+    "Leny Yoro": {
+      "news": 0,
+      "health": -1,
+      "why": "No news found about a contract or role. On 5 December, in the fourth minute against Coventry, injured a hamstring and is not expected before January. Pochettino put it down to a rushed warm-up after the protest.",
+      "url": "https://www.sportsmole.co.uk/football/injury-news/feature/de-ligt-mbeumo-update-man-united-injury-suspension-list-vs-forest_611781.html"
+    },
+    "Andrey Santos": {
+      "news": 1,
+      "health": 0,
+      "why": "According to reports, they were furious at the start of December because they were hardly playing, and then started four matches in a row and were praised for their defensive work. No injury news found.",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/feature/how-andrey-santos-is-changing-pochettinos-plans-at-man-united_610941.html"
+    },
+    "Patrick Dorgu": {
+      "news": 0,
+      "health": 1,
+      "why": "Did not hold on to a starting place, Juventus and Roma are reportedly interested, but the club do not want to loan them out. After their introduction at half-time, however, the team had the upper hand over Arsenal. No injury news found, they are fresh.",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/transfer-talk/news/man-united-block-patrick-dorgu-loan-as-uefa-restrictions-complicate-juventus-move_611826.html"
+    },
+    "Benjamin Sesko": {
+      "news": 0,
+      "health": -2,
+      "why": "Has not played since 16 September because of a shin injury, and on 26 December Pochettino could not give a return date. No other significant news found about them.",
+      "url": "https://www.manutd.com/en/news/every-word-pochettino-press-conference-26-dec-2026"
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": -1,
+      "why": "This is the third permanent coach in a year, and in the autumn Martínez and Fernandes publicly criticised the board and the tactics. Cunha admits there is a lot of doubt inside. At the same time nobody has openly spoken out against Pochettino, and in the second half against Arsenal the team fought.",
+      "url": "https://www.skysports.com/football/news/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal"
+    },
+    "pressure": {
+      "mark": -2,
+      "why": "A club that returned to the Champions League in the spring is fighting for survival. By Sky Sports' estimate, relegation would cost over £250m, and the fans are demanding changes in the board. Pochettino called the Forest match one that has to be won.",
+      "url": "https://www.skysports.com/football/news/13624416/man-utd-transfer-news-january-window-plans-bruno-fernandes-future-and-potential-outgoings-analysed"
+    }
+  },
+  "conclusion": "Morale is very low: the team are bottom of the Premier League, the fans are at war with the board, and the change of coach in November has not yet improved results. The team are held up by Fernandes, who still scores the most even in a crisis, the win over Coventry and the second half at Arsenal, when the three-defender formation gave them the upper hand for the first time. It is hardest for Martínez, who fell out with the board, is injured and may leave in the winter, and Sesko, who has not played since September. The defence rests on Maguire, because Martínez, De Ligt and Yoro are not ready to play. In the near future everything could be changed by two home matches in a row, against Forest and Sunderland, and the January window, in which the club are looking for defenders and a striker."
+}

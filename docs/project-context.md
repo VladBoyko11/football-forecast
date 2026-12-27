@@ -1,0 +1,32 @@
+# Project context
+
+An agent forecasts Premier League matches from team documentation. The project was created on 26.12.2026 on the model of personal-health (also known as personal-nutrition) and time-in-status: shared context in docs, modules separate, each module with its own `AGENTS.md`, planning through BMAD.
+
+## What is done
+
+- Data collection from the official Premier League API, Fantasy and its archive: five completed seasons, 2021/22–2025/26, and the current 2026/27.
+- The [team documentation](teams/README.md) contains pages for all 20 Premier League clubs of the 2026/27 season.
+- A [rating](rules/ratings.md) of every player, [formations and styles](tactics/README.md), European competitions, head to head.
+- Lineups and units for the whole season, [morale](rules/morale.md) based on 10 news stories of the year.
+- Each team's [coach](rules/coach.md): formations over their career and now, results against Premier League clubs.
+- [Rating of a published lineup](rules/lineups.md#lineup-quality): regular or not, positions, key players.
+- [Templates](templates/README.md) for the team folder and a check that the structure is the same.
+- A model based on goals and xG, tested on past seasons together with lineups and formations.
+- A forecast as one result: winner, score, total goals. Accuracy on past seasons is in the [forecast rule](rules/forecast.md#accuracy).
+- A [local SQLite database](../services/database/AGENTS.md) with all matches, players, news history and saved forecasts.
+- Cards, corners and set-piece goals of every team over two years, in its `events.md`.
+- The [match character](rules/character.md): tempo and who sits deep, predicted before every forecast.
+- The [best bet](rules/betting.md) from the BetKing line with a grade of its price.
+- Everything stored is in [English](rules/language.md).
+- The forecast procedure with agent roles: [run.md](../services/forecast/run.md).
+
+## What is next
+
+1. Accounting for the absence of a goalkeeper and defenders. For now the code counts only chance creators, and the agent names a defensive absence as a risk.
+2. A summary of forecast accuracy once at least 30 forecasts have built up. By then `python3 -m services.forecast.review` also shows how often tempo calls and bets were right, and the weights in [match character](rules/character.md#how-the-call-is-used) and [betting](rules/betting.md) can be set from data.
+
+The plans are in `_bmad-output`: [the plan for the database, match character and bets](../_bmad-output/plan-sqlite-match-analysis.md), `plan-football-forecast-foundation.md`, `plan-ratings-tactics-exact-forecast.md`, `plan-european-cups.md`, `plan-lines-morale-templates.md`, `plan-lineup-quality-agent.md`, `plan-coach-profile.md`, `plan-three-teams.md`, `plan-expected-lineup-positions.md`, [the plan for Coventry, Crystal Palace and Arsenal](../_bmad-output/plan-coventry-palace-arsenal.md), [the plan for Tottenham, Liverpool, Aston Villa and Sunderland](../_bmad-output/plan-tottenham-liverpool-villa-sunderland.md), [the plan for the remaining eight teams](../_bmad-output/plan-remaining-eight-teams.md).
+
+## BMAD
+
+The BMAD 7.2.1 skills are in `.agents/skills`, with links to them in `.claude/skills`. The versions are pinned in `skills-lock.json`. Start a new change with `bmad-build`, the plan is saved in `_bmad-output`.

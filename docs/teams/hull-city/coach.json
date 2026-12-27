@@ -1,0 +1,110 @@
+{
+  "updated": "2026-12-27",
+  "coach": "Sergej Jakirovic",
+  "coach_id": "50432",
+  "career": [
+    {
+      "club": "Sesvete",
+      "team_id": null,
+      "from": "2017-06-05",
+      "to": "2018-06-18",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "In his first season as a coach finished fourth in the Croatian second division and left for Gorica.",
+      "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Croatian_Second_Football_League"
+    },
+    {
+      "club": "Gorica",
+      "team_id": null,
+      "from": "2018-06-20",
+      "to": "2020-02-24",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Led a newcomer to the Croatian top flight to fifth place, and in the second season was sacked after a 0:6 to Hajduk.",
+      "url": "https://en.wikipedia.org/wiki/Sergej_Jakirovi%C4%87"
+    },
+    {
+      "club": "Maribor",
+      "team_id": null,
+      "from": "2020-04-23",
+      "to": "2020-08-29",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Finished the Slovenian league second, and was sacked after elimination by Coleraine in Europa League qualifying.",
+      "url": "https://en.wikipedia.org/wiki/Sergej_Jakirovi%C4%87"
+    },
+    {
+      "club": "Zrinjski",
+      "team_id": "2856",
+      "from": "2020-12-28",
+      "to": "2022-11-29",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Won the 2021/22 Bosnian league and moved to Rijeka in the middle of the following season.",
+      "url": "https://en.wikipedia.org/wiki/Sergej_Jakirovi%C4%87"
+    },
+    {
+      "club": "Rijeka",
+      "team_id": "463",
+      "from": "2022-11-30",
+      "to": "2023-08-20",
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Took over the side in eighth, finished fourth and left for Dinamo Zagreb. One of the pages gives 25 November as the appointment date.",
+      "url": "https://www.sportsmole.co.uk/football/lille/europa-conference-league/preview/lille-vs-rijeka-prediction-team-news-lineups_521819.html"
+    },
+    {
+      "club": "Dinamo Zagreb",
+      "team_id": "394",
+      "from": "2023-08-21",
+      "to": "2024-09-19",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Won the Croatian league and Cup, but lost his job two days after a 2:9 to Bayern.",
+      "url": "https://thescore.com/chlg/news/3078903/amp"
+    },
+    {
+      "club": "Kayserispor",
+      "team_id": null,
+      "from": "2025-01-28",
+      "to": "2025-06-08",
+      "role": "head coach",
+      "formation": "not stated",
+      "summary": "Took over the side in the relegation zone, led them to 14th place in Turkey and left by mutual consent.",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_S%C3%BCper_Lig"
+    },
+    {
+      "club": "Hull City",
+      "team_id": "88",
+      "from": "2025-06-11",
+      "to": null,
+      "role": "head coach",
+      "formation": "5-4-1",
+      "summary": "In his first season took the club into the Premier League through the play-offs from sixth place, and in September 2026 extended his contract by two years.",
+      "url": "https://www.premierleague.com/en/news/4737557/cottage-tactico-jakirovics-tactical-impact"
+    }
+  ],
+  "style": [
+    {
+      "text": "Without the ball the side form a 5-4-1: the wingers drop back alongside the two central midfielders, and near their own box they have more players than the opponent. They keep the ball the least in the league.",
+      "url": "https://www.premierleague.com/en/news/4737557/cottage-tactico-jakirovics-tactical-impact"
+    },
+    {
+      "text": "They rarely press high, but do so selectively. In late November, according to Sky Sports, the side won the ball near the opposition goal less often than anyone in the Premier League, but were second for goals after doing so. According to the project data, for tackles in the opposition third they are now 15th.",
+      "url": "https://www.skysports.com/football/news/13616834/hull-city-should-be-in-league-one-this-season-according-to-expected-goals-so-how-do-the-tigers-keep-winning-in-the-premier-league"
+    },
+    {
+      "text": "They hardly build out from the back, but hit it long, often towards the touchline to McBurnie. Team-mates then fight for the second balls.",
+      "url": "https://www.premierleague.com/en/news/4737557/cottage-tactico-jakirovics-tactical-impact"
+    },
+    {
+      "text": "He quickly changes the plan if it is not working. McBurnie said that the coach can reshape the game after just 15–20 minutes, and last year he alternated between four and five defenders.",
+      "url": "https://www.skysports.com/football/news/11095/13546334/championship-play-off-final-hull-city-have-defied-data-and-logic-this-season-as-they-stand-one-win-away-from-the-premier-league"
+    },
+    {
+      "text": "When losing, he adds people in the middle. In the game against Ipswich at 0:1 he changed the formation at half-time and brought on another midfielder, after which the side went ahead but drew 2:2.",
+      "url": "https://www.skysports.com/football/hull-city-vs-ipswich-town/report/559529"
+    }
+  ],
+  "conclusion": "A main formation across his whole career cannot be named: the source gives it only for [23 matches of 84](coach.md#formations), and of his past clubs a publication confirms only [4-2-3-1 at Rijeka](https://www.sportsmole.co.uk/football/lille/europa-conference-league/preview/lille-vs-rijeka-prediction-team-news-lineups_521819.html). This season the main one is 5-4-1, [12 matches out of 19](tactics.md#team-formations), and Jakirović himself explains this by [the need for stability](https://www.skysports.com/football/news/13598103/sergej-jakirovic-interview-hull-city-head-coach-on-making-people-proud-and-taking-on-the-premier-league-in-their-own-way). In the last three rounds he did not use it: it was 5-3-2 twice, and [4-3-3](lineups.md#all-lineups-this-season) against Liverpool. The goal difference in his Premier League matches is better than expected by [0.64 per match with a standard error of 0.41](coach.md#current-coach), so this may still be chance, and he [has not beaten Ipswich in three meetings](coach.md#against-premier-league-clubs). Expect deep defence, long passes, fast breaks and a reshuffle at half-time if the game is not going well."
+}

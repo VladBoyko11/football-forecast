@@ -1,0 +1,220 @@
+{
+  "updated": "2026-12-27",
+  "news": [
+    {
+      "date": "2026-12-26",
+      "title": "Hinshelwood scored twice in the first away Premier League win over Fulham",
+      "source": "Brighton website",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026",
+      "outlets": 9,
+      "about": [
+        "Jack Hinshelwood",
+        "Charalampos Kostoulas",
+        "Yasin Ayari"
+      ],
+      "impact": 2,
+      "why": "A third Premier League win in a row, 4:0, and an end to the misfortune at a ground where the club had never won in this league."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Captain Dunk extended his contract until the summer of 2028",
+      "source": "Brighton website",
+      "url": "https://www.brightonandhovealbion.com/media-article/lewis-dunk-signs-new-contract-until-june-2028-december-2026",
+      "outlets": 7,
+      "about": [
+        "Lewis Dunk"
+      ],
+      "impact": 1,
+      "why": "The player the dressing room rests on is staying, although he is 35 and currently injured."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Four Premier League rounds without a goal or a win, two defeats",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/hurzeler-unconcerned-by-brightons-goal-drought-2026-12-05",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "The longest scoreless run in the Premier League since 2019 showed that a high place can slip away quickly."
+    },
+    {
+      "date": "2026-09-19",
+      "title": "Brighton thrashed reigning champions Arsenal 3:0",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/brighton-3-0-arsenal-hurzelers-men-stun-premier-league-champions-with-sensational-win-2026-09-19",
+      "outlets": 8,
+      "about": [
+        "Pascal Groß",
+        "Charalampos Kostoulas",
+        "Chema Andrés"
+      ],
+      "impact": 2,
+      "why": "The win over the champions lifted the team to third place and showed that they can compete with the strongest."
+    },
+    {
+      "date": "2026-08-25",
+      "title": "Baleba moved to Manchester United",
+      "source": "Brighton website",
+      "url": "https://www.brightonandhovealbion.com/media-article/carlos-baleba-joins-manchester-united",
+      "outlets": 11,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "After Welbeck and van Hecke the club lost a third important player in one summer."
+    },
+    {
+      "date": "2026-07-14",
+      "title": "Brighton bought Vuskovic from Tottenham for a club record fee",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11095/13563294/luka-vuskovic-brighton-complete-50m-deal-to-sign-tottenham-defender",
+      "outlets": 7,
+      "about": [
+        "Luka Vuskovic"
+      ],
+      "impact": 1,
+      "why": "The club showed that it does not only sell, and immediately found a replacement for van Hecke in central defence."
+    },
+    {
+      "date": "2026-05-24",
+      "title": "Brighton finished eighth and returned to European competitions",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11661/13546254/brighton-0-3-man-utd-bruno-fernandes-breaks-premier-league-assists-record-but-seagulls-qualify-for-conference-league",
+      "outlets": 10,
+      "about": [
+        "team"
+      ],
+      "impact": 1,
+      "why": "The goal was achieved after a difficult winter, although they lost the final round to Manchester United 0:3."
+    },
+    {
+      "date": "2026-05-07",
+      "title": "Hürzeler signed a new contract until the summer of 2029",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11095/13541128/fabian-hurzeler-brighton-boss-signs-new-three-year-contract-amid-bayer-leverkusen-interest",
+      "outlets": 10,
+      "about": [
+        "team"
+      ],
+      "impact": 2,
+      "why": "The club kept the coach despite interest from Bayer and ended talk about his future."
+    },
+    {
+      "date": "2026-02-08",
+      "title": "Fans demanded Hürzeler's sacking after a 0:1 defeat to Crystal Palace",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11661/13503180/brighton-0-1-crystal-palace-ismaila-sarr-ends-eagles-winless-run-as-brighton-are-booed-off",
+      "outlets": 6,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "One win in 12 Premier League rounds led to jeers from the stands, and the coach called it the hardest moment."
+    },
+    {
+      "date": "2026-01-02",
+      "title": "Groß returned to Brighton from Borussia Dortmund",
+      "source": "Brighton website",
+      "url": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-pascal-gross-borussia-dortmund-january-2026",
+      "outlets": 10,
+      "about": [
+        "Pascal Groß"
+      ],
+      "impact": 1,
+      "why": "The team got back a leader whom fans know from the club's first Premier League seasons."
+    }
+  ],
+  "players": {
+    "Luka Vuskovic": {
+      "news": 1,
+      "health": 0,
+      "why": "The coach is delighted with how he works and how quickly he has adapted to the Premier League. Available, plays almost without a break.",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026"
+    },
+    "Pascal Groß": {
+      "news": 1,
+      "health": 0,
+      "why": "At 35 he has 6 goals and 4 assists in the Premier League in half a season. Available, started all 25 matches, so has had almost no rest.",
+      "url": "https://www.brightonandhovealbion.com/media-article/stats-and-facts-ahead-of-todays-trip-to-fulham-december-2026"
+    },
+    "Diego Gómez": {
+      "news": 1,
+      "health": 0,
+      "why": "Scored twice against Ipswich, and the coach called him a wonderful player and a good learner. Available.",
+      "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-cant-be-satisfied"
+    },
+    "Maxim De Cuyper": {
+      "news": 0,
+      "health": 0,
+      "why": "According to TEAMtalk, Liverpool are watching him, but Brighton do not want to sell in the winter. Available.",
+      "url": "https://www.teamtalk.com/news/maxim-de-cuyper-sky-high-price-andoni-iraola-liverpool-transfer-dream-exclusive"
+    },
+    "Bart Verbruggen": {
+      "news": 0,
+      "health": 0,
+      "why": "He is called one of the best goalkeepers in the league, but Manchester United and Tottenham are reportedly interested in him. Available.",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/transfer-talk/news/man-utd-battle-spurs-for-brighton-star-as-pochettino-eyes-statement-signing_611092.html"
+    },
+    "Olivier Boscagli": {
+      "news": 0,
+      "health": 0,
+      "why": "No news stories found about his contract or relationship with the club. Available, started 22 matches out of 25, and Gómez opened the scoring against Ipswich from his delivery.",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/brighton-4-0-ipswich-town-hurzelers-side-run-riot-to-reclaim-third-place-2026-12-20"
+    },
+    "Yasin Ayari": {
+      "news": -1,
+      "health": 0,
+      "why": "According to Goal, talks on a new contract stalled in October, although Brighton want to keep him. Available, started on the bench in the last three Premier League rounds, and started in the Conference League.",
+      "url": "https://www.goal.com/en-us/news/chelsea-weigh-up-move-for-brighton-midfielder-yasin-ayari-as-contract-talks-hit-a-roadblock/blt122c3327bff407ee"
+    },
+    "Charalampos Kostoulas": {
+      "news": 2,
+      "health": 0,
+      "why": "In December he won the fan vote for the Golden Boy award, and the coach noted his great progress over the month. Available, has 8 goals in all competitions.",
+      "url": "https://www.brightonandhovealbion.com/media-article/kostoulas-wins-prestigious-golden-boy-fan-award"
+    },
+    "Chema Andrés": {
+      "news": 1,
+      "health": 0,
+      "why": "The coach is impressed by his maturity at 19. Available, missed the match with Everton because of a fifth yellow card, started the rest of the December games.",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026"
+    },
+    "Ferdi Kadioglu": {
+      "news": 0,
+      "health": 0,
+      "why": "No news stories found about his contract or relationship with the club. In early November he was treating a hip, and since the end of that month has been a regular Premier League starter again.",
+      "url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/predicted-lineups/will-kadioglu-be-ready-predicted-brighton-xi-vs-brentford_608634.html"
+    },
+    "Costinha": {
+      "news": 0,
+      "health": 0,
+      "why": "No separate news stories about him found in recent weeks. Available, but did not start in the last three Premier League rounds, only in Athens."
+    },
+    "Jack Hinshelwood": {
+      "news": 2,
+      "health": 0,
+      "why": "Scored twice against Fulham, and Hürzeler sees him as a leader and a future England player. Available."
+    },
+    "Lewis Dunk": {
+      "news": 1,
+      "health": -2,
+      "why": "The coach called the new contract well deserved. Has not played since the end of November, got injured again during recovery, expected back in early January.",
+      "url": "https://www.goal.com/en/news/fabian-hurzeler-brighton-panathinaikos-lewis-dunk-injury/bltac7462b8ecbfad30"
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": 2,
+      "why": "The coach has a contract until 2029, the captain is staying, and the team spent Christmas together at a hotel. There are no signs of conflict in the news.",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026"
+    },
+    "pressure": {
+      "mark": 1,
+      "why": "The team is higher than last year and after the win over Fulham was four points behind leaders Arsenal. The coach is not talking about the Champions League, so there is not much pressure yet.",
+      "url": "https://www.premierleague.com/en/news/4797066/match-report"
+    }
+  },
+  "conclusion": "The mood is good: the team won the last three Premier League rounds with goals 10:1 and sits third. It is sustained by Hürzeler's long contract, captain Dunk's new contract and the young players, above all Hinshelwood and Kostoulas. In early December it was different: four rounds without a goal and two defeats. It is hardest for Dunk, who got injured a second time, and Ayari, who lost his Premier League place to Hinshelwood, while talks on his new contract reportedly stalled in October. The mood could be changed by the matches against Tottenham and Manchester United and by Dunk's return in January, and later Mitoma's, for which there is no date yet."
+}

@@ -1,0 +1,100 @@
+{
+  "updated": "2026-12-27",
+  "coach": "Mauricio Pochettino",
+  "coach_id": "38223",
+  "career": [
+    {
+      "club": "Espanyol",
+      "team_id": null,
+      "from": "2009-01-20",
+      "to": "2012-11-26",
+      "role": "head coach",
+      "formation": "4-2-3-1, 4-3-3",
+      "summary": "First job. Took over the team in the relegation zone and saved them, then finished 11th, 8th and 14th. Left by mutual consent when the club were bottom.",
+      "url": "https://learning.coachesvoice.com/cv/mauricio-pochettino-tactics-formation-style-of-play/"
+    },
+    {
+      "club": "Southampton",
+      "team_id": "20",
+      "from": "2013-01-18",
+      "to": "2014-05-27",
+      "role": "head coach",
+      "formation": "4-2-3-1",
+      "summary": "Saved them from relegation, and in the full 2013/14 season finished eighth. Tottenham took them from there.",
+      "url": "https://www.skysports.com/football/news/13611443/mauricio-pochettino-to-man-utd-what-does-a-pochettino-team-look-like-and-how-will-he-set-up-struggling-red-devils"
+    },
+    {
+      "club": "Tottenham Hotspur",
+      "team_id": "6",
+      "from": "2014-05-27",
+      "to": "2019-11-19",
+      "role": "head coach",
+      "formation": "4-2-3-1, 3-4-2-1",
+      "summary": "Five full seasons in the top five, second place in 2016/17, the 2019 Champions League final, but not a single trophy. Sacked when the team were fourteenth.",
+      "url": "https://totalfootballanalysis.com/head-coach-analysis/mauricio-pochettino-at-chelsea-2023-24-tactical-analysis-tactics"
+    },
+    {
+      "club": "Paris Saint-Germain",
+      "team_id": "149",
+      "from": "2021-01-02",
+      "to": "2022-07-05",
+      "role": "head coach",
+      "formation": "4-3-3, 4-2-3-1",
+      "summary": "French champion in 2021/22, plus the French Cup and Super Cup. Sacked after going out to Real Madrid in the round of 16 of the Champions League.",
+      "url": "https://www.skysports.com/football/news/12646008/mauricio-pochettino-exits-paris-saint-germain-with-christophe-galtier-set-to-be-appointed"
+    },
+    {
+      "club": "Chelsea",
+      "team_id": "8",
+      "from": "2023-07-01",
+      "to": "2024-05-21",
+      "role": "head coach",
+      "formation": "4-2-3-1, 3-4-2-1",
+      "summary": "Sixth place in 2023/24 and a lost EFL Cup final. Left by mutual consent after one season.",
+      "url": "https://www.skysports.com/football/news/13611443/mauricio-pochettino-to-man-utd-what-does-a-pochettino-team-look-like-and-how-will-he-set-up-struggling-red-devils"
+    },
+    {
+      "club": "USA national team",
+      "team_id": null,
+      "from": "2024-09-10",
+      "to": "2026-11-17",
+      "role": "head coach",
+      "formation": "4-3-3, 3-4-3",
+      "summary": "A lost 2025 Gold Cup final, first place in the group at the home World Cup and a 1:4 defeat to Belgium in the round of 16. United agreed their move with the federation.",
+      "url": "https://www.skysports.com/football/news/13611443/mauricio-pochettino-to-man-utd-what-does-a-pochettino-team-look-like-and-how-will-he-set-up-struggling-red-devils"
+    },
+    {
+      "club": "Manchester United",
+      "team_id": "1",
+      "from": "2026-11-18",
+      "to": null,
+      "role": "head coach",
+      "formation": "4-2-3-1, 3-4-3",
+      "summary": "Came in after Michael Carrick, when the team were in the relegation zone. As of 27 December 2026 there is one win in eight matches, over Coventry, and bottom place in the Premier League.",
+      "url": "https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
+    }
+  ],
+  "style": [
+    {
+      "text": "Pressing is their trademark: [in the first six Premier League seasons](https://www.skysports.com/football/news/13612583/mauricio-pochettino-at-man-utd-seven-years-on-from-the-sack-at-spurs-what-sort-of-coach-is-he-now-we-will-soon-find-out) their teams ranked no lower than third for it, but Chelsea were already among the bottom three for distance covered. At United what is coming out so far is something in between a high press and a compact defence.",
+      "url": "https://www.skysports.com/football/news/13624047/should-mauricio-pochettino-wait-to-change-man-utd-style-of-play-until-after-arsenal-trip"
+    },
+    {
+      "text": "Starts from the goalkeeper with short passing. In the first match with United, at Anfield, three defenders and two holding midfielders in front of them built up the ball, and without it the team set up in a 4-4-2.",
+      "url": "https://learning.coachesvoice.com/cv/liverpool-manchester-united-tactics-november-2026/"
+    },
+    {
+      "text": "The width comes from full-backs who push very high, while the wingers move inside, closer to the free attacking midfielder. United lack such full-backs.",
+      "url": "https://www.premierleague.com/en/news/4763586/how-man-utd-could-line-up-under-mauricio-pochettino"
+    },
+    {
+      "text": "Changes formation quickly when a match breaks apart. At Liverpool after a sending-off in the eighth minute they first played 4-4-1, and in the 22nd took off Mbeumo, brought on Maguire and switched to 5-3-1.",
+      "url": "https://learning.coachesvoice.com/cv/liverpool-manchester-united-tactics-november-2026/"
+    },
+    {
+      "text": "When losing, they add athleticism on the flank. At Arsenal, trailing 1:2, they brought on Dorgu for Mount at half-time, the team switched to 3-4-3, pushed Fernandes higher and allowed the opponents only two shots in the half. They themselves say the players' qualities changed, not the idea.",
+      "url": "https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
+    }
+  ],
+  "conclusion": "Their main formation over their career is 4-2-3-1: [in the data](coach.md#formations) it is 180 matches of 293 where a formation is given, and only in Paris was 4-3-3 more frequent. At United they changed nothing, because Carrick played the same way: 4-2-3-1 in all 8 matches, although [at Arsenal](https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league) after the break the team were already playing with three defenders. Over their career they have been comfortable against Crystal Palace, 13-1-4, and Fulham, 7-0-0, and uncomfortable against Liverpool, 3-5-12, Manchester City, 6-5-12, and the 3-4-2-1 formation, 7-3-11 ([all opponents](coach.md#against-premier-league-clubs)), but almost all of this is still from the Tottenham days. So far United are playing below their strength under them, [−1.32 goals per Premier League match](coach.md#current-coach), but over six matches the standard error is 0.78, so this may still be chance. From the match expect a 4-2-3-1 with Fernandes behind the striker and attempts to keep the ball, and if the team are losing, a possible switch to three defenders."
+}

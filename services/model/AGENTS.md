@@ -1,0 +1,23 @@
+# model
+
+All the project's calculations. It takes data from [match_data](../match_data/AGENTS.md). How the numbers affect the forecast is in the [forecast rule](../../docs/rules/forecast.md#calculation).
+
+| File | What it does |
+|---|---|
+| `goals.py` | `fit` — team strength from goals and xG, `outcome` — probabilities, `score_grid` — all scores |
+| `ratings.py` | `league_ratings` — [player ratings](../../docs/rules/ratings.md), `lineup_factor` — effect of the lineup |
+| `formations.py` | `pair_effects` — formation against formation, `expected_history` — what the model expected from past matches |
+| `styles.py` | `league_styles` — profile of each team, `trait_clashes` — style against style |
+| `lineup_quality.py` | `main_lineup` — regular lineup, `key_players` — key players, `judge` — [quality of the published lineup](../../docs/rules/lineups.md#lineup-quality) |
+| `coach.py` | [Coach](../../docs/rules/coach.md): `coach.json` check, career matches, `--find` searches for a club in the source |
+| `morale.py` | [Morale](../../docs/rules/morale.md): signals from the data, `morale.json` check, summary |
+| `events.py` | `expectations` — cards, corners, shots, penalties and set-piece goals of one match, `chance_over` — chance of a line |
+| `character.py` | `foresee` — [match character](../../docs/rules/character.md) and what it changes |
+| `markets.py` | `price` — every [BetKing selection](../../docs/rules/betting.md) with its expected return, `is_won` — settlement |
+| `event_checks.py`, `character_checks.py` | Whether counts and tempo can be foreseen on past matches |
+| `verdict.py` | `choose` — one result, score and total goals |
+| `backtest.py` | Accuracy of team strength, parameter tuning, accuracy of the expected lineup |
+| `checks.py` | Whether the forecast becomes more accurate with xG, lineup and formations, verdict accuracy, checks of rating, head to head, European competitions, lineup quality and coach |
+
+- If you change a parameter or add a factor, run `python3 -m services.model.checks` and update the [accuracy tables](../../docs/rules/forecast.md#accuracy).
+- Tune parameters only on the 2023/24 and 2024/25 seasons, validate on newer ones.

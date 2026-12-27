@@ -102,7 +102,7 @@ Quick review, 20 findings, 27.12.2026. The figures in the descriptions matched t
 ## Verification
 
 **Commands:**
-- `python3 -m services.team_docs.structure` -- expected: the structure is the same, 5 teams
-- `python3 -B docs/check_links.py` -- expected: links are working
+- `python3 -m services.teams.structure` -- expected: the structure is the same, 5 teams
+- `python3 -B -m services.checks.links` -- expected: links are working
 - `python3 -m services.model.morale <team> --check`, `python3 -m services.model.coach <team> --check` -- expected: the files are correct
 - tests of six modules `services/test_*.py` -- expected: OK

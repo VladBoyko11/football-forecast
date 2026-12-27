@@ -35,4 +35,4 @@ context: []
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_model services.test_forecast` -- expected: OK
 - `python3 -m services.model.checks` -- expected: a line about European competitions
-- `python3 -B docs/check_links.py` -- expected: links are working
+- `python3 -B -m services.checks.links` -- expected: links are working

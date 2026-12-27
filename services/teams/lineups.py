@@ -92,7 +92,7 @@ def render(club):
 
 ## Regular lineup
 
-Most frequent formation — {main_formation(lineups)}. The eleven most frequent starters each occupy a single role they played this season. A player used on both wings may occupy the less common one. Departed players are excluded. Injured players remain eligible. This lineup is used to [assess the quality](../../rules/lineups.md#lineup-quality) of the published starting XI.
+Most frequent formation — {main_formation(lineups)}. The eleven most frequent starters each occupy a single role they played this season. A player used on both wings may occupy the less common one. Departed players are excluded. Injured players remain eligible. This lineup is used to [assess the quality](docs/rules/lineups.md#lineup-quality) of the published starting XI.
 
 {main_table(slots, total)}
 
@@ -102,7 +102,7 @@ Most frequent formation — {main_formation(lineups)}. The eleven most frequent 
 
 ## Key players
 
-A key player meets at least two of four criteria. The thresholds are 60% of starts, a top-five team[rating](ratings.md#player-ratings), top three by xG+xA, top three by minutes. Players with less than a quarter of the season minutes are excluded.
+A key player meets at least two of four criteria. The thresholds are 60% of starts, a top-five team[rating](team:{club.slug}/ratings#player-ratings), top three by xG+xA, top three by minutes. Players with less than a quarter of the season minutes are excluded.
 
 {key_table(keys, total)}
 

@@ -17,7 +17,7 @@ BLOCKED_SITES = (
     'avfc.co.uk', 'safc.com', 'afcb.co.uk', 'evertonfc.com', 'fulhamfc.com', 'wearehullcity.co.uk',
 )
 BLOCKED_NAMES = ('transfermarkt',)
-SOURCES = ROOT / 'docs' / 'sources.md'
+SOURCES = ROOT / 'docs' / 'rules' / 'sources.md'
 REFUSED_SECTION = '## Excluded sources'
 
 
@@ -33,20 +33,20 @@ def is_listed_as_blocked(url):
 
 
 def listed_sites():
-    """Return sites docs/sources.md allows: every link above the section of refused ones."""
+    """Return sites docs/rules/sources.md allows: every link above the section of refused ones."""
     allowed = SOURCES.read_text(encoding='utf-8').split(REFUSED_SECTION)[0]
     return {site(url) for url in re.findall(r'\]\((https://[^)]+)\)', allowed)}
 
 
 def link_errors(title, url):
-    """Check a link an agent cites. The list of outlets has one owner, docs/sources.md."""
+    """Check a link an agent cites. The list of outlets has one owner, docs/rules/sources.md."""
     if not isinstance(url, str) or not url.startswith('https://'):
         return [f'{title}: requires a link https']
     if is_listed_as_blocked(url):
         return [f'{title}: site blocks crawlers from Anthropic']
     host = site(url)
     if not any(host == known or host.endswith(f'.{known}') for known in listed_sites()):
-        return [f'{title}: publisher {host} not in docs/sources.md, verify it and add it there']
+        return [f'{title}: publisher {host} not in docs/rules/sources.md, verify it and add it there']
     return []
 
 

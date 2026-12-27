@@ -1,8 +1,6 @@
 # {Team}: coach
 
-See also: {links to the team's other files}
-
-{The file is written by the code, `services/team_docs/coach.py`, from the data and the agent's `coach.json`. Only the structure is here: the sections and columns are the same for all teams.}
+{The page is built by the code, `services/teams/coach.py`, from the data and the agent's coach text. Only the structure is here: the sections and columns are the same for all teams.}
 
 ## Current coach
 

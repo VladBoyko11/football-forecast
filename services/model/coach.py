@@ -2,18 +2,17 @@
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
-from pathlib import Path
 from statistics import mean, pstdev
-import json
 import sys
 
+from services.match_data import store
 from services.match_data.analysis import record
 from services.match_data.clubs import club_name, find_club
 from services.match_data.coaches import current_coach, find_teams, league_jobs, spell_matches
 from services.match_data.markdown import MISSING, now, number, table
 from services.match_data.matches import SEASONS, league_history
 from services.match_data.robots import link_errors
-from services.match_data.source import ROOT, SourceError
+from services.match_data.source import SourceError
 from services.model.formations import expected_history
 
 LEAST_SURPLUS = 4
@@ -124,23 +123,18 @@ def problems(data, today=None, team_id=None):
     return errors + found + ([] if data.get('conclusion') else ['conclusion: missing conclusion'])
 
 
-def coach_file(club):
-    return ROOT / 'docs' / 'teams' / club.slug / 'coach.json'
-
-
-def load(club, folder=None):
-    """Return the agent's file, None when the coach was not described yet."""
-    file = Path(folder) / 'coach.json' if folder else coach_file(club)
-    if not file.exists():
-        return None
-    try:
-        data = json.loads(file.read_text(encoding='utf-8'))
-    except ValueError as error:
-        raise CoachError(f'{club.name}: coach.json unreadable: {error}')
+def checked(club, data):
+    """Return a valid description of the club's coach or list what to fix."""
     found = problems(data, team_id=club.id)
     if found:
-        raise CoachError(f'{club.name}: correct coach.json:\n- ' + '\n- '.join(found))
+        raise CoachError(f'{club.name}: correct the coach description:\n- ' + '\n- '.join(found))
     return data
+
+
+def load(club):
+    """Return the stored description, None when the coach was not described yet."""
+    data = store.team_text(club.id, 'coach')
+    return None if data is None else checked(club, data)
 
 
 def known_career(club, coach):
@@ -225,7 +219,7 @@ def signals_text(club, found):
     """Tell the agent who the coach is and which clubs of his career the source covers."""
     lines = [f'{club.name}. Coach — {found.coach.name}, coach_id {found.coach.id}, at the club since {found.coach.joined}, born {found.coach.born}.']
     if found.stranger:
-        lines.append(f'coach.json describes another coach, {found.stranger}. Rewrite the profile.')
+        lines.append(f'The stored description is about another coach, {found.stranger}. Rewrite the profile.')
     rows = [(spell.club, spell.team_id or MISSING, spell.start, spell.end or 'present', len(spell.matches),
              ', '.join(f'{formation} — {len(matches)}' for formation, matches in formation_groups(spell.matches)) or MISSING)
             for spell in found.spells]
@@ -241,11 +235,11 @@ def main(arguments):
         return print('\n'.join(f'{team_id} — {name}' for team_id, name in found.items()) or 'No data for this club, use team_id null')
     names = [argument for argument in arguments if not argument.startswith('--')]
     if len(names) != 1:
-        raise SystemExit('Example: python3 -m services.model.coach manchester-city, with --check after saving the file, or --find Salzburg')
+        raise SystemExit('Example: python3 -m services.model.coach manchester-city, with --check for the stored description, or --find Salzburg')
     club = find_club(names[0])
     data = load(club)
     if '--check' in arguments and data is None:
-        raise SystemExit(f'{club.name}: none {coach_file(club).relative_to(ROOT)}')
+        raise SystemExit(f'{club.name}: the coach is not described yet')
     found = profile(club, data)
     if found is None:
         raise SystemExit(f'{club.name}: source does not list a current coach')
@@ -253,7 +247,7 @@ def main(arguments):
     if '--check' in arguments:
         if found.stranger:
             raise SystemExit(1)
-        print(f'\ncoach.json valid, career spells {len(found.spells)}')
+        print(f'\nStored description is valid, career spells {len(found.spells)}')
 
 
 if __name__ == '__main__':

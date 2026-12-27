@@ -1,8 +1,7 @@
 """Cards, corners and set-piece goals over two years: events.md. The numbers come from the local database."""
-from contextlib import closing
 from datetime import datetime, timezone
 
-from services.database import connect
+from services.match_data import store
 from services.match_data.clubs import CLUBS
 from services.match_data.markdown import MISSING, day, number, table
 from services.match_data.restarts import window
@@ -93,13 +92,9 @@ def matches_table(matches, team_id):
 
 def render(club, db=None, moment=None):
     start, end = window(moment or datetime.now(timezone.utc))
-    if db is None:
-        with closing(connect()) as opened:
-            teams = read(opened, start, end)
-    else:
-        teams = read(db, start, end)
+    teams = read(db or store.connection(), start, end)
     matches = teams.get(club.id, [])
-    return f'''Official matches from {day(start)} to {day(end)}. Card points follow BetKing rules: a yellow is one, a red is two. A row uses only matches where the source gives both teams, so rows can cover different matches. The source has almost no Championship data, so recently promoted clubs have fewer matches. How this affects bets — in [betting rules](../../rules/betting.md).
+    return f'''Official matches from {day(start)} to {day(end)}. Card points follow BetKing rules: a yellow is one, a red is two. A row uses only matches where the source gives both teams, so rows can cover different matches. The source has almost no Championship data, so recently promoted clubs have fewer matches. How this affects bets — in [betting rules](docs/rules/betting.md).
 
 ## Two-year totals
 

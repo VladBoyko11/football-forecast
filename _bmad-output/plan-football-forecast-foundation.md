@@ -78,7 +78,7 @@ context: [AGENTS.md, docs/architecture.md, docs/sources.md]
 - [x] `forecasts/` -- forecast for 26.12.2026
 
 **Acceptance Criteria:**
-- A1: WHEN `python3 -m services.team_docs <team>` is run, the system shall overwrite three data files and not touch the description written by the agent.
+- A1: WHEN `python3 -m services.teams --refresh <team>` is run, the system shall overwrite three data files and not touch the description written by the agent.
 - A2: The system shall show, for each of six seasons, position, points, goals and home and away separately, and these numbers shall match the count from the matches.
 - A3: WHEN `python3 -m services.forecast <home> <away>` is run, the system shall show probabilities, form, absences, lineups and head-to-head matches.
 - A4: The backtest shall show the model's accuracy on seasons not used to fit the parameters, next to a simple baseline.
@@ -130,4 +130,4 @@ Quick review, 26.12.2026, one independent reviewer, 20 findings: high 2, medium 
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_forecast` -- expected: OK
 - `python3 -m services.forecast.backtest` -- expected: the model is more accurate than the baseline
-- `python3 -B docs/check_links.py` -- expected: links are working
+- `python3 -B -m services.checks.links` -- expected: links are working

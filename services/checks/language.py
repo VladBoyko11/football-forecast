@@ -1,10 +1,13 @@
-"""List stored files with Cyrillic text. The rule and its exceptions are in docs/rules/language.md."""
+"""List stored files with Cyrillic text. The rule and its exceptions are in docs/rules/language.md.
+
+Run python3 -B -m services.checks.language.
+"""
 from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-PLACES = ('*.md', 'docs/**/*', 'forecasts/**/*', 'services/**/*', '_bmad-output/**/*', '.claude/agents/*')
+ROOT = Path(__file__).resolve().parents[2]
+PLACES = ('*.md', 'docs/**/*', 'forecasts/**/*', 'services/**/*', '_bmad-output/**/*', '.claude/agents/*', 'data/context.json')
 KINDS = ('.md', '.json', '.py', '.js', '.sql')
 PAGE_LABELS = ('services/match_data/betking.py', 'services/forecast/read_line.js', 'services/test_betking.py')
 CYRILLIC = re.compile('[\u0400-\u052f]')

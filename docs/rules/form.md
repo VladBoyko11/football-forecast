@@ -9,5 +9,5 @@
 - Five home matches is a small sample. Name it, but do not build the whole forecast on it.
 - Bear the opponents in mind: 5:0 against a third-tier side does not equal 5:0 in the Premier League.
 - The form of individual players is shown by the [rating](ratings.md), not by the number of goals over a few matches.
-- The level of play in Europe is in the team's `europe.md`: it shows how the team plays against strong opponents from other leagues.
+- The level of play in Europe is on the team's `europe` page: it shows how the team plays against strong opponents from other leagues.
 - Fatigue: the forecast command shows rest days and the number of matches over three weeks.

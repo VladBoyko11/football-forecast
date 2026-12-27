@@ -32,16 +32,16 @@ Counts are modelled like goals: how many the team makes, how many the opponent a
 | Count | Match total | Home team | Away team | Trust in the model |
 |---|---|---|---|---|
 | Card points | +0.0111 ± 0.0067 | +0.0100 ± 0.0053 | +0.0122 ± 0.0059 | 35% |
-| Corners taken | +0.0035 ± 0.0045 | +0.0328 ± 0.0088 | +0.0206 ± 0.0079 | 20% on the total, 40% on a team |
-| Shots | +0.0235 ± 0.0090 | +0.0738 ± 0.0128 | +0.0629 ± 0.0112 | 35% |
-| Shots on target | +0.0067 ± 0.0041 | +0.0284 ± 0.0070 | +0.0304 ± 0.0064 | 25% |
+| Corners taken | +0.0072 ± 0.0055 | +0.0374 ± 0.0095 | +0.0210 ± 0.0083 | 20% on the total, 40% on a team |
+| Shots | +0.0325 ± 0.0099 | +0.0770 ± 0.0128 | +0.0635 ± 0.0115 | 35% |
+| Shots on target | +0.0188 ± 0.0056 | +0.0328 ± 0.0081 | +0.0355 ± 0.0071 | 25% |
 | Set-piece goals | +0.0020 ± 0.0041 | +0.0011 ± 0.0030 | +0.0007 ± 0.0028 | BetKing has no such total |
-| Penalties awarded | -0.0034 ± 0.0021 | -0.0005 ± 0.0020 | +0.0006 ± 0.0022 | 10% |
+| Penalties awarded | -0.0036 ± 0.0021 | +0.0004 ± 0.0022 | -0.0003 ± 0.0018 | 10% |
 | Goals and result | see [accuracy](forecast.md#accuracy) | | | 25–30% |
 
 - A gain above two errors is a real signal. Team corners and shots have it, cards almost.
 - The match total of corners hardly differs from the league average.
-- Set-piece goals and penalties of a team do not repeat from season to season. The model keeps them at the league average, however many a team scored before. The history is still in the team's `events.md`.
+- Set-piece goals and penalties of a team do not repeat from season to season. The model keeps them at the league average, however many a team scored before. The history is still on the team's `events` page.
 - Trust shares are a judgement: past BetKing prices are not available, so they cannot be tested. [The review](../../services/forecast/run.md#6-after-the-match) collects results of named bets for that.
 
 To repeat: `python3 -m services.model.event_checks`.

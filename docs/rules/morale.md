@@ -1,6 +1,6 @@
 # Morale
 
-Shows what mood the team and its key players are in, according to public news and match data. It is in the team's `morale.md`.
+Shows what mood the team and its key players are in, according to public news and match data. It is on the team's `morale` page.
 
 The score is subjective. It cannot be tested on past matches, so [it does not change the forecast numbers](forecast.md#morale).
 
@@ -8,8 +8,8 @@ The score is subjective. It cannot be tested on past matches, so [it does not ch
 
 | Part | Who |
 |---|---|
-| 10 news stories, their impact, the criteria "News", "Health", "Coach and dressing room", "Pressure and goals", conclusion | [Morale analyst](../../services/forecast/agents/morale-analyst.md), file `morale.json` |
-| The criteria "Role", "Level of play", "Results", the total, the `morale.md` page | code |
+| 10 news stories, their impact, the criteria "News", "Health", "Coach and dressing room", "Pressure and goals", conclusion | [Morale analyst](../../services/forecast/agents/morale-analyst.md), saved as the [morale text](team-docs.md#saving-a-text) |
+| The criteria "Role", "Level of play", "Results", the total, the `morale` page | code |
 
 ## Scale
 

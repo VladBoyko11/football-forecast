@@ -1,11 +1,15 @@
-"""Coaches: who leads a club now and every match of a coach the source knows, whatever club it was with."""
+"""Coaches: who leads a club now and every match of a coach the source knows, whatever club it was with.
+
+Only season_managers and find_teams go online: the first for the database refresh, the second to look up a club id.
+"""
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from services.match_data import store
 from services.match_data.clubs import CLUBS
-from services.match_data.matches import (
-    CURRENT_SEASON, SEASONS, fetch_matches, fetch_raw_matches, home_grounds, is_neutral, league_history, match_settled)
-from services.match_data.source import PREMIER_LEAGUE, fetch, fetch_many
+from services.match_data.matches import CURRENT_SEASON, SEASONS, fetch_raw_matches, league_history, team_matches
+from services.match_data.source import PREMIER_LEAGUE, fetch
+from services.match_data.squads import sheets
 
 SEARCHED_COMPETITIONS = ('8', '10', '1', '2', '5', '6', '1125', '335')
 DATE_SLACK = timedelta(days=7)
@@ -51,9 +55,9 @@ def season_managers(season):
         cursor = f'&_next={following}'
 
 
-def current_coach(club):
-    """Return the coach in charge now, None when the post is empty."""
-    active = [raw for raw in season_managers(CURRENT_SEASON) if raw.get('activelyManaging') == club.id]
+def coach_in_charge(managers, team_id):
+    """Pick the coach in charge from the source list, None when the post is empty."""
+    active = [raw for raw in managers if raw.get('activelyManaging') == team_id]
     if not active:
         return None
     raw = max(active, key=lambda one: one['dates'].get('joinedClub', ''))
@@ -61,20 +65,26 @@ def current_coach(club):
                  raw['dates'].get('birth', ''))
 
 
-def formation_name(team):
-    """Return the formation, a diamond said in English, empty when the source has none."""
-    return ((team.get('formation') or {}).get('formation') or '').replace(' diamond', ', diamond')
+def current_coach(club):
+    """Return the coach in charge now, None when the post is empty."""
+    found = store.rows('SELECT coach_id,name,joined,born FROM coaches WHERE team_id=?', (club.id,))
+    return Coach(*found[0]) if found else None
 
 
-def match_sides(match):
-    """Return {side: (coach id, coach name, formation)}, empty strings for what the source does not know."""
-    teams = fetch(f'{PREMIER_LEAGUE}/v3/matches/{match.id}/lineups', settled=match_settled(match))
-    sides = {}
-    for side in ('home', 'away'):
-        team = teams.get(f'{side}_team') or {}
-        head = next((raw for raw in team.get('managers') or [] if raw.get('type') == 'Manager'), {})
-        sides[side] = head.get('id', ''), full_name(head) if head else '', formation_name(team)
-    return sides
+def head_of(team):
+    """Return (coach id, coach name) from a raw team sheet, empty strings when it names no head coach."""
+    head = next((raw for raw in team.get('managers') or [] if raw.get('type') == 'Manager'), {})
+    return head.get('id', ''), full_name(head) if head else ''
+
+
+def match_sides(matches):
+    """Return {side: (coach id, coach name, formation)} for each match, empty strings for what the source does not know."""
+    known, found = sheets(tuple(match.id for match in matches)), []
+    for match in matches:
+        pair = {side: known.get((match.id, team)) for side, team in (('home', match.home_id), ('away', match.away_id))}
+        found.append({side: (sheet['coach_id'] or '', sheet['coach'] or '', (sheet['formation'] or '').replace(' diamond', ', diamond'))
+                      if sheet else ('', '', '') for side, sheet in pair.items()})
+    return found
 
 
 def season_of(day):
@@ -86,7 +96,7 @@ def league_jobs(coach):
     """Return {team id: (name, days of his league matches)} before the present job, from team sheets, which always name a coach."""
     matches = [match for match in league_history() if match.finished]
     jobs = {}
-    for match, sides in zip(matches, fetch_many(match_sides, matches)):
+    for match, sides in zip(matches, match_sides(matches)):
         day = match.kickoff.date()
         for side, team_id, name in (('home', match.home_id, match.home), ('away', match.away_id, match.away)):
             if sides[side][0] == coach.id and day.isoformat() < coach.joined:
@@ -105,19 +115,19 @@ def is_his(coach_id, named_id, day, start, end):
     return start - slack <= day and (end is None or day <= end + slack)
 
 
+def spell_seasons(start, end):
+    """Return seasons a job touched, up to the current one."""
+    return range(season_of(start), min(season_of(end or date.today()), CURRENT_SEASON) + 1)
+
+
 def spell_matches(coach_id, team_id, start, end, has_exact_dates=False):
     """Return official matches of the club in these years where this very coach was in charge."""
-    seasons = range(season_of(start), min(season_of(end or date.today()), CURRENT_SEASON) + 1)
-    matches = []
-    for season in seasons:
-        grounds = home_grounds(season) if season in SEASONS else {}
-        matches += [(match, is_neutral(match, grounds)) for match in fetch_matches(f'team={team_id}', season)
-                    if match.finished and not match.is_friendly]
+    matches = [match for season in spell_seasons(start, end) for match in team_matches(team_id, season) if match.finished]
     found = []
-    for (match, neutral), sides in zip(matches, fetch_many(match_sides, [match for match, _ in matches])):
+    for match, sides in zip(matches, match_sides(matches)):
         own, rival = sides[match.side(team_id)], sides['away' if match.side(team_id) == 'home' else 'home']
         if is_his(coach_id, own[0], match.kickoff.date(), start, end) if has_exact_dates else own[0] == coach_id:
-            found.append(CoachMatch(match.at_neutral(neutral), team_id, own[2], rival[2], rival[0], rival[1], not own[0]))
+            found.append(CoachMatch(match, team_id, own[2], rival[2], rival[0], rival[1], not own[0]))
     return found
 
 

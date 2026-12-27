@@ -17,12 +17,12 @@ CREATE TABLE match_stats(
 );
 CREATE TABLE match_xg(match_id TEXT PRIMARY KEY REFERENCES matches,home REAL,away REAL,source TEXT);
 CREATE TABLE lineups(
- match_id TEXT REFERENCES matches,team_id TEXT REFERENCES teams,formation TEXT,manager TEXT,coach_id TEXT,
+ match_id TEXT REFERENCES matches,team_id TEXT REFERENCES teams,formation TEXT,manager TEXT,coach_id TEXT,coach TEXT,shape TEXT,
  PRIMARY KEY(match_id,team_id)
 );
 CREATE TABLE match_players(
  match_id TEXT, team_id TEXT, player_id TEXT REFERENCES players, slot INTEGER, position TEXT, started INTEGER,
- minutes INTEGER, goals INTEGER, assists INTEGER,
+ minutes INTEGER, goals INTEGER, assists INTEGER, name TEXT,
  PRIMARY KEY(match_id,team_id,player_id), FOREIGN KEY(match_id,team_id) REFERENCES lineups
 );
 CREATE INDEX player_history ON match_players(player_id,match_id);
@@ -39,8 +39,26 @@ CREATE TABLE availability(
  PRIMARY KEY(player_id,observed_at)
 );
 CREATE INDEX squad_status ON availability(team_id,observed_at);
-CREATE TABLE team_context(
- team_id TEXT PRIMARY KEY REFERENCES teams,profile TEXT NOT NULL,coach TEXT NOT NULL,morale TEXT NOT NULL
+CREATE TABLE team_texts(
+ team_id TEXT NOT NULL REFERENCES teams,kind TEXT NOT NULL CHECK(kind IN ('profile','coach','morale')),
+ updated TEXT NOT NULL,content TEXT NOT NULL,PRIMARY KEY(team_id,kind,updated)
+);
+CREATE TABLE coaches(team_id TEXT PRIMARY KEY REFERENCES teams,coach_id TEXT NOT NULL,name TEXT NOT NULL,joined TEXT NOT NULL,born TEXT NOT NULL);
+CREATE TABLE standings(
+ season INTEGER,team_id TEXT REFERENCES teams,part TEXT CHECK(part IN ('overall','home','away')),position INTEGER,played INTEGER,
+ won INTEGER,drawn INTEGER,lost INTEGER,goals_for INTEGER,goals_against INTEGER,points INTEGER,PRIMARY KEY(season,team_id,part)
+);
+CREATE TABLE season_stats(season INTEGER,team_id TEXT REFERENCES teams,stats TEXT NOT NULL,PRIMARY KEY(season,team_id));
+CREATE TABLE fantasy_players(
+ code TEXT PRIMARY KEY,id INTEGER UNIQUE,team_code TEXT NOT NULL,web_name TEXT NOT NULL,first_name TEXT,second_name TEXT,element_type INTEGER,
+ status TEXT,news TEXT,news_added TEXT,chance_of_playing_next_round INTEGER,form REAL,minutes INTEGER,goals_scored INTEGER,assists INTEGER,
+ expected_goals REAL,expected_assists REAL,yellow_cards INTEGER,bps INTEGER
+);
+CREATE INDEX fantasy_team ON fantasy_players(team_code);
+CREATE TABLE player_matches(player_id TEXT REFERENCES players,kickoff TEXT,minutes INTEGER,bps INTEGER,PRIMARY KEY(player_id,kickoff));
+CREATE TABLE tactics(
+ slug TEXT PRIMARY KEY,kind TEXT NOT NULL CHECK(kind IN ('formation','style')),title TEXT NOT NULL,recognised_by TEXT NOT NULL,summary TEXT NOT NULL,
+ strengths TEXT NOT NULL,weaknesses TEXT NOT NULL,matchups TEXT NOT NULL,advice TEXT NOT NULL
 );
 CREATE TABLE news(
  id INTEGER PRIMARY KEY,team_id TEXT NOT NULL REFERENCES teams,day TEXT NOT NULL,url TEXT NOT NULL,
@@ -60,13 +78,9 @@ CREATE TRIGGER news_changed AFTER UPDATE ON news BEGIN
  INSERT INTO news_search(news_search,rowid,title,why,about) VALUES('delete',old.id,old.title,old.why,old.about);
  INSERT INTO news_search(rowid,title,why,about) VALUES(new.id,new.title,new.why,new.about);
 END;
-CREATE TABLE context_history(
- team_id TEXT NOT NULL REFERENCES teams,kind TEXT NOT NULL,updated TEXT NOT NULL,content TEXT NOT NULL,
- PRIMARY KEY(team_id,kind,updated)
-);
 CREATE TABLE officials(match_id TEXT PRIMARY KEY REFERENCES matches,referee TEXT NOT NULL);
 CREATE TABLE coach_spells(coach_id TEXT,coach TEXT,start TEXT,end TEXT,team_id TEXT,club TEXT,details TEXT,
  PRIMARY KEY(coach_id,start,club));
 CREATE TABLE forecasts(path TEXT PRIMARY KEY,match_id TEXT REFERENCES matches,report TEXT NOT NULL);
 CREATE TABLE sync_state(resource TEXT PRIMARY KEY,version TEXT NOT NULL,observed_at TEXT NOT NULL);
-PRAGMA user_version=2;
+PRAGMA user_version=3;

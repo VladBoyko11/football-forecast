@@ -2,25 +2,30 @@
 from collections import Counter, defaultdict
 from statistics import mean
 
+from services.match_data import store
 from services.match_data.analysis import record
 from services.match_data.markdown import mean as average, number, table
 from services.match_data.matches import CURRENT_SEASON, all_match_stats, league_history, season_name, team_matches
-from services.match_data.squads import match_lineup
-from services.match_data.source import ROOT, fetch_many
+from services.match_data.squads import all_match_formations, team_lineups
 from services.model.formations import FORMATION_SEASONS
 from services.model.styles import METRICS, TRAITS, league_styles
 
 UNKNOWN = 'unknown'
 
 
+@store.remembered
+def described():
+    """Return slugs of formations and styles that have a description."""
+    return {row['slug'] for row in store.rows('SELECT slug FROM tactics')}
+
+
 def scheme_link(formation):
     """Link a formation to its description when there is one."""
-    file = ROOT / 'docs' / 'tactics' / 'schemes' / f'{formation}.md'
-    return f'[{formation}](../../tactics/schemes/{formation}.md)' if file.exists() else formation or UNKNOWN
+    return f'[{formation}](tactics:{formation})' if formation in described() else formation or UNKNOWN
 
 
 def trait_link(trait):
-    return f'[{trait.title.lower()}](../../tactics/styles/{trait.slug}.md)'
+    return f'[{trait.title.lower()}](tactics:{trait.slug})'
 
 
 def group_row(title, matches, team_id, stats):
@@ -39,7 +44,7 @@ def season_formations(team_id, seasons):
     rows = []
     for season in seasons:
         matches = [match for match in team_matches(team_id, season) if match.finished and match.is_league]
-        used = Counter(lineup.formation for lineup in fetch_many(lambda match: match_lineup(match, team_id), matches))
+        used = Counter(lineup.formation for lineup in team_lineups(matches, team_id))
         schemes = ', '.join(f'{scheme_link(formation)} — {count}' for formation, count in used.most_common())
         rows.append((season_name(season), schemes or 'no data'))
     return table(['Premier League season', 'Formations and match counts'], rows)
@@ -68,13 +73,13 @@ def render(club):
     matches = [match for match in team_matches(club.id, CURRENT_SEASON) if match.finished]
     stats, styles = all_match_stats(matches), league_styles(league_history())[CURRENT_SEASON]
     own, rival = defaultdict(list), defaultdict(list)
-    sides = fetch_many(lambda match: (match_lineup(match, club.id), match_lineup(match, match.opponent_id(club.id))), matches)
-    for match, (lineup, other) in zip(matches, sides):
-        own[lineup.formation].append(match)
-        rival[other.formation].append(match)
+    for match, shapes in zip(matches, all_match_formations(matches)):
+        mine = 0 if match.side(club.id) == 'home' else 1
+        own[shapes[mine]].append(match)
+        rival[shapes[1 - mine]].append(match)
     traits = [trait for trait in TRAITS if styles[club.id].has(trait)]
     main = max(own, key=lambda formation: len(own[formation]))
-    return f'''Main formation — {scheme_link(main)}, {len(own[main])} of {len(matches)} matches. Top-six Premier League styles for this team: {', '.join(trait_link(trait) for trait in traits) or 'none'}. Comparing styles — in [style comparison](../../tactics/styles.md) and [formation comparison](../../tactics/formations.md).
+    return f'''Main formation — {scheme_link(main)}, {len(own[main])} of {len(matches)} matches. Top-six Premier League styles for this team: {', '.join(trait_link(trait) for trait in traits) or 'none'}. Comparing styles — in [style comparison](tactics:styles) and [formation comparison](tactics:formations).
 
 ## Team formations
 

@@ -6,7 +6,9 @@ import re
 from textwrap import shorten
 
 from services.database import career, chances, history, require_english, sync
+from services.database.migrate import refresh_lineups
 from services.database.news import find_news
+from services.database.texts import RUN_TABLE
 from services.forecast import brief
 from services.forecast.prediction import Prediction, predict, view_teams
 from services.match_data.betking import parse
@@ -19,11 +21,6 @@ from services.model.events import METRICS, SIDES, expectations, load_games
 from services.model.markets import Pricer, book_problem, leanings, price, title
 from services.model.verdict import choose
 
-RUN_TABLE = """CREATE TABLE IF NOT EXISTS forecast_runs(
-    id INTEGER PRIMARY KEY, match_id TEXT NOT NULL REFERENCES matches(id),
-    observed_at TEXT NOT NULL, kickoff TEXT NOT NULL, evidence TEXT NOT NULL,
-    report TEXT NOT NULL, CHECK(observed_at < kickoff)
-)"""
 NOTE_FIELDS = {'fixture_id', 'observed_at', 'tempo', 'confidence', 'deep_side', 'summary', 'alternate', 'sources'}
 NOTE_LENGTH = 700
 SHOWN_BETS, SHOWN_LEANINGS, SHOWN_NEWS = 6, 4, 3
@@ -82,7 +79,7 @@ def check_note(note, fixture, now):
             raise ValueError(f'{field} must have 1 to {NOTE_LENGTH} characters')
     sources = note['sources']
     if not isinstance(sources, list) or not sources or any(link_errors('Match character', url) for url in sources):
-        raise ValueError('Cite pages from docs/sources.md in sources')
+        raise ValueError('Cite pages from docs/rules/sources.md in sources')
     return note
 
 
@@ -129,10 +126,11 @@ def team_summary(db, team, cutoff):
     summary = dict(club=team.club.name, formation=team.lineup.formation, official=team.lineup.is_official,
                    starters=[p.name for p in team.lineup.starters],
                    unavailable=[p.name for p in team.statuses.values() if (p.is_out or p.is_doubtful) and not p.has_left])
-    row = db.execute('SELECT coach,morale FROM team_context WHERE team_id=?', (team.club.id,)).fetchone()
     for key in ('coach', 'morale'):
-        content = json.loads(row[key]) if row else None
-        if content and content['updated'] <= day:
+        row = db.execute('SELECT content FROM team_texts WHERE team_id=? AND kind=? AND updated<=? ORDER BY updated DESC LIMIT 1',
+                         (team.club.id, key, day)).fetchone()
+        content = json.loads(row[0]) if row else None
+        if content:
             summary[key] = dict(updated=content['updated'], conclusion=shorten(without_links(content['conclusion']), width=320, placeholder=' …'))
     summary['news'] = [dict(date=item['day'], title=item['title'], url=item['url'])
                        for item in find_news(db, team.club.id, until=day, limit=SHOWN_NEWS)]
@@ -270,7 +268,7 @@ def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id
     cutoff = utcnow()
     fixture = upcoming(db, clubs, cutoff, fixture_id)
     note, book = check_note(note, fixture, cutoff), parse(line) if line else None
-    fetch(f'{PREMIER_LEAGUE}/v3/matches/{fixture.id}/lineups', max_age=0)
+    refresh_lineups(db, fixture)
     teams = view_teams(fixture, *clubs, without, include_stats=detail)
     prediction = baseline(db, fixture, teams, cutoff)
     referee = referee_of(fixture)

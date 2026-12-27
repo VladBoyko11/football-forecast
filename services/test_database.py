@@ -2,14 +2,17 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest import TestCase
+from unittest import TestCase, mock
+import json
 import sqlite3
 
-from services.database import SQL, VERSION, backup, connect, require_english
-from services.database.news import find_news, save_news, save_version
+from services.database import SQL, VERSION, backup, connect, migrate, require_english, sync, texts
+from services.database.news import find_news, save_news
+from services.database.texts import export, restore, save_tactic, save_text
 from services.match_data import restarts
 from services.match_data.clubs import CLUBS
-from services.team_docs import events
+from services.match_data.source import SourceError
+from services.teams import events
 
 NOW = datetime(2026, 12, 27, tzinfo=timezone.utc)
 
@@ -57,12 +60,84 @@ class NewsHistory(TestCase):
         self.assertEqual(find_news(self.db, words='striker'), [])
         self.assertEqual(len(find_news(self.db, words='goalkeeper')), 1)
 
-    def test_assessments_keep_one_copy_per_review_date(self):
+    def test_every_review_of_a_text_is_kept(self):
+        club = CLUBS[0]
+        self.db.execute('INSERT OR IGNORE INTO teams VALUES(?,?,?)', (club.id, club.slug, club.name))
         for updated, mood in (('2026-12-01', 'low'), ('2026-12-20', 'good'), ('2026-12-20', 'better')):
-            save_version(self.db, '1', 'morale', {'updated': updated, 'conclusion': mood})
-        rows = self.db.execute('SELECT updated,content FROM context_history ORDER BY updated').fetchall()
+            save_text(self.db, club, 'morale', {'updated': updated, 'conclusion': mood, 'news': []})
+        rows = self.db.execute('SELECT updated,content FROM team_texts ORDER BY updated').fetchall()
         self.assertEqual([row['updated'] for row in rows], ['2026-12-01', '2026-12-20'])
         self.assertIn('better', rows[1]['content'])
+
+
+TACTIC = dict(slug='low-block', kind='style', title='Low block', recognised_by='Deep tackles', summary='Defends deep.',
+              strengths='- No space', weaknesses='- Crosses', matchups='Useful against possession.', advice='The first goal matters.')
+
+
+class TrackedCopy(TestCase):
+    def test_texts_news_and_tactics_survive_the_loss_of_the_database(self):
+        club = CLUBS[0]
+        coach = dict(updated='2026-12-20', coach='A Coach', coach_id='77', conclusion='Attacks.', style=[],
+                     career=[{'club': club.name, 'team_id': club.id, 'from': '2025-07-01', 'to': None}])
+        with TemporaryDirectory() as folder:
+            first, second, path = connect(':memory:'), connect(':memory:'), Path(folder) / 'context.json'
+            for db in (first, second):
+                self.addCleanup(db.close)
+            first.execute('INSERT INTO teams VALUES(?,?,?)', (club.id, club.slug, club.name))
+            save_text(first, club, 'profile', '# Profile', NOW.date())
+            save_text(first, club, 'coach', coach)
+            save_news(first, club.id, [story(1), story(2)], NOW)
+            save_news(first, club.id, [story(2)], NOW)
+            save_tactic(first, TACTIC)
+            restore(second, export(first, path))
+            for table in ('team_texts', 'news', 'tactics', 'coach_spells'):
+                query = f'SELECT * FROM {table}'
+                self.assertEqual([tuple(row) for row in second.execute(query)], [tuple(row) for row in first.execute(query)], table)
+            self.assertEqual(len(find_news(second, words='striker')), 2)
+
+    def test_interrupted_first_import_still_restores_forecast_runs(self):
+        run = dict(id=5, match_id='m', observed_at='2026-12-01', kickoff='2026-12-02', evidence='{}', report='Report')
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'context.json'
+            path.write_text(json.dumps({'team_texts': [], 'news': [], 'tactics': [TACTIC], 'forecast_runs': [run]}), encoding='utf-8')
+            db = connect(':memory:')
+            self.addCleanup(db.close)
+
+            def importing(db, live, clubs):
+                with db:
+                    db.execute('''INSERT INTO matches(id,kickoff,season,competition,is_league,is_friendly,finished,home_id,away_id,home,away,is_neutral)
+                                  VALUES('m','2026-12-02',2026,'Cup',0,0,0,?,?,'A','B',0)''', (CLUBS[0].id, CLUBS[1].id))
+            restored = {'restore': restore, 'restore_runs': texts.restore_runs}
+            with mock.patch.object(texts, 'EXPORT', path), \
+                    mock.patch.object(texts, 'restore', lambda db: restored['restore'](db, path)), \
+                    mock.patch.object(texts, 'restore_runs', lambda db: restored['restore_runs'](db, path)):
+                with mock.patch.object(migrate, 'synchronize', side_effect=SourceError('down')), self.assertRaises(SourceError):
+                    sync(db)
+                self.assertFalse(migrate.is_filled(db))
+                with mock.patch.object(migrate, 'synchronize', side_effect=importing):
+                    sync(db)
+        self.assertTrue(migrate.is_filled(db))
+        self.assertEqual(db.execute('SELECT id FROM forecast_runs').fetchone()[0], 5)
+        self.assertEqual(db.execute('SELECT slug FROM tactics').fetchone()[0], 'low-block')
+
+    def test_export_never_shrinks_the_tracked_copy(self):
+        with TemporaryDirectory() as folder:
+            full, empty, path = connect(':memory:'), connect(':memory:'), Path(folder) / 'context.json'
+            for db in (full, empty):
+                self.addCleanup(db.close)
+            save_tactic(full, TACTIC)
+            before = export(full, path).read_text(encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'more rows than the database in tactics'):
+                export(empty, path)
+            self.assertEqual(path.read_text(encoding='utf-8'), before)
+
+    def test_incomplete_or_foreign_tactic_is_refused(self):
+        db = connect(':memory:')
+        self.addCleanup(db.close)
+        for change in ({'kind': 'trick'}, {'extra': '1'}, {'summary': chr(1040)}):
+            with self.assertRaises(ValueError):
+                save_tactic(db, {**TACTIC, **change})
+        self.assertEqual(db.execute('SELECT count(*) FROM tactics').fetchone()[0], 0)
 
 
 class TeamPage(TestCase):
@@ -84,20 +159,29 @@ class TeamPage(TestCase):
         self.assertIn('4 : —', text)
 
 
+VERSION_1 = '''CREATE TABLE teams(id TEXT PRIMARY KEY,slug TEXT UNIQUE,name TEXT);
+    CREATE TABLE players(id TEXT PRIMARY KEY,name TEXT); CREATE TABLE matches(id TEXT PRIMARY KEY);
+    CREATE TABLE lineups(match_id TEXT,team_id TEXT); CREATE TABLE match_players(match_id TEXT,player_id TEXT);
+    CREATE TABLE team_context(team_id TEXT PRIMARY KEY,profile TEXT,coach TEXT,morale TEXT);
+    CREATE TABLE sync_state(resource TEXT,version TEXT,observed_at TEXT);
+    CREATE TABLE news(team_id TEXT,title TEXT); INSERT INTO news VALUES('1','Old');
+    INSERT INTO teams VALUES('1','one','One');
+    INSERT INTO team_context VALUES('1','# One','{"updated":"2026-12-01"}','{"updated":"2026-12-02"}');
+    CREATE TABLE forecast_runs(id INTEGER); INSERT INTO forecast_runs VALUES(7); PRAGMA user_version=1;'''
+
+
 class Versions(TestCase):
     def test_older_database_is_copied_then_upgraded(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'football.db'
             old = sqlite3.connect(str(path))
-            old.executescript('''CREATE TABLE teams(id TEXT PRIMARY KEY,slug TEXT,name TEXT);
-                CREATE TABLE matches(id TEXT PRIMARY KEY); CREATE TABLE sync_state(resource TEXT);
-                CREATE TABLE news(team_id TEXT,title TEXT); INSERT INTO news VALUES('1','Old');
-                CREATE TABLE forecast_runs(id INTEGER); INSERT INTO forecast_runs VALUES(7); PRAGMA user_version=1;''')
+            old.executescript(VERSION_1)
             old.close()
             db = connect(path)
             self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], VERSION)
             self.assertEqual(db.execute('SELECT id FROM forecast_runs').fetchone()[0], 7)
-            self.assertEqual(find_news(db), [])
+            self.assertEqual([tuple(row) for row in db.execute('SELECT kind,updated FROM team_texts ORDER BY kind')],
+                             [('coach', '2026-12-01'), ('morale', '2026-12-02'), ('profile', '2026-12-02')])
             db.close()
             self.assertEqual(len(list((Path(folder) / 'backups').glob('*.db'))), 1)
 
@@ -110,10 +194,12 @@ class Versions(TestCase):
             with self.assertRaises(ValueError):
                 connect(path)
 
-    def test_new_and_upgraded_databases_have_the_same_news_tables(self):
+    def test_new_and_upgraded_databases_share_the_added_tables(self):
         fresh = (SQL / 'schema.sql').read_text(encoding='utf-8')
-        upgrade = (SQL / 'upgrade_2.sql').read_text(encoding='utf-8')
-        self.assertIn(upgrade[upgrade.index('CREATE TABLE news('):upgrade.index('PRAGMA user_version')], fresh)
+        for name in ('coaches', 'standings', 'season_stats', 'fantasy_players', 'player_matches', 'tactics', 'team_texts'):
+            upgrade = (SQL / 'upgrade_3.sql').read_text(encoding='utf-8')
+            start = upgrade.index(f'CREATE TABLE {name}(')
+            self.assertIn(upgrade[start:upgrade.index(');', start)], fresh, name)
 
     def test_backup_is_a_readable_copy(self):
         with TemporaryDirectory() as folder:

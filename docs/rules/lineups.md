@@ -2,7 +2,7 @@
 
 ## Before publication
 
-1. Open the team's `lineups.md`: all the season's lineups, formations, changes between matches, the most frequent defensive lines and central pairings.
+1. Read the team's `lineups` page (`python3 -m services.teams <team> lineups`): all the season's lineups, formations, changes between matches, the most frequent defensive lines and central pairings.
 2. The code builds the expected lineup. It takes the formation from the last Premier League match and puts one available player in each place. It looks at starts in the last six matches, where each older one counts half as much, at starts in this particular place recently and over the season, and at the usual position. When the team lacks its own player for a place, it takes one who plays next to it, and puts nobody in an unfamiliar place: it would rather write that it is empty. The rows go from goalkeeper to attack, within a row from right to left.
    - Anyone who started at least half of the last six matches but did not make the lineup is named separately. The code cannot tell one match on the bench through illness or rest apart from losing their place, so look for a news story about them.
    - Accuracy on 854 Premier League team lineups from the 2025/26 and 2026/27 seasons, when it is known who is missing from the squad: 9.25 players out of 11 and 8.36 in their own place. Selection by units alone gave 9.18 and 4.32. Substitutions were guessed correctly in 567 out of 909, so check every important one against the news.
@@ -11,7 +11,7 @@
 
 ## Absences
 
-- Fantasy gives the list of injured, suspended and doubtful players. For each one who affects the forecast, find a second [source](../sources.md#news-sources).
+- Fantasy gives the list of injured, suspended and doubtful players. For each one who affects the forecast, find a second [source](sources.md#news-sources).
 - The forecast command shows importance: share of the season's minutes, goals, starts in the last five matches, [rating](ratings.md).
 - The code counts the absence of a chance creator itself based on the [lineup](forecast.md#lineup). If the club has confirmed an absence but Fantasy has not yet, pass the name with the `--without` flag. The code does not count the absence of a goalkeeper or defenders, so name it among the risks.
 - With four yellow cards in the Premier League, the next one before round 19 means missing a match.
@@ -51,10 +51,10 @@ The weights and thresholds are an expert choice: by them, Newcastle's and Manche
 
 **A key player** has two of four traits: starts at least 60% of matches, is in the team's top five by rating, in the top three by xG+xA, in the top three by minutes. Anyone who has played less than a quarter of the season's minutes is not considered key: the team has played without them, and their figures rest on a short stretch. When such a player returns from injury, mention it separately.
 
-**The regular lineup** here means those who have started most often over the whole season, it is recorded in the team's `lineups.md`. Do not confuse them with those who have been starting recently: they are covered by the "Recent starters" line in the forecast, meaning half of the last six Premier League matches.
+**The regular lineup** here means those who have started most often over the whole season, it is recorded on the team's `lineups` page. Do not confuse them with those who have been starting recently: they are covered by the "Recent starters" line in the forecast, meaning half of the last six Premier League matches.
 
 - Only a published lineup is rated. An expected one is not.
 - If the lineup came out without a formation, positions are not checked and the score is calculated from the rest.
 - The role is taken from the source's formation. A player may be nominally placed in one spot and play in another.
 - The rating compares a team with itself. A strong club's reserves may be better than a weaker club's regulars, the [ratings](ratings.md) are there for that.
-- Do not record what was gathered before a match in the team documentation. It goes into the [forecast analysis](forecast.md#lineup-quality).
+- Do not record what was gathered before a match in the team texts. It goes into the [forecast analysis](forecast.md#lineup-quality).

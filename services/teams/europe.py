@@ -96,7 +96,7 @@ def render(club):
         f'### {season_name(season)}\n\n'
         f'{matches_table([match for match in european if match.season == season], club.id)}'
         for season in reversed(present)) or NO_MATCHES
-    return f'''European seasons: {len(present)} of {len(SEASONS)}, including the current season. Qualifying rounds and some super cups are missing. See [coverage gaps](../../sources.md#gaps). Interpretation — in [forecast rules](../../rules/forecast.md#european-competitions).
+    return f'''European seasons: {len(present)} of {len(SEASONS)}, including the current season. Qualifying rounds and some super cups are missing. See [coverage gaps](docs/rules/sources.md#gaps). Interpretation — in [forecast rules](docs/rules/forecast.md#european-competitions).
 
 ## Results by season
 

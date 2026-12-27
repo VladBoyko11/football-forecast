@@ -118,4 +118,4 @@ Quick review, 17 findings, 27.12.2026. High 4, medium 9, low 4, all fixed.
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_model services.test_forecast services.test_morale services.test_lineup_quality services.test_coach` -- expected: OK
 - `python3 -m services.model.coach manchester-city --check` -- expected: the file is correct
-- `python3 -m services.team_docs.structure` -- expected: the structure is the same
+- `python3 -m services.teams.structure` -- expected: the structure is the same

@@ -9,7 +9,7 @@ from services.model.formations import Effect, FormationMatch, pair_effects, shif
 from services.model.goals import fit, outcome
 from services.model.styles import LEADERS, METRICS, TRAITS, season_styles
 from services.model.verdict import choose, result_of
-from services.team_docs import head_to_head, tactics
+from services.teams import head_to_head, tactics
 from services.test_match_data import REGULARS, lineup
 
 START = datetime(2026, 8, 1, tzinfo=timezone.utc)

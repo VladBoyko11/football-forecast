@@ -13,7 +13,7 @@ from services.match_data.markdown import number, table
 from services.match_data.matches import league_history, season_name
 from services.match_data.positions import lineup_roles
 from services.match_data.source import SourceError
-from services.match_data.squads import starting_lineup
+from services.match_data.squads import team_lineups
 
 TUNING_SEASONS = (2023, 2024)
 TEST_SEASONS = (2025, 2026)
@@ -84,12 +84,9 @@ def judge_expected(expected, started, previous):
 
 
 def lineup_hits(team_id, season):
-    """Judge the expected line-up of every league match by places and by lines, knowing only who was not in the squad.
-
-    League line-ups alone are used: cups and substitutions would take a request for every match.
-    """
+    """Judge the expected line-up of every league match by places and by lines, knowing only who was not in the squad."""
     matches = [match for match in league_history() if match.season == season and match.finished and team_id in (match.home_id, match.away_id)]
-    lineups = [starting_lineup(match, team_id) for match in matches]
+    lineups = team_lineups(matches, team_id)
     hits = []
     for index in range(LINEUP_WINDOW, len(lineups)):
         started, past = lineup_roles(lineups[index]), lineups[:index]

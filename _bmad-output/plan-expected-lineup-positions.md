@@ -74,4 +74,4 @@ Quick review, 13 findings, 27.12.2026. High 3, medium 7, low 3, all fixed.
 
 - `python3 -m services.model.backtest --lineups` -- expected: no fewer players than with the old method, more places
 - tests of six modules `services/test_*.py` -- expected: OK
-- `python3 -m services.team_docs.structure`, `python3 -B docs/check_links.py`
+- `python3 -m services.teams.structure`, `python3 -B -m services.checks.links`

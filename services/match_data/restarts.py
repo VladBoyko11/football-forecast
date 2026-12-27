@@ -12,7 +12,7 @@ import sqlite3
 
 from services.match_data.clubs import CLUBS, find_club
 from services.match_data.matches import match_settled
-from services.match_data.source import PREMIER_LEAGUE, ROOT, SourceError, cache_file, fetch, fetch_many
+from services.match_data.source import PREMIER_LEAGUE, ROOT, SourceError, cache_file, fetch
 
 COLUMNS = ('yellow', 'red', 'card_points', 'corners', 'corners_taken', 'corner_goals', 'free_kick_goals',
            'penalty_goals', 'direct_fk_goals', 'yellow_events', 'unclassified_goals')
@@ -206,21 +206,16 @@ def extract(match, live=False):
                                          ('awayTeam', match.away_id, match.away_goals))]
 
 
-def populate(db, matches, live=False):
-    """Upsert all cached data. Only backfill missing/expired sources within two years."""
+def populate(db, matches):
+    """Store counts of finished matches of the covered clubs from saved responses."""
     db.execute(SCHEMA)
     db.execute('CREATE INDEX IF NOT EXISTS restarts_team ON restarts(team_id,match_id)')
     db.execute(VIEW)
-    start, end = window()
     clubs = {club.id for club in CLUBS}
-    unique = {m.id: m for m in matches if m.finished and not m.is_friendly and m.kickoff < end
+    unique = {m.id: m for m in matches if m.finished and not m.is_friendly
               and (m.home_id in clubs or m.away_id in clubs)}
-
-    def collect(match):
-        return extract(match, live and start <= match.kickoff)
-
-    for pair in fetch_many(collect, unique.values()) if live else map(collect, unique.values()):
-        db.executemany(UPSERT, pair)
+    for match in unique.values():
+        db.executemany(UPSERT, extract(match))
 
 
 METRICS = {

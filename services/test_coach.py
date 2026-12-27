@@ -1,17 +1,13 @@
 from dataclasses import replace
 from datetime import date
-from pathlib import Path
 from unittest import TestCase, main, mock
-import json
-import tempfile
 
 from services.forecast import brief
 from services.match_data import coaches
 from services.match_data.clubs import find_club
 from services.model import coach
-from services.team_docs import __main__ as team_docs
-from services.team_docs import coach as page
-from services.team_docs.structure import TEMPLATES, file_problems
+from services.teams import coach as page
+from services.teams.structure import TEMPLATES, page_problems
 from services.test_match_data import raw_match
 
 TODAY = date(2026, 12, 27)
@@ -49,19 +45,19 @@ class Data(TestCase):
     def test_only_matches_with_this_coach_are_kept(self):
         matches = [raw_match(matchId=str(index), homeTeam={'id': '8', 'name': 'Chelsea', 'score': 1}) for index in range(3)]
         sides = {'0': '77', '1': '99', '2': '77'}
-        with mock.patch.object(coaches, 'fetch_matches', return_value=matches), mock.patch.object(coaches, 'home_grounds', return_value={}), \
-                mock.patch.object(coaches, 'match_sides', side_effect=lambda match: {
-                    'home': (sides[match.id], 'A', '4-3-3'), 'away': ('5', 'B', '')}):
+        with mock.patch.object(coaches, 'team_matches', return_value=matches), \
+                mock.patch.object(coaches, 'match_sides', side_effect=lambda found: [
+                    {'home': (sides[match.id], 'A', '4-3-3'), 'away': ('5', 'B', '')} for match in found]):
             found = coaches.spell_matches('77', '8', date(2024, 7, 1), date(2025, 5, 1))
         self.assertEqual([(one.match.id, one.formation, one.rival_id) for one in found], [('0', '4-3-3', '5'), ('2', '4-3-3', '5')])
 
     def sheets(self, matches, named):
         """Replace the source: matches of any club in the season, and the coach each home sheet names."""
-        patches = [mock.patch.object(coaches, 'fetch_matches', side_effect=lambda query, season: [
-                       match for match in matches if coaches.season_of(match.kickoff.date()) == season and query == f'team={match.home_id}']),
-                   mock.patch.object(coaches, 'home_grounds', return_value={}), mock.patch.object(coaches, 'league_history', return_value=matches),
-                   mock.patch.object(coaches, 'match_sides', side_effect=lambda match: {
-                       'home': (named[match.id], 'A', '4-3-3'), 'away': ('5', 'B', '')})]
+        patches = [mock.patch.object(coaches, 'team_matches', side_effect=lambda team_id, season: [
+                       match for match in matches if coaches.season_of(match.kickoff.date()) == season and team_id == match.home_id]),
+                   mock.patch.object(coaches, 'league_history', return_value=matches),
+                   mock.patch.object(coaches, 'match_sides', side_effect=lambda found: [
+                       {'home': (named[match.id], 'A', '4-3-3'), 'away': ('5', 'B', '')} for match in found])]
         for patch in patches:
             patch.start()
             self.addCleanup(patch.stop)
@@ -98,9 +94,9 @@ class Data(TestCase):
             self.assertEqual([coaches.find_teams(text) for text in ('wolverhampton', 'Wolves', 'salzburg', 'Manchester City', 'manchester city')],
                              [{'39': 'Wolverhampton Wanderers'}] * 2 + [{'857': 'FC Salzburg'}] + [{'43': 'Manchester City'}] * 2)
 
-    def test_friendlies_and_unfinished_matches_are_left_out(self):
-        matches = [raw_match(competition='Friendly'), raw_match(period='PreMatch')]
-        with mock.patch.object(coaches, 'fetch_matches', return_value=matches), mock.patch.object(coaches, 'home_grounds', return_value={}):
+    def test_unfinished_matches_are_left_out(self):
+        with mock.patch.object(coaches, 'team_matches', return_value=[raw_match(period='PreMatch')]), \
+                mock.patch.object(coaches, 'match_sides', return_value=[]):
             self.assertEqual(coaches.spell_matches('77', '43', date(2026, 7, 1), None), [])
 
     def test_season_starts_in_july(self):
@@ -110,9 +106,8 @@ class Data(TestCase):
         def raw(coach_id, active, joined):
             return {'id': coach_id, 'activelyManaging': active, 'name': {'first': 'A', 'last': coach_id}, 'dates': {'joinedClub': joined}}
         rows = [raw('old', None, '2020-01-01'), raw('new', '43', '2026-07-01'), raw('other', '4', '2026-08-01')]
-        with mock.patch.object(coaches, 'season_managers', return_value=rows):
-            self.assertEqual(coaches.current_coach(find_club('manchester-city')).id, 'new')
-            self.assertIsNone(coaches.current_coach(find_club('hull-city')))
+        self.assertEqual(coaches.coach_in_charge(rows, '43').id, 'new')
+        self.assertIsNone(coaches.coach_in_charge(rows, '88'))
 
 
 class Description(TestCase):
@@ -141,18 +136,17 @@ class Description(TestCase):
 
     def test_outlets_outside_the_list_are_refused(self):
         found = coach.problems(description(style=[{'text': 'Plays on the ground.', 'url': 'https://unknown.test/a'}]), TODAY)
-        self.assertEqual(found, ['style 1: publisher unknown.test not in docs/sources.md, verify it and add it there'])
+        self.assertEqual(found, ['style 1: publisher unknown.test not in docs/rules/sources.md, verify it and add it there'])
 
     def test_malformed_file_is_described_instead_of_crashing(self):
         for data in (None, [], {}, description(coach=7), description(coach=' '), description(coach_id=77), description(career=None), description(career=[]), description(style='text'), description(updated=None)):
             self.assertTrue(coach.problems(data, TODAY), data)
 
-    def test_wrong_file_is_refused_and_a_missing_one_is_not_an_error(self):
-        with tempfile.TemporaryDirectory() as folder:
-            self.assertIsNone(coach.load(find_club('hull-city'), folder))
-            (Path(folder) / 'coach.json').write_text(json.dumps(description(career=[])), encoding='utf-8')
+    def test_wrong_description_is_refused_and_a_missing_one_is_not_an_error(self):
+        with mock.patch.object(coach.store, 'team_text', side_effect=[None, description(career=[])]):
+            self.assertIsNone(coach.load(find_club('hull-city')))
             with self.assertRaisesRegex(coach.CoachError, 'career'):
-                coach.load(find_club('hull-city'), folder)
+                coach.load(find_club('hull-city'))
 
 
 class ProfileOfCoach(TestCase):
@@ -194,7 +188,7 @@ class Page(TestCase):
     def test_sections_and_columns_match_the_template(self):
         template = (TEMPLATES / 'coach.md').read_text(encoding='utf-8')
         for found in (profile(description()), profile(), profile(stranger='Pep Other'), None):
-            self.assertEqual(file_problems('coach.md', template, self.render(found)), [])
+            self.assertEqual(page_problems('coach.md', template, self.render(found)), [])
 
     def test_gaps_are_named(self):
         text = self.render(profile(description()))
@@ -219,13 +213,6 @@ class Page(TestCase):
         found.spells[-1].matches[0] = replace(found.spells[-1].matches[0], is_dated=True)
         self.assertIn('Matches attributed by employment dates because the coach was unnamed — 1', self.render(found))
 
-    def test_wrong_file_leaves_the_team_folder_untouched(self):
-        pages = [('form.md', 'form', mock.Mock(render=lambda club: 'new')), ('coach.md', 'coach', mock.Mock(render=mock.Mock(side_effect=coach.CoachError('broken'))))]
-        with tempfile.TemporaryDirectory() as folder, mock.patch.object(team_docs, 'refresh'), mock.patch.object(team_docs, 'TEAMS', Path(folder)), mock.patch.object(team_docs, 'PAGES', pages):
-            with self.assertRaisesRegex(SystemExit, 'No files changed. broken'):
-                team_docs.main(['manchester-city'])
-            self.assertEqual(list(Path(folder).iterdir()), [])
-
 
 class Brief(TestCase):
     def test_coaches_are_compared_even_with_a_broken_file(self):
@@ -236,7 +223,7 @@ class Brief(TestCase):
         self.assertIn('4-2-3-1 — 100%', text)
         self.assertIn('1-0-1, goals 2:3', text)
         self.assertIn('unavailable from source', text)
-        self.assertIn('coach.json contains errors', text)
+        self.assertIn('coach description contains errors', text)
         self.assertIn('coach unknown', text)
 
     def test_reason_for_a_missing_description_is_named(self):

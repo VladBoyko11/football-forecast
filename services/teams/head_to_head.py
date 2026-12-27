@@ -40,7 +40,7 @@ def render(club):
                     [summary_row(club, rival, matches) for rival, matches in known])
     sections = '\n\n'.join(f'### {rival.name}\n\n{matches_table(club, matches)}' for rival, matches in known)
     note = f'\n\nNo recorded meetings with these clubs: {absent}.' if absent else ''
-    return f'''Available official games since {season_name(SEASONS[0])} against current Premier League clubs. W-D-L and goals — from this team's perspective. Neutral finals and semi-finals are excluded from “home” and “away”. [Source gaps](../../sources.md#gaps) affect the Championship and super cups. Interpretation — in [forecast rules](../../rules/forecast.md#head-to-head).
+    return f'''Available official games since {season_name(SEASONS[0])} against current Premier League clubs. W-D-L and goals — from this team's perspective. Neutral finals and semi-finals are excluded from “home” and “away”. [Source gaps](docs/rules/sources.md#gaps) affect the Championship and super cups. Interpretation — in [forecast rules](docs/rules/forecast.md#head-to-head).
 
 ## Summary
 

@@ -1,8 +1,6 @@
 # {Team}: current form
 
-See also: {links to the team's other files}
-
-{The file is written by the code, `services/team_docs/form.py`. Only the structure is here: the sections and columns are the same for all teams.}
+{The page is built by the code, `services/teams/form.py`. Only the structure is here: the sections and columns are the same for all teams.}
 
 ## Summary
 

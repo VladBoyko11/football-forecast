@@ -1,15 +1,29 @@
-"""Refresh the comparison of formations and tactics: python3 -m services.tactics_docs."""
-from collections import defaultdict
-from statistics import mean, pstdev
+"""Read descriptions and comparisons of formations and styles from the local database.
 
+python3 -m services.tactics                                   what there is
+python3 -m services.tactics low-block 4-2-3-1                 descriptions
+python3 -m services.tactics formations styles#style-matchups  comparisons calculated from the matches
+python3 -m services.tactics --save draft.json                 a new or corrected description
+"""
+from collections import defaultdict
+from contextlib import closing
+from pathlib import Path
+from statistics import mean, pstdev
+import json
+import sys
+
+from services.database import connect
+from services.database.texts import export, save_tactic
+from services.match_data import store
 from services.match_data.clubs import club_name
-from services.match_data.markdown import MISSING, now, number, table
+from services.match_data.markdown import MISSING, number, table
 from services.match_data.matches import CURRENT_SEASON, league_history, season_name
-from services.match_data.source import ROOT, SourceError
+from services.match_data.source import SourceError
 from services.model.formations import FORMATION_SEASONS, formation_matches, pair_effects
 from services.model.styles import LEADERS, METRICS, STYLE_SEASONS, TRAITS, league_styles, trait_clashes
+from services.teams.sections import section_of
+from services.teams.tactics import scheme_link
 
-FOLDER = ROOT / 'docs' / 'tactics'
 LEAST_FORMATION = 20
 LEAST_PAIR = 15
 LEAST_CLASH = 10
@@ -35,18 +49,14 @@ def uneven(rows):
     return [row.surplus for row in rows if row.own != row.rival]
 
 
-def scheme_link(formation):
-    return f'[{formation}](schemes/{formation}.md)' if (FOLDER / 'schemes' / f'{formation}.md').exists() else formation
-
-
 def trait_link(trait):
-    return f'[{trait.title}](styles/{trait.slug}.md)'
+    return f'[{trait.title}](tactics:{trait.slug})'
 
 
 def head(title):
     return f'''# {title}
 
-Generated {now():%d.%m.%Y %H:%M} Kyiv time using `python3 -m services.tactics_docs`. Do not edit manually. Descriptions and navigation — in [tactics](README.md), forecast use — in [rules](../rules/forecast.md#formations).
+How this affects the forecast — in [rules](docs/rules/forecast.md#formations).
 '''
 
 
@@ -127,17 +137,74 @@ Per-match averages, rank in parentheses. Teams sorted by points.
 '''
 
 
-def main():
-    try:
-        history = league_history()
-        pages = {'formations.md': formations_page(history), 'styles.md': styles_page(history)}
-    except SourceError as error:
-        raise SystemExit(f'Source unavailable, tactics reports unchanged: {error}')
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    for name, text in pages.items():
-        (FOLDER / name).write_text(text, encoding='utf-8')
-    print(f'Updated {", ".join(pages)} in {FOLDER.relative_to(ROOT)}')
+COMPARISONS = {'formations': formations_page, 'styles': styles_page}
+LINK = 'tactics:'
+
+
+def description(slug):
+    """Return the stored description of a formation or a style."""
+    found = store.rows('SELECT * FROM tactics WHERE slug=?', (slug,))
+    if not found:
+        raise SystemExit(f'No tactic {slug}. {index()}')
+    row = found[0]
+    return f'''# {row['title']}
+
+{row['summary']}
+
+Recognised by: {row['recognised_by']}.
+
+## Strengths
+
+{row['strengths']}
+
+## Weaknesses
+
+{row['weaknesses']}
+
+## Against whom
+
+{row['matchups']}
+
+## In the forecast
+
+{row['advice']}'''
+
+
+def index():
+    names = {kind: ', '.join(row['slug'] for row in store.rows('SELECT slug FROM tactics WHERE kind=? ORDER BY slug', (kind,)))
+             for kind in ('formation', 'style')}
+    return f"Formations: {names['formation']}. Styles: {names['style']}. Comparisons: {', '.join(COMPARISONS)}."
+
+
+def read(target):
+    """Return a description or a comparison, or one section of it."""
+    name, _, wanted = target[len(LINK):].partition('#') if target.startswith(LINK) else target.partition('#')
+    text = COMPARISONS[name](league_history()) if name in COMPARISONS else description(name)
+    return section_of(text, wanted) if wanted else text
+
+
+def save(path):
+    """Store a description and update the tracked copy."""
+    with closing(connect()) as db:
+        with db:
+            save_tactic(db, json.loads(Path(path).read_text(encoding='utf-8')))
+        export(db)
+    store.forget()
+    print('Saved')
+
+
+def main(arguments):
+    if arguments[:1] == ['--save'] and len(arguments) == 2:
+        return save(arguments[1])
+    if any(argument.startswith('--') for argument in arguments):
+        raise SystemExit(__doc__)
+    print('\n\n'.join(read(target).strip() for target in arguments) or index())
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main(sys.argv[1:])
+    except SourceError as error:
+        raise SystemExit(f'Source unavailable: {error}')
+    except ValueError as error:
+        raise SystemExit(str(error))

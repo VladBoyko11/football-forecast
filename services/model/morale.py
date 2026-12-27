@@ -1,16 +1,15 @@
 """Morale of players and the team by fixed criteria: python3 -m services.model.morale <team> [--check]."""
 from dataclasses import dataclass
 from datetime import date, timedelta
-from pathlib import Path
-import json
 import sys
 
+from services.match_data import store
 from services.match_data.analysis import player_seasons, record
 from services.match_data.clubs import find_club
 from services.match_data.markdown import MISSING, now, number, table
 from services.match_data.matches import CURRENT_SEASON, standing, team_matches
 from services.match_data.robots import link_errors
-from services.match_data.source import ROOT, SourceError
+from services.match_data.source import SourceError
 from services.match_data.squads import availability, departed, team_lineups
 from services.model.ratings import league_ratings
 
@@ -208,23 +207,18 @@ def problems(data, today=None):
     return errors + ([] if data.get('conclusion') else ['conclusion: missing conclusion'])
 
 
-def morale_file(club):
-    return ROOT / 'docs' / 'teams' / club.slug / 'morale.json'
-
-
-def load(club, folder=None):
-    """Return the agent's file, None when the team was not assessed yet."""
-    file = Path(folder) / 'morale.json' if folder else morale_file(club)
-    if not file.exists():
-        return None
-    try:
-        data = json.loads(file.read_text(encoding='utf-8'))
-    except ValueError as error:
-        raise MoraleError(f'{club.name}: morale.json unreadable: {error}')
+def checked(club, data):
+    """Return a valid assessment or list what to fix."""
     found = problems(data)
     if found:
-        raise MoraleError(f'{club.name}: correct morale.json:\n- ' + '\n- '.join(found))
+        raise MoraleError(f'{club.name}: correct the morale assessment:\n- ' + '\n- '.join(found))
     return data
+
+
+def load(club):
+    """Return the stored assessment, None when the team was not assessed yet."""
+    data = store.team_text(club.id, 'morale')
+    return None if data is None else checked(club, data)
 
 
 def mentioned_players(data):
@@ -267,6 +261,16 @@ def signals_text(club, signals):
             + table(['Player', 'Minutes', f'Starts in last {RECENT_MATCHES}', 'Previously', 'Role', 'Rating change', 'Level', 'Status'], rows))
 
 
+def check_players(club, data):
+    """Compare the assessed players with those the data asks for."""
+    known = [signal.name for signal in key_players(club, mentioned_players(data))]
+    missing, unknown = [name for name in known if name not in data['players']], mentioned_players(data) - set(known)
+    if missing:
+        raise MoraleError(f'{club.name}: missing player assessments: {", ".join(missing)}')
+    if unknown:
+        raise MoraleError(f'{club.name}: these names do not match players, who played this season and remain at the club: {", ".join(sorted(unknown))}')
+
+
 def main(arguments):
     names = [argument for argument in arguments if not argument.startswith('--')]
     if len(names) != 1:
@@ -276,14 +280,9 @@ def main(arguments):
         return print(signals_text(club, key_players(club)))
     data = load(club)
     if data is None:
-        raise SystemExit(f'{club.name}: none {morale_file(club).relative_to(ROOT)}')
-    known = [signal.name for signal in key_players(club, mentioned_players(data))]
-    missing, unknown = [name for name in known if name not in data['players']], mentioned_players(data) - set(known)
-    if missing:
-        raise MoraleError(f'{club.name}: missing player assessments: {", ".join(missing)}')
-    if unknown:
-        raise MoraleError(f'{club.name}: these names do not match players, who played this season and remain at the club: {", ".join(sorted(unknown))}')
-    print(f'{club.name}: morale.json valid, stories {len(data["news"])}, players {len(data["players"])}')
+        raise SystemExit(f'{club.name}: morale is not assessed yet')
+    check_players(club, data)
+    print(f'{club.name}: stored morale is valid, stories {len(data["news"])}, players {len(data["players"])}')
 
 
 if __name__ == '__main__':

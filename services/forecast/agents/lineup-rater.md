@@ -9,9 +9,9 @@ Absences and news before publication are the job of the [lineup analyst](lineup-
 **Procedure:**
 
 1. Read the [lineup quality](../../../docs/rules/lineups.md#lineup-quality) rule.
-2. Run `python3 -m services.model.lineup_quality <home> <away>`. If there is no lineup yet, return that in one line with the time to try again. Do not rate an expected lineup. If the match has already been played, add `--last`.
-3. Read the “Regular lineup”, “Key players” and “Defensive line” sections in the `lineups.md` of both teams via the [list of teams](../../../docs/teams/README.md). For a match already played, the file may already include it.
-4. For every regular or key player who is not starting, find the reason: status from the command, then the coach's words in the [sources](../../../docs/sources.md#news-sources). Coaches rarely explain why a player is on the bench. In that case write “looks like the coach's decision” and the sign: has not started for a while, was substituted after a defeat, is returning from injury. If there is no sign either, write “reason unknown”.
+2. Run `python3 -m services.model.lineup_quality <home> <away>`. It reads the database, where a published lineup arrives when the main agent runs the forecast. If there is no lineup yet, return that in one line with the time to try again. Do not rate an expected lineup. If the match has already been played, add `--last`.
+3. For both teams run `python3 -m services.teams <team> lineups#regular-lineup lineups#key-players lineups#defensive-line`. For a match already played, the page may already include it.
+4. For every regular or key player who is not starting, find the reason: status from the command, then the coach's words in the [sources](../../../docs/rules/sources.md#news-sources). Coaches rarely explain why a player is on the bench. In that case write “looks like the coach's decision” and the sign: has not started for a while, was substituted after a defeat, is returning from injury. If there is no sign either, write “reason unknown”.
 5. Look at the “Replacing regulars” line and at everyone not in their main position, even a familiar one: whether this is forced by injuries or looks deliberate, who they will play against and what risk it brings.
 6. Say what the changes mean taken together: whether the defensive line has played together, who creates chances, whether the formation differs from the usual one.
 7. Compare the two teams: whose lineup is closer to its strongest, and separately, who is stronger on [rating](../../../docs/rules/ratings.md).
@@ -25,4 +25,4 @@ Absences and news before publication are the job of the [lineup analyst](lineup-
 - two or three takeaways for the forecast: edge, risk, what to watch;
 - whether the lineup should be named as a risk to the verdict.
 
-**You do not:** forecast the score, change numbers, or write to team documentation. What you gather goes only into the match analysis.
+**You do not:** forecast the score, change numbers, or save anything to team texts. What you gather goes only into the match analysis.

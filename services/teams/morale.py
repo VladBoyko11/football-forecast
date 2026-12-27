@@ -5,7 +5,7 @@ from services.match_data.markdown import number, table
 from services.model.morale import (
     LIMIT, PLAYER_WEIGHTS, TEAM_WEIGHTS, assess, is_stale, label, load, player_marks, to_score)
 
-NOT_ASSESSED = 'Not yet assessed. News collected by [morale analyst](../../../services/forecast/agents/morale-analyst.md).'
+NOT_ASSESSED = 'Not yet assessed. News collected by [morale analyst](services/forecast/agents/morale-analyst.md).'
 PLAYER_TITLES = {'role': 'Role', 'level': 'Performance', 'news': 'News', 'health': 'Health'}
 
 
@@ -25,7 +25,7 @@ def level_text(signal):
 
 def page(team, players, news, conclusion, notice=''):
     """Keep the same sections for every team, assessed or not."""
-    return f'''Rating from 0 to 10, where 5 — neutral. Each criterion ranges from −{LIMIT} to +{LIMIT}. Criteria and weights — in [morale rules](../../rules/morale.md). This assessment uses public news and performance data. Personal feelings remain unknown.{notice}
+    return f'''Rating from 0 to 10, where 5 — neutral. Each criterion ranges from −{LIMIT} to +{LIMIT}. Criteria and weights — in [morale rules](docs/rules/morale.md). This assessment uses public news and performance data. Personal feelings remain unknown.{notice}
 
 ## Team assessment
 

@@ -1,17 +1,14 @@
 from datetime import date, timedelta
-from pathlib import Path
 from unittest import TestCase, main, mock
 import gzip
-import json
-import tempfile
 
 from services.match_data import robots
 from services.match_data.clubs import find_club
 from services.match_data.lines import DEFENCE, HOLDING, centre_backs, formation_rows, line_players, line_uses
 from services.match_data.squads import Lineup
 from services.model import morale
-from services.team_docs import europe, morale as page
-from services.team_docs.structure import TEMPLATES, file_problems, sections, team_problems
+from services.teams import europe, morale as page
+from services.teams.structure import TEMPLATES, page_problems, sections
 from services.test_match_data import REGULARS, lineup, raw_match
 
 TODAY = date(2026, 12, 27)
@@ -131,11 +128,10 @@ class Review(TestCase):
             self.assertIn(expected, found)
 
     def test_wrong_file_stops_before_anything_is_written(self):
-        with tempfile.TemporaryDirectory() as folder:
-            (Path(folder) / 'morale.json').write_text(json.dumps(review(news=[])), encoding='utf-8')
+        with mock.patch.object(morale.store, 'team_text', side_effect=[review(news=[]), None]):
             with self.assertRaisesRegex(morale.MoraleError, 'stories 0'):
-                morale.load(find_club('hull-city'), folder)
-            self.assertIsNone(morale.load(find_club('hull-city'), Path(folder) / 'none'))
+                morale.load(find_club('hull-city'))
+            self.assertIsNone(morale.load(find_club('hull-city')))
 
 
 class Page(TestCase):
@@ -148,7 +144,7 @@ class Page(TestCase):
     def test_sections_and_columns_match_the_template(self):
         template = (TEMPLATES / 'morale.md').read_text(encoding='utf-8')
         for data in (review(), None):
-            self.assertEqual(file_problems('morale.md', template, self.render(data)), [])
+            self.assertEqual(page_problems('morale.md', template, self.render(data)), [])
 
     def test_player_without_past_seasons_is_marked_and_neutral(self):
         self.assertIn('0, no previous comparison', self.render(review()))
@@ -192,32 +188,17 @@ class Structure(TestCase):
     def test_missing_section_file_and_column_are_named(self):
         template = '## A\n\n| x | y |\n\n## B\n'
         self.assertEqual(sections(template), [('A', ['x', 'y']), ('B', None)])
-        self.assertIn('missing sections: B', file_problems('f.md', template, '## A\n')[0])
-        self.assertIn('columns', file_problems('f.md', template, '## A\n\n| x |\n\n## B\n')[0])
-        self.assertIn('different section order', file_problems('f.md', template, '## B\n\n## A\n')[0])
-        self.assertEqual(file_problems('f.md', template, '## A\n\nNo data.\n\n## B\n'), [])
-
-    def test_team_folder_is_compared_with_every_template(self):
-        with tempfile.TemporaryDirectory() as folder:
-            templates, team = Path(folder) / 'team', Path(folder) / 'club'
-            templates.mkdir()
-            team.mkdir()
-            (templates / 'form.md').write_text('## A\n', encoding='utf-8')
-            (team / 'notes.md').write_text('x', encoding='utf-8')
-            (team / '.DS_Store').write_text('x', encoding='utf-8')
-            (templates / 'morale.json').write_text('{}', encoding='utf-8')
-            found = '\n'.join(team_problems(team, templates))
-        self.assertIn('missing file form.md', found)
-        self.assertIn('extra file notes.md', found)
-        self.assertIn('missing file morale.json', found)
-        self.assertNotIn('.DS_Store', found)
+        self.assertIn('missing sections: B', page_problems('f.md', template, '## A\n')[0])
+        self.assertIn('columns', page_problems('f.md', template, '## A\n\n| x |\n\n## B\n')[0])
+        self.assertIn('different section order', page_problems('f.md', template, '## B\n\n## A\n')[0])
+        self.assertEqual(page_problems('f.md', template, '## A\n\nNo data.\n\n## B\n'), [])
 
     def test_club_without_europe_keeps_every_section(self):
         with mock.patch.object(europe, 'european_history', return_value={2025: [], 2026: []}), \
                 mock.patch.object(europe, 'finished_european', return_value=[]), mock.patch.object(europe, 'team_matches', return_value=[]):
             text = europe.render(find_club('hull-city'))
         template = (TEMPLATES / 'europe.md').read_text(encoding='utf-8')
-        self.assertEqual(file_problems('europe.md', template, text), [])
+        self.assertEqual(page_problems('europe.md', template, text), [])
         self.assertIn('did not play', text)
 
 

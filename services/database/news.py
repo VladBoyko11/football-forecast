@@ -25,12 +25,6 @@ def save_news(db, team_id, stories, moment=None):
                      item['impact'], json.dumps(item['about'], ensure_ascii=False), saved, saved) for item in stories])
 
 
-def save_version(db, team_id, kind, content):
-    """Keep one copy of an assessment for each review date."""
-    db.execute('INSERT OR REPLACE INTO context_history VALUES(?,?,?,?)',
-               (team_id, kind, content['updated'], json.dumps(content, ensure_ascii=False)))
-
-
 def expression(words):
     """Quote plain words for FTS5 and keep its OR, AND and NOT operators."""
     tokens = re.findall(r'"[^"]+"|\S+', words)

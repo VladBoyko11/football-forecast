@@ -1,16 +1,28 @@
-"""Find broken links, missing headings, unlinked mentions and pages the agent cannot reach from AGENTS.md."""
+"""Find broken links, missing headings, unlinked mentions and pages the agent cannot reach from AGENTS.md.
+
+References to stored pages, like team:arsenal/form#summary and tactics:low-block, are checked in files and in stored texts.
+Run python3 -B -m services.checks.links.
+"""
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
+import json
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from services.match_data import store
+from services.match_data.clubs import CLUBS, find_club
+from services.match_data.source import ROOT
+from services.tactics.__main__ import read as read_tactic
+from services.teams.__main__ import page as team_page
+from services.teams.sections import anchor as anchor_of, headings
+
 START = 'AGENTS.md'
-CONTEXT = ('*.md', 'docs/**/*.md', 'forecasts/*.md', 'services/*/*.md', 'services/*/agents/*.md', '.claude/agents/*.md')
+CONTEXT = ('*.md', 'docs/**/*.md', 'forecasts/*.md', 'services/*.md', 'services/*/*.md', 'services/*/agents/*.md', '.claude/agents/*.md')
 EXAMPLES = ('docs/templates/team/', 'docs/templates/forecast.md')
-TEAM_PAGES, TEAM_DISTANCE = 'docs/teams/', 2
 ENTRIES = ('CLAUDE.md', '.claude/agents/')
 LINK = re.compile(r'(?<!!)\[[^\]]*\]\(([^)\s]+)\)')
+REFERENCE = re.compile(r'\]\(((?:team|tactics):[^)\s]+)\)')
 BARE = re.compile(r'(?<![\w/.@-])((?:[\w-]+/)*[\w-]+\.md)\b')
 
 
@@ -22,11 +34,45 @@ def prose(text):
 
 def anchors(path):
     """Return heading anchors the way GitHub builds them."""
-    found = set()
-    for title in re.findall(r'^#{1,6} +(.+?) *$', path.read_text(encoding='utf-8'), re.M):
-        title = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', title)
-        found.add(re.sub(r'[^\w\- ]', '', title.lower()).replace(' ', '-'))
+    return {anchor_of(title) for _, title, _ in headings(path.read_text(encoding='utf-8'))}
+
+
+@lru_cache(maxsize=None)
+def stored_anchors(name):
+    """Return anchors of a stored page, or None when there is no such page."""
+    kind, _, rest = name.partition(':')
+    try:
+        if kind == 'tactics':
+            text = read_tactic(rest)
+        else:
+            slug, _, page = rest.partition('/')
+            text = team_page(find_club(slug), page)
+    except (SystemExit, ValueError):
+        return None
+    return frozenset(anchor_of(title) for _, title, _ in headings(text))
+
+
+def reference_problems(text, drafts=None):
+    """Check references to stored pages and their sections. Drafts are {page name: text} not stored yet."""
+    found = []
+    for target in sorted(set(REFERENCE.findall(text))):
+        name, _, wanted = target.partition('#')
+        draft = (drafts or {}).get(name)
+        known = stored_anchors(name) if draft is None else {anchor_of(title) for _, title, _ in headings(draft)}
+        if known is None:
+            found.append(f'no stored page — {target}')
+        elif wanted and wanted not in known:
+            found.append(f'no stored section — {target}')
     return found
+
+
+def stored_problems():
+    """Check references inside texts and tactics kept in the database."""
+    slugs = {club.id: club.slug for club in CLUBS}
+    texts = [(f'{slugs[club.id]} {kind}', store.team_text(club.id, kind)) for club in CLUBS for kind in ('profile', 'coach', 'morale')]
+    texts += [(f"tactic {row['slug']}", dict(row)) for row in store.rows('SELECT * FROM tactics')]
+    return [f'{name}: {problem}' for name, content in texts if content
+            for problem in reference_problems(content if isinstance(content, str) else json.dumps(content, ensure_ascii=False))]
 
 
 def targets(path):
@@ -44,6 +90,7 @@ def problems(path, root):
             found.append(f'missing file — {target}')
         elif anchor and anchor not in known.setdefault(file, anchors(file)):
             found.append(f'missing heading — {target}')
+    found += reference_problems(prose(path.read_text(encoding='utf-8')))
     for name in BARE.findall(LINK.sub('', prose(path.read_text(encoding='utf-8')))):
         if (root / name).exists() or (path.parent / name).exists():
             found.append(f'mentioned without a link — {name}')
@@ -71,8 +118,8 @@ def main(root=ROOT):
     reached = distances(root)
     found += [f'{names[file]}: unreachable from {START}' for file in files
               if file not in reached and not names[file].startswith(ENTRIES)]
-    found += [f'{names[file]}: more than {TEAM_DISTANCE} links from {START}' for file in files
-              if names[file].startswith(TEAM_PAGES) and reached.get(file, 0) > TEAM_DISTANCE]
+    if root == ROOT:
+        found += stored_problems()
     if found:
         print('\n'.join(found))
         return 1

@@ -1,6 +1,6 @@
 # Player ratings
 
-Every player's rating is in the team's `ratings.md`, calculated by code. The agent explains but does not change the numbers.
+Every player's rating is on the team's `ratings` page, calculated by code. The agent explains but does not change the numbers.
 
 ## Scale
 

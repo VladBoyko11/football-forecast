@@ -1,6 +1,4 @@
 """The verdict and everything behind it before one match, as Markdown."""
-import re
-
 from services.forecast.prediction import find_fixture, predict, view_teams
 from services.match_data.analysis import LAST, VENUE_NAMES, compare_lineup, player_seasons, record, result_letter
 from services.match_data.europe import european_history, finished_european
@@ -24,8 +22,8 @@ LINES = ('GK', 'DF', 'MF', 'FW')
 
 
 def team_link(club, page, title):
-    """Link a page of the team from the forecasts folder."""
-    return f'[{title}](../docs/teams/{club.slug}/{page})'
+    """Link a page of the team, read with services.teams."""
+    return f'[{title}](team:{club.slug}/{page})'
 
 
 def goals_text(count):
@@ -91,7 +89,7 @@ def tactics_text(teams):
     for team in teams:
         strong = ', '.join(trait.title.lower() for trait in TRAITS if styles[team.club.id].has(trait)) or 'no clear strength'
         lines.append(f'- {team.club.name}: formation {team.lineup.formation}, strong Premier League style — {strong}. '
-                     f'Details: {team_link(team.club, "tactics.md", "formations and tactics")}.')
+                     f'Details: {team_link(team.club, "tactics", "formations and tactics")}.')
     return '\n'.join(lines)
 
 
@@ -124,16 +122,16 @@ def europe_text(team, fixture):
     after = [match for match in upcoming(team_matches(team.club.id, CURRENT_SEASON)) if match.kickoff > fixture.kickoff]
     coming = (f' Next match in {(after[0].kickoff.date() - fixture.kickoff.date()).days} days: {after[0].competition}, '
               f'{after[0].opponent(team.club.id)}.') if after else ''
-    return f'- {team.club.name}: {text}.{coming} Details: {team_link(team.club, "europe.md", "European competitions")}.'
+    return f'- {team.club.name}: {text}.{coming} Details: {team_link(team.club, "europe", "European competitions")}.'
 
 
 def coach_profile(team):
     """Return the coach and what to say about his description. A broken file never stops the forecast."""
-    link = team_link(team.club, 'coach.md', 'coach')
+    link = team_link(team.club, 'coach', 'coach')
     try:
         found = profile(team.club, load_coach(team.club))
     except CoachError:
-        return profile(team.club), f'coach.json contains errors, check it with services.model.coach, {link}.'
+        return profile(team.club), f'the coach description contains errors, check it with services.model.coach, {link}.'
     if found is None:
         return None, ''
     if found.stranger:
@@ -141,12 +139,7 @@ def coach_profile(team):
     if not found.data:
         return found, f'career not yet documented, includes only Premier League clubs since 2021/22, {link}.'
     age = f', matches played since then: {found.played_since}' if found.played_since else ''
-    return found, f'{from_forecasts(found.data["conclusion"], team.club)} Reviewed {found.data["updated"]}{age}. Details: {link}.'
-
-
-def from_forecasts(text, club):
-    """Turn links written for the team folder into links from the forecasts folder."""
-    return re.sub(r'\]\((?!https?:|\.\./)([^)]+)\)', rf'](../docs/teams/{club.slug}/\1)', text)
+    return found, f'{found.data["conclusion"]} Reviewed {found.data["updated"]}{age}. Details: {link}.'
 
 
 def record_text(matches):
@@ -187,7 +180,7 @@ def head_to_head_text(home, away):
     return (f'{home.club.name} vs {away.club.name} since {season_name(SEASONS[0])}: {total.won}-{total.drawn}-{total.lost}, '
             f'goals {total.scored}:{total.conceded}, on average {number((total.scored + total.conceded) / total.played, 1)} per match. '
             f'At the home ground: {ground.won}-{ground.drawn}-{ground.lost}, goals {ground.scored}:{ground.conceded}. '
-            f'All matches: {team_link(home.club, "head-to-head.md", "head to head")}.\n\n{rows}')
+            f'All matches: {team_link(home.club, "head-to-head", "head to head")}.\n\n{rows}')
 
 
 def absence_table(team):
@@ -230,16 +223,16 @@ def defence_text(team):
     else:
         text += ', have not started together this season'
     return (f'{text}. Most frequent this season — {uses[0].names}, matches {len(uses[0].matches)}. '
-            f'Details: {team_link(team.club, "lineups.md", "lineups and units")}.')
+            f'Details: {team_link(team.club, "lineups", "lineups and units")}.')
 
 
 def morale_text(team):
     """Give the score from the agent's review, or say that there is none."""
-    link = team_link(team.club, 'morale.md', 'morale')
+    link = team_link(team.club, 'morale', 'morale')
     try:
         data = load(team.club)
     except MoraleError:
-        return f'- {team.club.name}: morale.json contains errors, check it with services.model.morale. This does not affect the forecast.'
+        return f'- {team.club.name}: the morale assessment contains errors, check it with services.model.morale. This does not affect the forecast.'
     if data is None:
         return f'- {team.club.name}: not yet assessed, {link}.'
     score = assess(team.club, data)[0]
@@ -251,7 +244,7 @@ def line_up_quality_text(team, ratings):
     """Judge the published line-up, never the expected one."""
     if not team.published.is_published:
         return (f'**{team.club.name}:** lineup not yet published, assessment pending. '
-                f'Regular lineup and key players: {team_link(team.club, "lineups.md", "lineups and units")}.')
+                f'Regular lineup and key players: {team_link(team.club, "lineups", "lineups and units")}.')
     season = Season(team.club, team.finished, team.lineups, team.gone, team.statuses)
     return quality_text(season, judge_team(team.published, season, ratings))
 
@@ -290,8 +283,8 @@ def detailed(fixture, teams, prediction):
     qualities = '\n\n'.join(line_up_quality_text(team, ratings) for team in teams)
     morale_lines = '\n'.join(morale_text(team) for team in teams)
     europe_lines = '\n'.join(europe_text(team, fixture) for team in teams)
-    links = '\n'.join(f'- {club.name}: {team_link(club, "README.md", "profile")}, {team_link(club, "form.md", "form")}, '
-                      f'{team_link(club, "squad.md", "lineups")}, {team_link(club, "ratings.md", "ratings")}'
+    links = '\n'.join(f'- {club.name}: {team_link(club, "profile", "profile")}, {team_link(club, "form", "form")}, '
+                      f'{team_link(club, "squad", "lineups")}, {team_link(club, "ratings", "ratings")}'
                       for club in (home_club, away_club))
     return f'''# {home_club.name} – {away_club.name}
 

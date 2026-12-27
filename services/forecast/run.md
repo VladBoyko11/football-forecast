@@ -5,15 +5,15 @@ The main agent runs it. Before starting, read the [forecast rule](../../docs/rul
 ## 1. Update the data
 
 ```sh
-python3 -m services.team_docs <home> <away>
+python3 -m services.teams --refresh <home> <away>
 python3 -m services.forecast <home> <away>
 ```
 
-The first command refreshes the [database](../database/AGENTS.md) and the team files. The second gives a short draft: result, expected counts, what differs from the norm, absences, coach, morale and news. Add `--detail` for the full comparison of form, ratings, styles, defensive line, European competitions and head to head. If there is no team folder, first [add the team](../../docs/rules/team-docs.md#a-new-team). If a source is unavailable, stop and report it.
+The first command refreshes the [database](../database/AGENTS.md), from which the [team pages](../../docs/rules/team-docs.md#pages) are built. The second gives a short draft: result, expected counts, what differs from the norm, absences, coach, morale and news. Add `--detail` for the full comparison of form, ratings, styles, defensive line, European competitions and head to head. If a team has no profile, coach or morale text yet, first [add the team](../../docs/rules/team-docs.md#a-new-team). If a source is unavailable, stop and report it.
 
 ## 2. Read the teams
 
-The draft is usually enough. Open a team file only for a specific question, using the “Where to look” table in its profile. If a profile is more than five matches old, pass it to `team-analyst`, one agent per team. If the morale news is more than 30 days old, first pass the team to `morale-analyst`. If the coach is not described or has changed, use `coach-analyst`. When they finish, repeat both commands from step 1.
+The draft is usually enough. Open a team page only for a specific question, using the “Where to look” table in its profile (`python3 -m services.teams <team>`). If a profile is more than five matches old, pass it to `team-analyst`, one agent per team. If the morale news is more than 30 days old, first pass the team to `morale-analyst`. If the coach is not described or has changed, use `coach-analyst`. Each finishes by saving its text. Then repeat both commands from step 1.
 
 ## 3. Check lineups and absences
 
@@ -21,7 +21,7 @@ Give `lineup-analyst` the team names, the match time and the “Teams” section
 
 ### The lineup is already published
 
-Repeat the second command from step 1: it will pick up the official lineup. Give `lineup-rater` the team names, the match time and the `lineup-analyst` conclusion. It returns [lineup quality](../../docs/rules/lineups.md#lineup-quality): how close it is to the regular one, who is out of position, which key players are missing. This goes into the analysis and is not written to team files.
+Repeat the second command from step 1: it will pick up the official lineup. Give `lineup-rater` the team names, the match time and the `lineup-analyst` conclusion. It returns [lineup quality](../../docs/rules/lineups.md#lineup-quality): how close it is to the regular one, who is out of position, which key players are missing. This goes into the analysis and is not saved to team texts.
 
 ## 4. Predict the match character
 
@@ -41,10 +41,10 @@ python3 -m services.forecast <home> <away> --character data/notes/<fixture id>.j
 5. Reply in chat [in the forecast format](../../docs/rules/forecast.md#user-response): winner, score, total goals, match character, best bet with its grade, reasons, risks.
 6. If the lineup is not out yet, give the time when the forecast should be updated and say that lineup quality has not been rated yet.
 
-Every run is saved in the database and cannot be changed. To show one again: `python3 -m services.forecast --replay <id>`.
+Every run is saved in the database and `data/context.json` and cannot be changed. To show one again: `python3 -m services.forecast --replay <id>`.
 
 ## 6. After the match
 
-`python3 -m services.forecast.review` compares all saved forecasts with results: winner, side of 2.5 goals, tempo called and real, and the profit of one unit on each named bet. Refresh the teams first with `python3 -m services.team_docs <home> <away>`.
+`python3 -m services.forecast.review` compares all saved forecasts with results: winner, side of 2.5 goals, tempo called and real, and the profit of one unit on each named bet. Refresh the teams first with `python3 -m services.teams --refresh <home> <away>`.
 
 On request, add the score and total goals to the “Result” section and to the [list of forecasts](../../forecasts/README.md). Write what came true and what did not. Do not rewrite the forecast itself.

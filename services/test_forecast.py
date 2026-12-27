@@ -2,21 +2,19 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import TestCase, main, mock
 import contextlib
-import importlib.util
 import io
 import tempfile
 
+from services.checks import links
 from services.forecast import brief, prediction
 from services.match_data.analysis import expected_lineup
 from services.match_data.clubs import find_club
 from services.match_data.positions import lineup_roles
-from services.match_data.source import ROOT, SourceError
 from services.model import backtest
 from services.model.backtest import ranked_error
 from services.model.formations import Effect
 from services.model.morale import MoraleError
 from services.model.verdict import choose
-from services.team_docs import __main__ as team_docs
 from services.test_match_data import REGULARS, lineup, status
 
 
@@ -116,50 +114,16 @@ class Brief(TestCase):
 
 class Links(TestCase):
     def test_page_without_a_path_from_the_start_is_reported(self):
-        spec = importlib.util.spec_from_file_location('check_links', ROOT / 'docs' / 'check_links.py')
-        checker = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(checker)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'docs').mkdir()
             (root / 'AGENTS.md').write_text('[a](docs/a.md)', encoding='utf-8')
             (root / 'docs' / 'a.md').write_text('# A', encoding='utf-8')
             with contextlib.redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(checker.main(root), 0)
+                self.assertEqual(links.main(root), 0)
                 (root / 'docs' / 'lost.md').write_text('# Lost', encoding='utf-8')
-                self.assertEqual(checker.main(root), 1)
+                self.assertEqual(links.main(root), 1)
         self.assertIn('docs/lost.md: unreachable', output.getvalue())
-
-
-class TeamDocs(TestCase):
-    def test_failed_source_leaves_files_untouched(self):
-        with tempfile.TemporaryDirectory() as folder:
-            club = find_club('newcastle-united')
-            target = Path(folder) / club.slug
-            target.mkdir()
-            (target / 'form.md').write_text('old', encoding='utf-8')
-            (target / 'README.md').write_text('analysis', encoding='utf-8')
-            with mock.patch.object(team_docs, 'refresh'), mock.patch.object(team_docs, 'TEAMS', Path(folder)), mock.patch.object(team_docs, 'ROOT', Path(folder)), \
-                    mock.patch.object(team_docs.seasons, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.ratings, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.tactics, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.head_to_head, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.europe, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.events, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.lineups, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.morale, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.coach, 'render', return_value='new'), \
-                    mock.patch.object(team_docs.form, 'render', return_value='new'):
-                with mock.patch.object(team_docs.squad, 'render', side_effect=['new', SourceError('down')]):
-                    with self.assertRaisesRegex(SystemExit, 'no files changed'):
-                        team_docs.main([club.slug, 'manchester-city'])
-                self.assertEqual((target / 'form.md').read_text(encoding='utf-8'), 'old')
-                with mock.patch.object(team_docs.squad, 'render', return_value='new'):
-                    team_docs.main([club.slug, 'manchester-city'])
-            self.assertIn('new', (target / 'form.md').read_text(encoding='utf-8'))
-            self.assertEqual((target / 'README.md').read_text(encoding='utf-8'), 'analysis')
-            draft = (Path(folder) / 'manchester-city' / 'README.md').read_text(encoding='utf-8')
-            self.assertTrue(draft.startswith('# Manchester City\n'))
 
 
 if __name__ == '__main__':

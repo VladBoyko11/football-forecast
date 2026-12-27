@@ -1,11 +1,16 @@
-"""Matches, tables and team statistics in one shape for every competition."""
+"""Matches, tables and team statistics in one shape for every competition, read from the local database.
+
+Only fetch_raw_matches and fetch_matches go online, for the database refresh.
+"""
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from zoneinfo import ZoneInfo
+import json
 
 from services.match_data.clubs import club_name
-from services.match_data.source import PREMIER_LEAGUE, fetch, fetch_many
+from services.match_data import store
+from services.match_data.source import PREMIER_LEAGUE, fetch
 
 LEAGUE = '8'
 CURRENT_SEASON = 2026
@@ -144,17 +149,26 @@ def fetch_matches(query, season):
     return sorted((parse_match(raw) for raw in fetch_raw_matches(query, season)), key=lambda match: match.kickoff)
 
 
+def stored_match(row):
+    """Build a match from a database row."""
+    fields = {key: row[key] for key in Match.__dataclass_fields__}
+    fields['kickoff'] = datetime.fromisoformat(fields['kickoff'])
+    for name in ('is_league', 'is_friendly', 'finished', 'is_neutral'):
+        fields[name] = bool(fields[name])
+    return Match(**fields)
+
+
+@store.remembered
 def team_matches(team_id, season):
     """Return official matches of the team in every competition, friendlies excluded."""
-    grounds = home_grounds(season)
-    return [replace(match, is_neutral=is_neutral(match, grounds))
-            for match in fetch_matches(f'team={team_id}', season) if not match.is_friendly]
+    return [stored_match(row) for row in store.rows(
+        'SELECT * FROM matches WHERE season=? AND ? IN (home_id,away_id) AND NOT is_friendly ORDER BY kickoff', (season, team_id))]
 
 
-def home_grounds(season):
+def home_grounds(matches):
     """Return {team id: grounds where the team hosts league matches}."""
     grounds = {}
-    for match in league_matches(season):
+    for match in matches:
         grounds.setdefault(match.home_id, set()).add(match.ground)
     return grounds
 
@@ -171,8 +185,12 @@ def is_neutral(match, grounds):
     return bool(match.ground) and match.home_id in grounds and match.ground not in grounds[match.home_id]
 
 
+@store.remembered
 def league_matches(season):
-    return fetch_matches(f'competition={LEAGUE}', season)
+    """Return the Premier League season. Seasons before the covered ones are stored only in part."""
+    if season not in SEASONS:
+        return []
+    return [stored_match(row) for row in store.rows('SELECT * FROM matches WHERE season=? AND is_league ORDER BY kickoff', (season,))]
 
 
 def upcoming(matches):
@@ -182,10 +200,9 @@ def upcoming(matches):
 
 
 def standing(team_id, season):
-    """Return the table row of the team with overall, home and away parts, None outside the league."""
-    url = f'{PREMIER_LEAGUE}/v5/competitions/{LEAGUE}/seasons/{season}/standings?live=false'
-    entries = fetch(url, settled=season_settled(season))['tables'][0]['entries']
-    return next((row for row in entries if row['team']['id'] == team_id), None)
+    """Return {'overall', 'home', 'away'} rows of the league table, None outside the league."""
+    found = store.rows('SELECT * FROM standings WHERE team_id=? AND season=?', (team_id, season))
+    return {row['part']: dict(row) for row in found} or None
 
 
 def league_history():
@@ -194,15 +211,21 @@ def league_history():
 
 
 def season_stats(team_id, season):
-    url = f'{PREMIER_LEAGUE}/v2/competitions/{LEAGUE}/seasons/{season}/teams/{team_id}/stats'
-    return fetch(url, settled=season_settled(season))['stats']
+    """Return season totals of the team, empty when the source has none."""
+    found = store.rows('SELECT stats FROM season_stats WHERE team_id=? AND season=?', (team_id, season))
+    return json.loads(found[0]['stats']) if found else {}
 
 
-def match_stats(match):
-    """Return statistics of a finished match as {'home': {...}, 'away': {...}}."""
-    rows = fetch(f'{PREMIER_LEAGUE}/v3/matches/{match.id}/stats', settled=match_settled(match))
-    return {row['side'].lower(): row['stats'] for row in rows}
+@store.remembered
+def stored_stats(match_ids):
+    return {(row['match_id'], row['team_id']): json.loads(row['stats'])
+            for row in store.rows_for('SELECT * FROM match_stats WHERE match_id IN ({keys})', match_ids)}
 
 
 def all_match_stats(matches):
-    return dict(zip((match.id for match in matches), fetch_many(match_stats, matches)))
+    """Return {match id: {'home': statistics, 'away': statistics}}. A side without data is left out."""
+    known, found = stored_stats(tuple(match.id for match in matches)), {}
+    for match in matches:
+        sides = (('home', match.home_id), ('away', match.away_id))
+        found[match.id] = {side: known[match.id, team] for side, team in sides if (match.id, team) in known}
+    return found

@@ -67,7 +67,7 @@ Played this season, but no longer at the club: {departures(gone, players)}.
 
 ## Expected lineup
 
-Formation from the last Premier League game. The model selects available players using three criteria: starts in the last {LINEUP_WINDOW} Premier League matches, weighted towards the latest game, starts in this role and the usual position. Method and accuracy — in [rules](../../rules/lineups.md#before-publication). Rows — goalkeeper to attack, each row from right to left. In parentheses — chance of playing for doubtful players. The official lineup appears about 75 minutes before kickoff. All season lineups and units — in [lineups](lineups.md).
+Formation from the last Premier League game. The model selects available players using three criteria: starts in the last {LINEUP_WINDOW} Premier League matches, weighted towards the latest game, starts in this role and the usual position. Method and accuracy — in [rules](docs/rules/lineups.md#before-publication). Rows — goalkeeper to attack, each row from right to left. In parentheses — chance of playing for doubtful players. The official lineup appears about 75 minutes before kickoff. All season lineups and units — in [lineups](team:{club.slug}/lineups).
 
 {expected_text(expected_lineup(league, statuses, gone, lineups), statuses)}
 

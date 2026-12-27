@@ -81,7 +81,7 @@ context: [AGENTS.md, docs/architecture.md, docs/sources.md, docs/rules/forecast.
 - [x] description of two teams and the forecast for 26.12.2026 -- update
 
 **Acceptance Criteria:**
-- A1: WHEN `python3 -m services.team_docs <team>` is run, the system shall write six team data files.
+- A1: WHEN `python3 -m services.teams --refresh <team>` is run, the system shall write six team data files.
 - A2: WHEN `python3 -m services.forecast <home> <away>` is run, the system shall first show the winner, score and total goals without percentages.
 - A3: The `services.model.checks` shall show accuracy with and without each new factor on the same matches.
 - A4: From `AGENTS.md`, the agent shall reach any fact about a team in no more than two links.
@@ -135,4 +135,4 @@ Quick review, 26.12.2026, one independent reviewer, 18 findings: high 3, medium 
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_model services.test_forecast` -- expected: OK
 - `python3 -m services.model.checks` -- expected: lineups and formations no worse than the model without them
-- `python3 -B docs/check_links.py` -- expected: links are working, no unreachable files
+- `python3 -B -m services.checks.links` -- expected: links are working, no unreachable files

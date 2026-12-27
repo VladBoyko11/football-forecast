@@ -61,7 +61,7 @@ def render(club):
     sections = '\n\n'.join(
         f'### {title}\n\n{ratings_table([rating for rating in own if rating.position == position], full_names)}'
         for position, title in LINES)
-    return f'''Scale: {one(AVERAGE)} — average Premier League regular in this position, 7.1 or more — strong, 7.7 or more — among the best. Method — in [rating rules](../../rules/ratings.md).
+    return f'''Scale: {one(AVERAGE)} — average Premier League regular in this position, 7.1 or more — strong, 7.7 or more — among the best. Method — in [rating rules](docs/rules/ratings.md).
 
 ## Strength by position
 
@@ -71,7 +71,7 @@ Minutes-weighted average for each position group this season.
 
 ## Player ratings
 
-“Previous seasons” — weighted average of the displayed seasons, favouring recent years. “Rating” shrinks towards 6.5 for players with fewer minutes. Dash — played less than one-fifth of the league season minutes. “Last {RECENT}” — Premier League matches, excluded from the forecast. Position according to Fantasy, while [absences](squad.md) use the latest match, so positions may differ.
+“Previous seasons” — weighted average of the displayed seasons, favouring recent years. “Rating” shrinks towards 6.5 for players with fewer minutes. Dash — played less than one-fifth of the league season minutes. “Last {RECENT}” — Premier League matches, excluded from the forecast. Position according to Fantasy, while [absences](team:{club.slug}/squad) use the latest match, so positions may differ.
 
 {sections}
 
@@ -79,5 +79,5 @@ Unrated, no Premier League minutes since {season_name(PAST_SEASONS[0])}: {', '.j
 
 ## Chance creators
 
-Highest xG+xA per 90 minutes: {', '.join(f'{full_names.get(player.player_id, player.name)} {number(player.creation)}' for player in creators)}. When a regular starter on this list is missing, the forecast [reduces expected goals](../../rules/forecast.md#lineup).
+Highest xG+xA per 90 minutes: {', '.join(f'{full_names.get(player.player_id, player.name)} {number(player.creation)}' for player in creators)}. When a regular starter on this list is missing, the forecast [reduces expected goals](docs/rules/forecast.md#lineup).
 '''

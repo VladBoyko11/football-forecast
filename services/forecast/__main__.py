@@ -7,6 +7,8 @@ import sqlite3
 
 from services.database import DEFAULT_DB, connect
 from services.forecast.local import replay, run
+from services.database.texts import export
+from services.match_data import store
 from services.match_data.clubs import find_club
 from services.match_data.source import SourceError
 
@@ -32,6 +34,7 @@ def main(args=None):
             parser.error('Forecast database not found')
     elif not options.home or not options.away:
         parser.error('Specify both home and away clubs, or --replay ID')
+    store.use(options.db)
     try:
         with closing(connect(options.db)) as db:
             run_id = options.replay
@@ -43,6 +46,8 @@ def main(args=None):
                               for path in (options.line, options.character))
                 run_id, text = run(db, clubs, without=options.without, line=line, note=note,
                                    detail=options.detail, fixture_id=options.fixture_id)
+                if options.db == DEFAULT_DB:
+                    export(db)
             print(f'{text}\n\nSaved forecast run {run_id}.')
     except SourceError as error:
         raise SystemExit(f'Source unavailable, no forecast: {error}') from error

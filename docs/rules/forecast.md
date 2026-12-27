@@ -7,7 +7,7 @@ A forecast is one specific result, not percentages. Format:
 > **Manchester City to win 2:1.** The score on the board is 1:2, total goals 3, over 2.5. Both teams to score. Confidence medium.
 > Character: cautious, the visitors sit deep and wait for counter-attacks. One or two sentences.
 > Best bet on BetKing: Brighton corners under 4.5 at 1.90, a fair price without a clear advantage.
-> Why: two or three reasons with links to the team files.
+> Why: two or three reasons with links to the team pages.
 > What could change the forecast: one or two things.
 
 - Take the winner or draw, score and total goals from the "Forecast" section of the `python3 -m services.forecast` command. Do not change them yourself: they are consistent with each other.
@@ -31,7 +31,7 @@ If you know from club news that someone will not play and Fantasy does not yet s
 
 ### Formations
 
-For each [pair of formations](../tactics/formations.md#formation-matchups) the goal difference beyond team strength is known. It is added to the forecast, shrunk towards zero if there are few matches. Identical formations have no effect.
+For each [pair of formations](tactics:formations#formation-matchups) the goal difference beyond team strength is known. It is added to the forecast, shrunk towards zero if there are few matches. Identical formations have no effect.
 
 ### Match character
 
@@ -43,21 +43,21 @@ These sections explain the forecast but do not change the verdict. Say so in the
 
 ### Styles
 
-Describe how the teams' [styles](../tactics/README.md#styles) fit together, using the `tactics.md` files. The differences between styles are smaller than the standard error, so they do not change the numbers directly. Use them as evidence for the [match character](character.md).
+Describe how the teams' [styles](tactics:styles) fit together, using their `tactics` pages. The differences between styles are smaller than the standard error, so they do not change the numbers directly. Use them as evidence for the [match character](character.md).
 
 ### Head to head
 
-All matches over five seasons and the current one are in the team's `head-to-head.md`. The link between past meetings and the next one beyond team strength is 0.04 with a standard error of 0.03, that is, there is almost none. Show the history, but do not change the forecast because of it.
+All matches over five seasons and the current one are on the team's `head-to-head` page. The link between past meetings and the next one beyond team strength is 0.04 with a standard error of 0.03, that is, there is almost none. Show the history, but do not change the forecast because of it.
 
 ### Coach
 
-Take the "Coaches" section of the forecast command and the `coach.md` of both teams. Say which formation the coach usually plays, whether they have departed from it today, and what results they personally have against this club and this coach, giving the number of matches. If the coach has been at the club for less than half a season, the team's past seasons do not describe their football.
+Take the "Coaches" section of the forecast command and the `coach` pages of both teams. Say which formation the coach usually plays, whether they have departed from it today, and what results they personally have against this club and this coach, giving the number of matches. If the coach has been at the club for less than half a season, the team's past seasons do not describe their football.
 
 Tested on Premier League matches since 2024/25: the link between a coach's past results against a club and the next match beyond team strength is 0.05 ± 0.05, and that of the coach's overall contribution is −0.02 ± 0.05. So the coach profile does not change the numbers.
 
 ### European competitions
 
-For each team go through `europe.md`: how far it has got over five seasons, how it plays in Europe compared with the Premier League, at home and away, against strong sides in the knockout stage. Tested on all Premier League clubs since 2022/23: the link between European results and the next league match beyond team strength is 0.03 ± 0.03, and that of a European tie four days before the game is 0.01 ± 0.06. So do not change a Premier League match forecast because of them.
+For each team go through the `europe` page: how far it has got over five seasons, how it plays in Europe compared with the Premier League, at home and away, against strong sides in the knockout stage. Tested on all Premier League clubs since 2022/23: the link between European results and the next league match beyond team strength is 0.03 ± 0.03, and that of a European tie four days before the game is 0.01 ± 0.06. So do not change a Premier League match forecast because of them.
 
 What is really worth saying: whether the team has an important match in three or four days and whether the coach is changing the lineup. This can be seen in the "European competitions" section of the forecast command and in the [previous lineups](lineups.md).
 
@@ -69,11 +69,11 @@ Whether a lineup is the regular one, and the positions, have been tested on Prem
 
 ### Morale
 
-Take the score and conclusion from the `morale.md` of both teams. This is a [judgement based on news](morale.md), it cannot be tested on past matches, so it does not change the numbers. If the news is older than 30 days, update it first.
+Take the score and conclusion from the `morale` pages of both teams. This is a [judgement based on news](morale.md), it cannot be tested on past matches, so it does not change the numbers. If the news is older than 30 days, update it first.
 
 ### Lineup units
 
-Compare the defensive line for the match with the table in `lineups.md`: how many times it has started together and how much it has conceded. A defensive line that has not played together is a risk worth naming. Whether this makes the forecast more accurate has not been tested.
+Compare the defensive line for the match with the table on the `lineups` page: how many times it has started together and how much it has conceded. A defensive line that has not played together is a risk worth naming. Whether this makes the forecast more accurate has not been tested.
 
 ### Player ratings
 

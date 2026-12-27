@@ -6,7 +6,7 @@ from services.match_data.matches import SEASONS, league_matches, season_name, se
 
 def split_cells(part):
     return (part['played'], f"{part['won']}-{part['drawn']}-{part['lost']}",
-            f"{part['goalsFor']}:{part['goalsAgainst']}", part['points'], number(part['points'] / part['played'] if part['played'] else None))
+            f"{part['goals_for']}:{part['goals_against']}", part['points'], number(part['points'] / part['played'] if part['played'] else None))
 
 
 def league_table(rows):
@@ -30,7 +30,7 @@ def check_text(team_id, rows):
     for season, row in rows.items():
         played = [match for match in league_matches(season) if match.finished and team_id in (match.home_id, match.away_id)]
         total, overall = record(played, team_id), row['overall']
-        if (total.scored, total.conceded, total.played) != (overall['goalsFor'], overall['goalsAgainst'], overall['played']):
+        if (total.scored, total.conceded, total.played) != (overall['goals_for'], overall['goals_against'], overall['played']):
             notes.append(f'{season_name(season)} — standings and match results disagree, verify before use')
         elif total.points != overall['points']:
             notes.append(f'{season_name(season)} — from matches {total.points} points, in standings {overall["points"]}: league deduction')
@@ -87,7 +87,7 @@ def render(club):
 
 ## Other competitions
 
-Score in column “Last match” — team goals first. Shootout wins count as draws. Championship — including play-offs. Championship and super cup matches [are not available for every season](../../sources.md#gaps).
+Score in column “Last match” — team goals first. Shootout wins count as draws. Championship — including play-offs. Championship and super cup matches [are not available for every season](docs/rules/sources.md#gaps).
 
 {competitions_table(club.id)}
 '''

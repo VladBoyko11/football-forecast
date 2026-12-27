@@ -1,13 +1,13 @@
 # Coach
 
-The current coach's profile is in the team's `coach.md`. It shows which formations the coach has played over their career, what they play now and what results they personally have, whichever club they were working at.
+The current coach's profile is on the team's `coach` page. It shows which formations the coach has played over their career, what they play now and what results they personally have, whichever club they were working at.
 
 ## Who does what
 
 | Part | Who |
 |---|---|
-| Career spells, formation according to publications, style, conclusion | [Coach analyst](../../services/forecast/agents/coach-analyst.md), file `coach.json` |
-| The coach's matches, formations in the data, results against Premier League clubs, the `coach.md` page | code |
+| Career spells, formation according to publications, style, conclusion | [Coach analyst](../../services/forecast/agents/coach-analyst.md), saved as the [coach text](team-docs.md#saving-a-text) |
+| The coach's matches, formations in the data, results against Premier League clubs, the `coach` page | code |
 
 ## What is in the data
 
@@ -15,7 +15,7 @@ The current coach's profile is in the team's `coach.md`. It shows which formatio
 - There are the Premier League, English cups, Champions League, Europa League and Conference League. The Championship is there for only some years: 2021/22 is, 2023/24 is not. Matches from other leagues turn up in patches: for example, League One 2021/22, La Liga 2022/23 and 2024/25. So part of a career is visible only through publications. For a described coach the code takes all the years in the source, including those before 2021/22: for Pochettino that is the Premier League since 2013. The column "Competitions in the data" shows exactly what has been counted: at Leicester, Maresca has only cup matches.
 - While there is no description, the code finds the Premier League clubs since 2021/22 itself from the squad sheets. The source does not give the dates of arrival at and departure from previous clubs, so the first and last matches are shown.
 - In some European matches the source does not give the formation. The result is then counted, the formation is not.
-- If the coach is not named either, the match is counted by the exact dates of the spell in `coach.json`, so the departure date matters. The page states how many such matches there are.
+- If the coach is not named either, the match is counted by the exact dates of the spell in the coach text, so the departure date matters. The page states how many such matches there are.
 
 ## Career spells
 

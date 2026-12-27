@@ -5,11 +5,9 @@ import re
 import sqlite3
 
 from services.match_data.history import SeasonLine
-from services.match_data.matches import Match
-from services.match_data.source import ROOT
+from services.match_data.matches import SEASONS, stored_match
+from services.match_data.store import DEFAULT_DB, VERSION
 
-DEFAULT_DB = ROOT / 'data' / 'football.db'
-VERSION = 2
 SQL = Path(__file__).parent
 
 
@@ -68,17 +66,13 @@ def connect(path=DEFAULT_DB):
 
 
 def read_matches(db, league=False):
-    query = 'SELECT * FROM matches' + (' WHERE is_league=1' if league else '') + ' ORDER BY kickoff,id'
-    for row in db.execute(query):
-        fields = dict(row)
-        fields['kickoff'] = datetime.fromisoformat(row['kickoff'])
-        for name in ('is_league', 'is_friendly', 'is_neutral', 'finished'):
-            fields[name] = bool(fields[name])
-        yield Match(**fields)
+    """Return stored matches. League means the covered seasons, older ones belong to coaches' careers."""
+    condition = f' WHERE is_league=1 AND season>={SEASONS[0]}' if league else ''
+    return [stored_match(row) for row in db.execute(f'SELECT * FROM matches{condition} ORDER BY kickoff,id')]
 
 
 def history(db):
-    return list(read_matches(db, league=True))
+    return read_matches(db, league=True)
 
 
 def chances(db):
@@ -93,5 +87,18 @@ def career(db):
 
 
 def sync(db, live=False, clubs=()):
-    from services.database.migrate import synchronize
-    synchronize(db, live, clubs)
+    """Refresh the clubs, or everything in a database that was never filled.
+
+    A new database first gets agents' texts, news and tactics from the tracked copy, and forecast runs after the matches.
+    """
+    from services.database import migrate, texts
+    is_new = not migrate.is_filled(db) and texts.EXPORT.is_file()
+    if is_new:
+        with db:
+            texts.restore(db)
+    migrate.synchronize(db, live, clubs)
+    if is_new:
+        with db:
+            texts.restore_runs(db)
+    if not migrate.is_filled(db):
+        migrate.mark_filled(db)

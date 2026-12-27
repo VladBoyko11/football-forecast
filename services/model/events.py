@@ -7,6 +7,7 @@ from statistics import mean
 from typing import Optional
 import json
 
+from services.match_data.matches import SEASONS
 from services.model.goals import fit
 
 HALF_LIFE_DAYS = 365
@@ -92,7 +93,7 @@ def load_games(db, before):
           LEFT JOIN match_stats aws ON aws.match_id=m.id AND aws.team_id=m.away_id
           LEFT JOIN restarts home ON home.match_id=m.id AND home.team_id=m.home_id
           LEFT JOIN restarts away ON away.match_id=m.id AND away.team_id=m.away_id
-         WHERE m.finished AND m.is_league AND m.kickoff < ? ORDER BY m.kickoff,m.id''', (before.isoformat(),))
+         WHERE m.finished AND m.is_league AND m.season>={SEASONS[0]} AND m.kickoff < ? ORDER BY m.kickoff,m.id''', (before.isoformat(),))
     return [Game(row['id'], datetime.fromisoformat(row['kickoff']), row['season'], row['home_id'], row['away_id'],
                  row['home_goals'], row['away_goals'], row['referee'], tuple(side_counts(row, side) for side in SIDES))
             for row in rows]

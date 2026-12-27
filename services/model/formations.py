@@ -5,8 +5,8 @@ import json
 
 from services.match_data.history import league_chances
 from services.match_data.matches import CURRENT_SEASON
-from services.match_data.source import CACHE, fetch_many
-from services.match_data.squads import match_formations
+from services.match_data.source import CACHE
+from services.match_data.squads import all_match_formations
 from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, fit
 
 FORMATION_SEASONS = (CURRENT_SEASON - 2, CURRENT_SEASON - 1, CURRENT_SEASON)
@@ -65,7 +65,7 @@ def formation_matches(history, before=None, formations=None, chances=None):
     matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished
                and (before is None or match.kickoff < before)]
     expected = expected_history(history, FORMATION_SEASONS, chances)
-    shapes = (fetch_many(match_formations, matches) if formations is None
+    shapes = (all_match_formations(matches) if formations is None
               else (formations.get(match.id, (None, None)) for match in matches))
     rows = []
     for match, (home, away) in zip(matches, shapes):

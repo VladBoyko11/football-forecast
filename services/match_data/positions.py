@@ -4,8 +4,7 @@ from statistics import mean
 
 from services.match_data.lines import split_rows
 from services.match_data.matches import CURRENT_SEASON, league_matches
-from services.match_data.source import fetch_many
-from services.match_data.squads import match_rows
+from services.match_data.squads import all_match_rows
 
 GOALKEEPER, RIGHT_BACK, CENTRE_BACK, LEFT_BACK = 'goalkeeper', 'right-back', 'centre-back', 'left-back'
 MIDFIELDER, ATTACKING = 'central midfielder', 'attacking midfielder'
@@ -83,7 +82,7 @@ def league_role_history(before=None):
     matches = [match for season in ROLE_SEASONS for match in league_matches(season)
                if match.finished and (before is None or match.kickoff < before)]
     history = defaultdict(Counter)
-    for sides in fetch_many(match_rows, matches):
+    for sides in all_match_rows(matches):
         for formation, rows in sides:
             players, roles = [player for row in rows for player in row], formation_roles(formation)
             if len(players) == len(roles):

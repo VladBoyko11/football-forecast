@@ -11,9 +11,9 @@ from services.match_data.history import (
     CHANCE_SEASONS, history_rows, match_appearances, match_key, season_line, season_lines)
 from services.match_data.markdown import number, table
 from services.match_data.matches import PAST_SEASONS, SEASONS, league_history, season_name, team_matches
-from services.match_data.source import SourceError, fetch_many
+from services.match_data.source import SourceError
 from services.match_data.positions import POSITION_VALUES, formation_roles, position_status
-from services.match_data.squads import match_formations, match_rows
+from services.match_data.squads import all_match_formations, all_match_rows
 from services.model.formations import FORMATION_SEASONS, PRIOR_MATCHES, expected_history, shift
 from services.model.goals import fit, outcome
 from services.model.lineup_quality import WEIGHTS
@@ -126,7 +126,7 @@ def lineup_check(history, expected, changes):
 def formation_check(history, expected):
     """Replay matches day by day: a pair of formations is judged only by matches of earlier days."""
     matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
-    known = dict(zip((match.id for match in matches), fetch_many(match_formations, matches)))
+    known = dict(zip((match.id for match in matches), all_match_formations(matches)))
     surplus, count, pairs, seen = defaultdict(float), defaultdict(int), [], 0
     for _, day in groupby(matches, key=lambda match: match.kickoff.date()):
         played = [match for match in day if all(known[match.id])]
@@ -219,7 +219,7 @@ def is_after_europe(matches, moment):
 def european_checks(history, expected):
     """Correlate European results and a midweek European match with the surplus in the next league match."""
     wanted = sorted({(team, match.season) for match in history for team in (match.home_id, match.away_id)})
-    played = dict(zip(wanted, fetch_many(lambda key: [match for match in team_matches(*key) if match.finished], wanted)))
+    played = dict(zip(wanted, ([match for match in team_matches(*key) if match.finished] for key in wanted)))
     form, tired = [], []
     for match in history:
         if match.id not in expected or not match.finished:
@@ -243,7 +243,7 @@ def quality_gaps(history):
     matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
     starts, played, roles, gaps = defaultdict(Counter), Counter(), defaultdict(Counter), {}
     weights = WEIGHTS['mainness'], WEIGHTS['positions']
-    for match, sides in zip(matches, fetch_many(match_rows, matches)):
+    for match, sides in zip(matches, all_match_rows(matches)):
         found, seen = [], []
         for team, (formation, rows) in zip((match.home_id, match.away_id), sides):
             players, places, key = [player for row in rows for player in row], formation_roles(formation), (team, match.season)
@@ -287,7 +287,7 @@ def coach_checks(history, expected):
     """Correlate two records of the coaches with the surplus of the match: against this club, and overall."""
     matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
     rival, overall, by_rival, by_coach = defaultdict(list), defaultdict(list), [], []
-    for match, sides in zip(matches, fetch_many(match_sides, matches)):
+    for match, sides in zip(matches, match_sides(matches)):
         home, away = sides['home'][0], sides['away'][0]
         if not home or not away:
             continue

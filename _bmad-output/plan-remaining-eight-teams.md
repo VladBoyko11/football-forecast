@@ -19,7 +19,7 @@ context: [AGENTS.md, docs/rules/team-docs.md, docs/rules/data.md, docs/rules/coa
 
 ## Intent
 
-**Problem:** The [list of teams](../docs/teams/README.md) has no profiles for Bournemouth, Brentford, Brighton, Everton, Fulham, Hull City, Ipswich Town and Leeds United, so a forecast of their matches has nothing to rest on.
+**Problem:** The list of teams has no profiles for Bournemouth, Brentford, Brighton, Everton, Fulham, Hull City, Ipswich Town and Leeds United, so a forecast of their matches has nothing to rest on.
 
 **Approach:** Add eight profiles following the [new team rule](../docs/rules/team-docs.md#a-new-team), without changing forecast calculations. Done when the list has all 20 Premier League clubs and the structure, link, `coach.json` and `morale.json` checks pass.
 
@@ -30,13 +30,13 @@ context: [AGENTS.md, docs/rules/team-docs.md, docs/rules/data.md, docs/rules/coa
 Oneshot route: the change consists of documentation written by the existing code and existing roles. The only code at first was the list of closed sites; during the work a fix to lineups was added, see the clarifications. The repository has no commits yet, so `baseline_revision` is `NO_VCS`.
 
 1. Generate the data for eight teams via `services.team_docs`, one after another, because the API limits the request rate.
-2. Check the official sites. Brentford, Brighton, Ipswich and Leeds are open. Bournemouth, Everton, Fulham and Hull City are closed to Anthropic's robots, so they go into `services/match_data/robots.py` and the [exclusion list](../docs/sources.md#excluded-sources).
+2. Check the official sites. Brentford, Brighton, Ipswich and Leeds are open. Bournemouth, Everton, Fulham and Hull City are closed to Anthropic's robots, so they go into `services/match_data/robots.py` and the [exclusion list](../docs/rules/sources.md#excluded-sources).
 3. For each team, one subagent performs the coach-analyst, morale-analyst and team-analyst roles in turn. Only the main agent changes shared files.
 4. Update `docs/teams/README.md`, `docs/project-context.md`, refresh `docs/tactics` and check everything together.
 
 Clarifications during the work
 
-- Brighton is the only Premier League club in this season's Conference League. The source gives no formation there, and `parse_lineup` treated the lineup as empty: starts, minutes, goals and "Role" were understated. Now, without a formation, a start means the 11 players not marked as substitutes. There is a test, the gap is described in [sources](../docs/sources.md#gaps). This season the change affects only six Brighton matches. The forecast formulas are unchanged, but Brighton's input data became fuller: key players, "Role" and mood (6.7 → 6.9). The expected lineup stayed the same.
+- Brighton is the only Premier League club in this season's Conference League. The source gives no formation there, and `parse_lineup` treated the lineup as empty: starts, minutes, goals and "Role" were understated. Now, without a formation, a start means the 11 players not marked as substitutes. There is a test, the gap is described in [sources](../docs/rules/sources.md#gaps). This season the change affects only six Brighton matches. The forecast formulas are unchanged, but Brighton's input data became fuller: key players, "Role" and mood (6.7 → 6.9). The expected lineup stayed the same.
 - In `services/match_data/matches.py`, the Ukrainian name of Europa League qualifying was added: it appears in the career of the Hull City coach.
 
 ## Plan Change Log
@@ -77,6 +77,6 @@ Quick review: one lens, split between two reviewers with four teams each. 26 rem
 ## Verification
 
 - `python3 -m services.model.coach <team> --check` and `python3 -m services.model.morale <team> --check` — no errors for eight teams.
-- `python3 -m services.team_docs.structure` — the structure is the same.
-- `python3 -B docs/check_links.py` — all links are live.
+- `python3 -m services.teams.structure` — the structure is the same.
+- `python3 -B -m services.checks.links` — all links are live.
 - `python3 -B -m unittest discover -s services` — all tests pass.

@@ -20,7 +20,7 @@
 
 ## Why
 
-{First, what changed the numbers: team strength, lineups, formations, match character. Then what only explains: form, ratings, defensive line, style, coaches, morale, European competitions, head to head. Each reason with a link to a file and section.}
+{First, what changed the numbers: team strength, lineups, formations, match character. Then what only explains: form, ratings, defensive line, style, coaches, morale, European competitions, head to head. Each reason with a reference to a page and section, such as `team:arsenal/form#summary`.}
 
 ## Calculation
 

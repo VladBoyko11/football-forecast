@@ -79,7 +79,7 @@ context: [AGENTS.md, docs/architecture.md, docs/sources.md, docs/rules/team-docs
 **Acceptance Criteria:**
 - A1: The `lineups.md` shall show all matches of the season and, for each defensive line, the number of starts, results and goals conceded.
 - A2: WHEN the agent has saved `morale.json`, the system shall calculate the rating of each key player and of the team according to the rule.
-- A3: WHEN `python3 -m services.team_docs.structure` is run, the check shall pass for both teams.
+- A3: WHEN `python3 -m services.teams.structure` is run, the check shall pass for both teams.
 - A4: WHEN a new team is added, the system shall create all files with the same sections, and the description and news from the template.
 
 ## Implementation Notes
@@ -127,5 +127,5 @@ Quick review, 27.12.2026, one independent reviewer, 22 findings: high 3, medium 
 
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_model services.test_forecast services.test_morale` -- expected: OK
-- `python3 -m services.team_docs.structure` -- expected: the structure is the same
-- `python3 -B docs/check_links.py` -- expected: links are working
+- `python3 -m services.teams.structure` -- expected: the structure is the same
+- `python3 -B -m services.checks.links` -- expected: links are working

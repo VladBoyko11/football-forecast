@@ -5,7 +5,7 @@ from services.match_data.markdown import MISSING, day, number, percent, score, t
 from services.model.coach import (
     LEAST_SURPLUS, against, formation_groups, load, profile, results, surplus, surplus_text, usual_spread)
 
-NOT_DESCRIBED = 'No profile yet. Career and style provided by [coach analyst](../../../services/forecast/agents/coach-analyst.md).'
+NOT_DESCRIBED = 'No profile yet. Career and style provided by [coach analyst](services/forecast/agents/coach-analyst.md).'
 NO_COACH = 'The source does not name a current coach.'
 NOWHERE = 'no data'
 
@@ -131,7 +131,7 @@ def style_text(found):
 
 def page(who, results_now, career, formations, against, style):
     """Keep the same sections for every team, described or not."""
-    return f'''These results follow the coach across all spells covered by the source. “Competitions on record” shows coverage at each club. Coverage gaps and interpretation — in [coach rules](../../rules/coach.md).
+    return f'''These results follow the coach across all spells covered by the source. “Competitions on record” shows coverage at each club. Coverage gaps and interpretation — in [coach rules](docs/rules/coach.md).
 
 ## Current coach
 

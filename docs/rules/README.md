@@ -3,7 +3,7 @@
 | Rule | What it covers |
 |---|---|
 | [data.md](data.md) | Where to get numbers and what to do when there are none |
-| [team-docs.md](team-docs.md) | Team files, description, a new team |
+| [team-docs.md](team-docs.md) | Team pages, saving texts, references, a new team |
 | [form.md](form.md) | Current form, home and away |
 | [lineups.md](lineups.md) | Previous, expected and official lineups, absences |
 | [ratings.md](ratings.md) | Player ratings: scale, calculation, limits |

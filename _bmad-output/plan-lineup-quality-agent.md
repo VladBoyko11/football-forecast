@@ -126,4 +126,4 @@ Agent trial, 11 remarks, and Quick review, 17 findings, 27.12.2026. Some overlap
 **Commands:**
 - `python3 -B -m unittest services.test_match_data services.test_model services.test_forecast services.test_morale services.test_lineup_quality` -- expected: OK
 - `python3 -m services.model.lineup_quality newcastle-united --last` -- expected: rating of yesterday's lineup
-- `python3 -m services.team_docs.structure` -- expected: the structure is the same
+- `python3 -m services.teams.structure` -- expected: the structure is the same

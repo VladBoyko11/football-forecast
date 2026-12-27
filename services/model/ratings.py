@@ -111,8 +111,8 @@ def creation_rate(player_id, career, upto=CURRENT_SEASON):
     return (total + CREATION_PRIOR_MINUTES * usual) / (minutes + CREATION_PRIOR_MINUTES)
 
 
-def recent_rating(fantasy_id, position, base):
-    matches = recent_matches(fantasy_id)[-RECENT:]
+def recent_rating(player_id, position, base):
+    matches = recent_matches(player_id)[-RECENT:]
     minutes = sum(row['minutes'] for row in matches)
     if minutes < 90 or position not in base:
         return None
@@ -138,7 +138,7 @@ def rate_player(raw, career, bases, with_recent=False):
         seasons={season: rating for season, rating in shown.items() if season != CURRENT_SEASON},
         before=to_rating(weighted_level(past)) if past else None,
         current=shown.get(CURRENT_SEASON),
-        recent=recent_rating(raw['id'], position, bases[CURRENT_SEASON]) if with_recent else None,
+        recent=recent_rating(player_id, position, bases[CURRENT_SEASON]) if with_recent else None,
         estimate=to_rating(value), minutes=played[CURRENT_SEASON].minutes if CURRENT_SEASON in played else 0,
         evidence=evidence, creation=creation_rate(player_id, career),
     )

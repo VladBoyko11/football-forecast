@@ -14,17 +14,17 @@ Premier League, round 17, 26.12.2026 at 22:00 Kyiv time, St James' Park. Forecas
 
 What drove the numbers:
 
-- **Team strength.** On goals and xG in Premier League matches, City are stronger even away: 1.81 expected goals against 1.38. This season they create [1.98 xG per Premier League match](../docs/teams/manchester-city/form.md#summary), Newcastle [1.27](../docs/teams/newcastle-united/form.md#summary).
+- **Team strength.** On goals and xG in Premier League matches, City are stronger even away: 1.81 expected goals against 1.38. This season they create [1.98 xG per Premier League match](team:manchester-city/form#summary), Newcastle [1.27](team:newcastle-united/form#summary).
 - **Lineup.** Haaland plays, but Cherki and Ndiaye are on the bench, with Semenyo and Bouaddi in their place. This City lineup creates slightly less than usual, which took off 0.06 of a goal. Newcastle named the same eleven as at Brentford, including Burn.
-- **Formations.** Both play [4-2-3-1](../docs/tactics/schemes/4-2-3-1.md), so neither side has an edge. At 20:55 the source showed 4-3-3 for City; at 21:15 it corrected this to 4-2-3-1, with the same lineup.
+- **Formations.** Both play [4-2-3-1](tactics:4-2-3-1), so neither side has an edge. At 20:55 the source showed 4-3-3 for City; at 21:15 it corrected this to 4-2-3-1, with the same lineup.
 
 What explains the result but does not change the numbers:
 
-- **Ratings.** City are stronger in every unit: [their attack and midfield rank first in the Premier League](../docs/teams/manchester-city/ratings.md#strength-by-position), Newcastle's are [eighth and tenth](../docs/teams/newcastle-united/ratings.md#strength-by-position). On the right of the home defence is Miley, who has [dropped off noticeably](../docs/teams/newcastle-united/ratings.md#player-ratings), 5.6 against 6.9.
-- **Form.** Newcastle have the better results, [4-0-1 in their last five](../docs/teams/newcastle-united/form.md#summary) against [2-2-1](../docs/teams/manchester-city/form.md#summary). But at home Newcastle are [3-3-3](../docs/teams/newcastle-united/form.md#summary), while City are without a win in four straight Premier League away games.
-- **Style.** Newcastle's [direct play](../docs/tactics/styles/direct-play.md) against City's [possession control](../docs/tactics/styles/possession.md) and [press](../docs/tactics/styles/high-press.md). The [style pairings](../docs/tactics/styles.md#style-matchups) slightly favour City, but within the range of chance.
-- **European competitions.** City are more experienced: [six straight Champions League seasons](../docs/teams/manchester-city/europe.md#results-by-season), though their away record there is only 12-8-10. Newcastle are [not in Europe](../docs/teams/newcastle-united/europe.md#results-by-season) this season. There is no freshness edge today: both teams had 7 days' rest.
-- **Head to head.** Since 2021/22 City have [won 11 of 15](../docs/teams/newcastle-united/head-to-head.md#manchester-city), and 4 of 8 at this ground. The last meeting here, in March 2026, ended 3:1 to City.
+- **Ratings.** City are stronger in every unit: [their attack and midfield rank first in the Premier League](team:manchester-city/ratings#strength-by-position), Newcastle's are [eighth and tenth](team:newcastle-united/ratings#strength-by-position). On the right of the home defence is Miley, who has [dropped off noticeably](team:newcastle-united/ratings#player-ratings), 5.6 against 6.9.
+- **Form.** Newcastle have the better results, [4-0-1 in their last five](team:newcastle-united/form#summary) against [2-2-1](team:manchester-city/form#summary). But at home Newcastle are [3-3-3](team:newcastle-united/form#summary), while City are without a win in four straight Premier League away games.
+- **Style.** Newcastle's [direct play](tactics:direct-play) against City's [possession control](tactics:possession) and [press](tactics:high-press). The [style pairings](tactics:styles#style-matchups) slightly favour City, but within the range of chance.
+- **European competitions.** City are more experienced: [six straight Champions League seasons](team:manchester-city/europe#results-by-season), though their away record there is only 12-8-10. Newcastle are [not in Europe](team:newcastle-united/europe#results-by-season) this season. There is no freshness edge today: both teams had 7 days' rest.
+- **Head to head.** Since 2021/22 City have [won 11 of 15](team:newcastle-united/head-to-head#manchester-city), and 4 of 8 at this ground. The last meeting here, in March 2026, ended 3:1 to City.
 
 ## Calculation
 

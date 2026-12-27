@@ -106,6 +106,6 @@ The import runs in one transaction: an error leaves the previous state. A repeat
 ## Verification
 
 - Unit tests of all modules, listed in [AGENTS.md](../AGENTS.md#commands).
-- `python3 -m services.database --check`, `python3 -m services.team_docs.structure`, `python3 -B docs/check_links.py`, `python3 -B docs/check_language.py`.
+- `python3 -m services.database --check`, `python3 -m services.teams.structure`, `python3 -B -m services.checks.links`, `python3 -B -m services.checks.language`.
 - `python3 -m services.model.checks`, `event_checks` and `character_checks` on past seasons.
 - A full run for Tottenham Hotspur – Brighton with 49 real BetKing prices.

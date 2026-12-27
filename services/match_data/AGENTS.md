@@ -1,10 +1,13 @@
 # match_data
 
-The only place from which the project goes online. It only reads. Source addresses and limits are in the [list of sources](../../docs/sources.md).
+The only place from which the project goes online. It only reads. Source addresses and limits are in the [list of sources](../../docs/rules/sources.md).
+
+Readers take data from the [database](../database/AGENTS.md) through `store.py` and work offline. Only these go online: the database refresh (`snapshots.py` and the `fetch_*` functions), `season_managers` and `find_teams` in `coaches.py`, the archive readers in `history.py`, and the permission check in `robots.py`.
 
 | File | What it does |
 |---|---|
 | `source.py` | Request, retries, cache. An error is a `SourceError` with the address |
+| `store.py` | Read-only access to the database: queries, team texts, remembered results |
 | `clubs.py` | 20 Premier League clubs of 2026/27: folder name, id, English name |
 | `matches.py` | Matches from all competitions, tables, match and season statistics |
 | `squads.py` | Lineups, minutes, goals, assists, player availability |
@@ -14,7 +17,7 @@ The only place from which the project goes online. It only reads. Source address
 | `positions.py` | A player's role by formation, where they actually started, the best allocation of players to positions |
 | `lines.py` | Lineup units: who starts together |
 | `restarts.py` | Cards, corners and set-piece goals of each side, from statistics, events and commentary |
-| `snapshots.py` | Saved responses for the database import |
+| `snapshots.py` | Source responses for the database import, downloaded or from the cache |
 | `betking.py` | Turns saved BetKing prices into quotes, never goes online |
 | `robots.py` | Whether a site allows our robots to read it |
 | `meetings.py` | Head-to-head matches of two teams |

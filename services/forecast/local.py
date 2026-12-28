@@ -16,9 +16,9 @@ from services.match_data.markdown import day_and_time, number, percent, table
 from services.match_data.matches import CURRENT_SEASON, Match
 from services.match_data.robots import link_errors
 from services.match_data.source import PREMIER_LEAGUE, SourceError, fetch
-from services.model.character import CONFIDENCE, TEMPOS, foresee
+from services.model.character import CLEAR_TEMPO, CONFIDENCE, TEMPOS, foresee
 from services.model.events import METRICS, SIDES, expectations, load_games
-from services.model.markets import Pricer, book_problem, leanings, price, title
+from services.model.markets import Pricer, agrees, book_problem, leanings, pick_of, price, title
 from services.model.verdict import choose
 
 NOTE_FIELDS = {'fixture_id', 'observed_at', 'tempo', 'confidence', 'deep_side', 'summary', 'alternate', 'sources'}
@@ -145,7 +145,9 @@ def character_text(analysis, note, clubs):
     """Describe the expected game: tempo, depth, what it changed and what could turn it."""
     character = analysis.character
     names = dict(zip(SIDES, (club.name for club in clubs)))
-    lines = [f'**{character.tempo.capitalize()}.** {TEMPO_TEXT[character.tempo]}']
+    is_open_question = not note and max(character.statistical.values()) < CLEAR_TEMPO
+    lines = ['**No clear tempo yet.** Statistics do not favour a cautious, balanced or open match.' if is_open_question
+             else f'**{character.tempo.capitalize()}.** {TEMPO_TEXT[character.tempo]}']
     if character.deep_side:
         name, rival = names[character.deep_side], names[SIDES[character.deep_side == 'home']]
         lines.append(f'{name} should sit deep. That moves corners and shots to {rival}, but does not lower the goal total by itself.'
@@ -168,19 +170,21 @@ def rests_on_call(pick, plain):
     return pick.grade == 'value' and before.get((pick.market, pick.selection, pick.line), 'value') != 'value'
 
 
-def bet_text(ranked, book, clubs, problem=None, plain=()):
+def bet_text(ranked, book, clubs, score, problem=None, plain=()):
     """Name one selection, how good its price is, and the runners-up."""
     names = [club.name for club in clubs]
     if problem:
         return f'**No bet named:** {problem}.'
-    eligible = [item for item in ranked if item.is_eligible]
-    if not eligible:
+    pick = pick_of(ranked, score)
+    if pick is None:
         return '**No bet named:** no selection has both a usable price and a reasonable chance.'
-    pick = eligible[0]
+    others = [item for item in ranked if item.is_eligible and item != pick]
     verdict = {'value': 'Take it', 'fair price': 'Only if you want to bet on this match', 'overpriced': 'Better skip'}[pick.grade]
     caution = " The value rests on the analyst's call: by statistics alone this price is not a bargain." if rests_on_call(pick, plain) else ''
+    if not agrees(pick, score):
+        caution += ' It loses at the forecast score: the price is good, the outcome is not the most likely one.'
     rows = [(title(item.market, item.selection, item.line, *names), f'{item.odds:.2f}', percent(item.model), percent(item.league),
-             percent(item.bookmaker), percent(item.chance), f'{item.edge * 100:+.1f}%') for item in eligible[:SHOWN_BETS]]
+             percent(item.bookmaker), percent(item.chance), f'{item.edge * 100:+.1f}%') for item in [pick, *others][:SHOWN_BETS]]
     return f'''**{title(pick.market, pick.selection, pick.line, *names)} at {pick.odds:.2f}.** {verdict}. {GRADE_TEXT[pick.grade]}{caution} Break-even price {pick.needed_odds:.2f}.
 
 {table(['Selection', 'Price', 'This match', 'League norm', 'Bookmaker', 'Blended chance', 'Expected return'], rows)}
@@ -251,15 +255,15 @@ def replay(db, run_id):
     raise ValueError('No saved pre-match run with this ID')
 
 
-def choose_bet(book, fixture, clubs, pricer, now, plain_pricer=None):
+def choose_bet(book, fixture, clubs, pricer, now, score, plain_pricer=None):
     """Return (ranked selections, text, problem). The plain pricer ignores the analyst's call."""
     if book is None:
         problem = 'no BetKing prices supplied'
-        return [], bet_text([], None, clubs, problem), problem
+        return [], bet_text([], None, clubs, score, problem), problem
     problem = book_problem(book, fixture, now)
     ranked = [] if problem else price(book['quotes'], pricer)
     plain = price(book['quotes'], plain_pricer) if plain_pricer and not problem else ()
-    return ranked, bet_text(ranked, book, clubs, problem, plain), problem
+    return ranked, bet_text(ranked, book, clubs, score, problem, plain), problem
 
 
 def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id=None):
@@ -276,15 +280,17 @@ def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id
     analysis = analyse(games, fixture, cutoff, prediction.means, note, referee)
     plain = analyse(games, fixture, cutoff, prediction.means, None, referee) if note else None
     observed = utcnow()
-    ranked, bets, problem = choose_bet(book, fixture, clubs, analysis.pricer, observed, plain and plain.pricer)
-    eligible = [item for item in ranked if item.is_eligible]
+    verdict = choose(*analysis.means)
+    score = verdict.home_goals, verdict.away_goals
+    ranked, bets, problem = choose_bet(book, fixture, clubs, analysis.pricer, observed, score, plain and plain.pricer)
+    pick = pick_of(ranked, score)
     evidence = dict(
         fixture=fixture.id, observed_at=observed.isoformat(), referee=referee, base_means=analysis.base_means, means=analysis.means,
-        steps=prediction.steps, verdict=asdict(choose(*analysis.means)), analyst=note, without=list(without),
+        steps=prediction.steps, verdict=asdict(verdict), analyst=note, without=list(without),
         character=dict(tempo=analysis.character.tempo, deep_side=analysis.character.deep_side,
                        statistical=analysis.character.statistical, expected=analysis.character.expected),
         events={metric: asdict(item) for metric, item in analysis.events.items()},
-        pick=dict(asdict(eligible[0]), grade=eligible[0].grade) if eligible else None, bet_problem=problem,
+        pick=dict(asdict(pick), grade=pick.grade) if pick else None, bet_problem=problem,
         prices=[asdict(item) for item in ranked], teams=[team_summary(db, team, cutoff) for team in teams],
     )
     text = report(fixture, clubs, analysis, evidence, bets)

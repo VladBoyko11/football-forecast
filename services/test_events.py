@@ -3,10 +3,10 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest import TestCase
 
-from services.model.character import CONFIDENCE, TEMPOS, called, foresee, tempo_chances
+from services.model.character import CONFIDENCE, TEMPOS, called, foresee, leading, real_tempo, tempo_chances
 from services.model.events import EventModel, Expectation, Game, chance_more, chance_over, count_chances, expectations
 from services.model.goals import outcome
-from services.model.markets import (MAX_AGE, TITLES, TRUST, Pricer, book_problem, bookmaker_chances, is_won, leanings, price, title)
+from services.model.markets import (MAX_AGE, TITLES, TRUST, Priced, Pricer, book_problem, bookmaker_chances, is_won, leanings, pick_of, price, title)
 
 UTC = timezone.utc
 NOW = datetime(2026, 12, 28, 12, tzinfo=UTC)
@@ -86,6 +86,10 @@ class MatchCharacter(TestCase):
         self.assertTrue(all(abs(chance - 1 / 3) < 0.02 for chance in tempo_chances(0).values()))
         self.assertGreater(tempo_chances(2)['open'], tempo_chances(-2)['open'])
 
+    def test_tempo_is_named_only_when_it_clearly_leads(self):
+        self.assertEqual(leading({'cautious': 0.35, 'balanced': 0.34, 'open': 0.31}), 'balanced')
+        self.assertEqual(leading({'cautious': 0.25, 'balanced': 0.33, 'open': 0.42}), 'open')
+
     def test_no_call_leaves_the_tested_model_untouched(self):
         character = foresee(self.games, NOW, '4', '5')
         self.assertEqual(character.factors('goals'), (1, 1))
@@ -146,6 +150,16 @@ class BestBet(TestCase):
         for item in price([quote('1x2', 'away', 9), quote('double_chance', 'home_draw', 1.05)], self.pricer):
             self.assertFalse(item.is_eligible)
 
+    def test_weak_pick_does_not_contradict_the_forecast_but_value_may(self):
+        def item(market, selection, line, edge):
+            return Priced(market, selection, line, 2.0, 0.5, 0.5, 0.5, 0.5, edge)
+        under, corners = item('away_goals', 'under', 1.5, -0.02), item('home_corners', 'over', 4.5, -0.04)
+        self.assertEqual(pick_of([under, corners], (1, 2)), corners)
+        self.assertEqual(pick_of([under, corners], (1, 1)), under)
+        self.assertEqual(pick_of([under], (1, 2)), under)
+        self.assertEqual(pick_of([item('away_goals', 'under', 1.5, 0.05), corners], (1, 2)).market, 'away_goals')
+        self.assertIsNone(pick_of([], (1, 2)))
+
     def test_leanings_start_with_the_biggest_difference(self):
         rows = leanings(self.pricer)
         differences = [here - league for *_, here, league in rows]
@@ -174,3 +188,19 @@ class BestBet(TestCase):
             self.assertIsNotNone(book_problem({**book, **change}, fixture, NOW))
         self.assertIsNotNone(book_problem(book, fixture, fixture.kickoff))
         self.assertIsNotNone(book_problem(book, SimpleNamespace(is_league=False, is_neutral=False, kickoff=fixture.kickoff), NOW))
+
+
+class RealTempo(TestCase):
+    def test_lively_match_is_open_and_missing_counts_give_nothing(self):
+        games = season()
+        lively, calm, unknown = (Game('n', NOW, 2026, '4', '5', 0, 0, None, (counts, counts)) for counts in
+                                 (side(2, 4, 30), side(2, 4, 3), dict(side(2, 4, 10), shots=None)))
+        self.assertEqual(real_tempo(lively, games)[1], 'open')
+        self.assertEqual(real_tempo(calm, games)[1], 'cautious')
+        self.assertIsNone(real_tempo(unknown, games))
+        self.assertIsNone(real_tempo(lively, games[:10]))
+
+    def test_empty_deep_side_moves_nothing(self):
+        call = dict(tempo='balanced', confidence='low', deep_side=None)
+        character = foresee(season(), NOW, '4', '5', call)
+        self.assertEqual(*character.factors('corners_taken'))

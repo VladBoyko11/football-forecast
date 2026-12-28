@@ -60,4 +60,4 @@ To repeat the measurements: `python3 -m services.model.character_checks`. The co
 }
 ```
 
-`tempo` is `cautious`, `balanced` or `open`. `confidence` is `low`, `medium` or `high`. `deep_side` is `home`, `away` or `null`.
+`tempo` is `cautious`, `balanced` or `open`. `confidence` is `low`, `medium` or `high`. `deep_side` is `home`, `away` or `null`. With `null` the report still names a side that statistics show as deep, but no number moves because of it.

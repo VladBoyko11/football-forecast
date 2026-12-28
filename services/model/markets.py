@@ -159,6 +159,19 @@ def price(quotes, pricer):
     return sorted(found, key=lambda item: -item.edge)
 
 
+def agrees(item, score):
+    """Tell whether a selection wins at the forecast score. Cards, corners and shots never contradict it."""
+    return item.market not in GOAL_MARKETS or is_won(item.market, item.selection, item.line, score, {})
+
+
+def pick_of(ranked, score):
+    """Name the best eligible selection. Without real value it must not contradict the forecast score."""
+    eligible = [item for item in ranked if item.is_eligible]
+    if not eligible or eligible[0].grade == 'value':
+        return eligible[0] if eligible else None
+    return next((item for item in eligible if agrees(item, score)), eligible[0])
+
+
 def usual_lines(events):
     """Return the half line nearest to the league average for each count, to show leanings without prices."""
     for market, (metric, side) in COUNT_MARKETS.items():

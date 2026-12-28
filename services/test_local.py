@@ -46,6 +46,7 @@ class MatchAnalysis(TestCase):
         self.assertLess(sum(calm.means), sum(plain.means))
         self.assertGreater(calm.events['corners_taken'].home / calm.events['corners_taken'].away,
                            plain.events['corners_taken'].home / plain.events['corners_taken'].away)
+        self.assertIn('No clear tempo yet', local.character_text(plain, None, CLUBS))
         text = local.character_text(calm, NOTE, CLUBS)
         self.assertIn('Chelsea should sit deep', text)
         self.assertIn('1.90 : 1.50', text)
@@ -58,12 +59,12 @@ class MatchAnalysis(TestCase):
         book = dict(source='https://betkings.com.ua/x', captured_at=NOW.isoformat(), kickoff_clock=None, quotes=[
             dict(market='total_goals', selection='under', line=2.5, odds=1.03 / fair),
             dict(market='total_goals', selection='over', line=2.5, odds=1.03 / (1 - fair))])
-        self.assertIn('rests on the analyst', local.choose_bet(book, FIXTURE, CLUBS, calm, NOW, plain)[1])
-        self.assertNotIn('rests on the analyst', local.choose_bet(book, FIXTURE, CLUBS, calm, NOW)[1])
+        self.assertIn('rests on the analyst', local.choose_bet(book, FIXTURE, CLUBS, calm, NOW, (1, 1), plain)[1])
+        self.assertNotIn('rests on the analyst', local.choose_bet(book, FIXTURE, CLUBS, calm, NOW, (1, 1))[1])
 
     def test_report_without_prices_still_shows_leanings(self):
         analysis = local.analyse(season(NOW), SimpleNamespace(home_id='1', away_id='2'), NOW, (1.9, 1.5))
-        ranked, text, problem = local.choose_bet(None, FIXTURE, CLUBS, analysis.pricer, NOW)
+        ranked, text, problem = local.choose_bet(None, FIXTURE, CLUBS, analysis.pricer, NOW, (2, 1))
         self.assertEqual(ranked, [])
         self.assertIn('No bet named', text)
         self.assertIn('Arsenal corners: over', local.leaning_text(analysis, CLUBS))

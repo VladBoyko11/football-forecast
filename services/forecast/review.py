@@ -6,22 +6,10 @@ import json
 
 from services.database import DEFAULT_DB, connect
 from services.match_data.markdown import MISSING, day, table
-from services.model.character import TEMPO_INPUTS, TEMPOS, StyleModel, tempo_index
+from services.model.character import real_tempo
 from services.model.events import METRICS, load_games
 from services.model.markets import is_won, title
 from services.model.verdict import LINE, result_of
-
-THIRDS = (0.92, 1.07)
-
-
-def real_tempo(game, games):
-    """Place a finished match in the cautious, balanced or open third by its shots and box touches."""
-    model = StyleModel(games, game.kickoff)
-    counts = {key: game.counts(key) for key in TEMPO_INPUTS}
-    if not model.is_ready or None in counts.values():
-        return None
-    index = tempo_index(counts, model.averages)
-    return TEMPOS[(index > THIRDS[0]) + (index > THIRDS[1])]
 
 
 def last_runs(db):
@@ -47,7 +35,7 @@ def review(run, game, games):
     called = verdict['home_goals'], verdict['away_goals']
     return dict(score=score, called=called, result=result_of(*score) == verdict['result'],
                 total=(sum(score) > LINE) == (sum(called) > LINE), tempo=evidence['character']['tempo'],
-                real_tempo=real_tempo(game, games), pick=pick, won=won,
+                real_tempo=(real_tempo(game, games) or (None, None))[1], pick=pick, won=won,
                 profit=None if won is None else pick['odds'] - 1 if won else -1)
 
 

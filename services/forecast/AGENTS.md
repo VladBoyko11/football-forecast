@@ -7,6 +7,7 @@
 | `local.py`, `__main__.py` | The forecast, match character and best bet, saved in the database and `data/context.json`: `python3 -m services.forecast <home> <away>` |
 | `brief.py` | The full comparison of two teams, `--detail` |
 | `read_line.js` | Reads prices from an open BetKing page, [how to use it](../../docs/rules/betting.md#reading-the-line) |
+| `tempo.py` | Real tempo of this season's matches by opponent, for the match analyst: `python3 -m services.forecast.tempo <home> <away>` |
 | `review.py` | Saved forecasts against results: `python3 -m services.forecast.review` |
 
 Calculations are in [model](../model/AGENTS.md), the limits of the forecast are in the [rule](../../docs/rules/forecast.md).

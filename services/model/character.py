@@ -22,6 +22,8 @@ TEMPO_EFFECT = {
 }
 DEEP_EFFECT = {'corners_taken': (0.83, 1.21), 'shots': (0.87, 1.14), 'shots_on_target': (0.88, 1.08)}
 DEEP_LIMIT = 0.93
+CLEAR_TEMPO = 0.4
+THIRDS = (0.92, 1.07)
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,12 @@ def tempo_chances(position, foresight=FORESIGHT):
     low = share_below((-THIRD - foresight * position) / noise)
     below_high = share_below((THIRD - foresight * position) / noise)
     return {'cautious': low, 'balanced': below_high - low, 'open': 1 - below_high}
+
+
+def leading(chances):
+    """Return the most likely tempo, balanced when no tempo clearly leads."""
+    tempo = max(chances, key=chances.get)
+    return tempo if chances[tempo] >= CLEAR_TEMPO else 'balanced'
 
 
 def called(statistical, tempo=None, confidence='medium'):
@@ -127,6 +135,16 @@ def foresee(games, moment, home_id, away_id, call=None):
         profile = {'matches': len(model.games), 'expected': {}, 'averages': {}, 'depth': depths}
     chances = called(statistical, call.get('tempo'), call.get('confidence', 'medium'))
     likely_deep = SIDES[depths.index(min(depths))] if min(depths) < DEEP_LIMIT else None
-    deep_side = call.get('deep_side', likely_deep)
+    deep_side = call.get('deep_side') or likely_deep
     weight = CONFIDENCE[call.get('confidence', 'medium')] if call.get('deep_side') else 0.0
-    return Character(statistical, chances, call.get('tempo') or max(chances, key=chances.get), deep_side, weight, profile)
+    return Character(statistical, chances, call.get('tempo') or leading(chances), deep_side, weight, profile)
+
+
+def real_tempo(game, games):
+    """Return (tempo index, its name) of a finished match against the league average before it, None without data."""
+    model = StyleModel(games, game.kickoff)
+    counts = {key: game.counts(key) for key in TEMPO_INPUTS}
+    if not model.is_ready or None in counts.values():
+        return None
+    index = tempo_index(counts, model.averages)
+    return index, TEMPOS[(index > THIRDS[0]) + (index > THIRDS[1])]

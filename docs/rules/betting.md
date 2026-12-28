@@ -13,7 +13,7 @@ Each selection gets four numbers, all visible in the report:
 | Bookmaker | Chance implied by the price after removing the margin |
 | Blended chance | The bookmaker's chance moved towards the model by the trust share below |
 
-Expected return = blended chance × price − 1. The selection with the highest return wins, if its price is between 1.30 and 5.00 and its chance is at least 30%.
+Expected return = blended chance × price − 1. The selection with the highest return wins, if its price is between 1.30 and 5.00 and its chance is at least 30%. Without real value the pick must also win at the forecast score, so the bet and the forecast do not contradict each other. A pick with value may contradict it, and the report says so.
 
 | Grade | Expected return | Advice |
 |---|---|---|

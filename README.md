@@ -15,7 +15,7 @@ An agent forecasts Premier League matches from team documentation. Rules for age
 - A forecast as one result: winner, score, total goals. Accuracy on past seasons is in the [forecast rule](docs/rules/forecast.md#accuracy).
 - A [local SQLite database](services/database/AGENTS.md) with all matches, players, team texts, news history and saved forecasts.
 - Team data and tactics descriptions live in that database, `data/football.db`, not in files. A fresh clone fills it with `python3 -m services.database --live`.
-- To restore the old files: `git checkout f8465d8 -- docs/teams docs/tactics`.
+- To restore the old files: `git checkout 7bdcf16 -- docs/teams docs/tactics`.
 - Cards, corners and set-piece goals of every team over two years, on its `events` page.
 - The [match character](docs/rules/character.md): tempo and who sits deep, predicted before every forecast.
 - The [best bet](docs/rules/betting.md) from the BetKing line with a grade of its price.

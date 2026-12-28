@@ -88,7 +88,8 @@ def tactics_text(teams):
     lines = []
     for team in teams:
         strong = ', '.join(trait.title.lower() for trait in TRAITS if styles[team.club.id].has(trait)) or 'no clear strength'
-        lines.append(f'- {team.club.name}: formation {team.lineup.formation}, strong Premier League style — {strong}. '
+        shape = team.lineup.formation if team.lineup.is_formation_known else 'pending'
+        lines.append(f'- {team.club.name}: formation {shape}, strong Premier League style — {strong}. '
                      f'Details: {team_link(team.club, "tactics", "formations and tactics")}.')
     return '\n'.join(lines)
 
@@ -237,6 +238,8 @@ def morale_text(team):
         return f'- {team.club.name}: not yet assessed, {link}.'
     score = assess(team.club, data)[0]
     stale = ', news is out of date' if is_stale(data) else ''
+    if 'archive' not in data:
+        stale += ', legacy review'
     return f'- {team.club.name}: {number(score, 1)} of 10, {label(score)}{stale}. {data["conclusion"]} Details: {link}.'
 
 
@@ -255,7 +258,8 @@ def lineup_text(team):
         return f'Expected, official lineup not yet published. {expected_text(team.lineup, team.statuses)}'
     absent, new = compare_lineup(team.lineup, team.league_lineups)
     shown = by_rows(team.lineup) if team.lineup.has_rows else by_lines(team.lineup.starters)
-    return (f'Official. **{team.lineup.formation}** — {shown}.\n\n'
+    shape = team.lineup.formation if team.lineup.is_formation_known else 'formation pending'
+    return (f'Official. **{shape}** — {shown}.\n\n'
             f'Recent starters, missing today: {names(absent) or "none"}. '
             f'Not recent starters, starting today: {names(new) or "none"}.')
 

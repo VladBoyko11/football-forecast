@@ -69,7 +69,7 @@ Whether a lineup is the regular one, and the positions, have been tested on Prem
 
 ### Morale
 
-Take the score and conclusion from the `morale` pages of both teams. This is a [judgement based on news](morale.md), it cannot be tested on past matches, so it does not change the numbers. If the news is older than 30 days, update it first.
+Take the score and conclusion from the `morale` pages of both teams. This is a [judgement based on news](morale.md), it cannot be tested on past matches, so it does not change the numbers. Use the [fresh reviews](morale.md#when-to-update) for this forecast.
 
 ### Lineup units
 

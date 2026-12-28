@@ -5,7 +5,11 @@ from datetime import datetime, timezone
 import json
 
 from services.database import DEFAULT_DB, connect
-from services.match_data.markdown import MISSING, day, table
+from services.match_data import store
+from services.match_data.clubs import find_club
+from services.match_data.markdown import KYIV, MISSING, day, day_and_time, score, table
+from services.match_data.matches import CURRENT_SEASON, team_matches
+from services.match_data.source import SourceError
 from services.model.character import real_tempo
 from services.model.events import METRICS, load_games
 from services.model.markets import is_won, title
@@ -39,10 +43,40 @@ def review(run, game, games):
                 profit=None if won is None else pick['odds'] - 1 if won else -1)
 
 
+def finished_fixture(home, away, fixture_id=None, date=None):
+    """Select the latest finished meeting or verify one explicitly requested by ID or Kyiv date."""
+    matches = [match for match in team_matches(home.id, CURRENT_SEASON)
+               if match.finished and match.home_id == home.id and match.away_id == away.id
+               and (not fixture_id or match.id == fixture_id)
+               and (not date or match.kickoff.astimezone(KYIV).date().isoformat() == date)]
+    if not matches:
+        raise ValueError('No matching finished fixture this season')
+    if (date or fixture_id) and len(matches) > 1:
+        raise ValueError('Ambiguous fixture. Specify the fixture ID.')
+    return matches[-1]
+
+
 def main(args=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--db', default=DEFAULT_DB)
-    with closing(connect(parser.parse_args(args).db)) as db:
+    parser.add_argument('--finished', nargs=2, metavar=('HOME', 'AWAY'), help='Identify a finished fixture for the updater')
+    parser.add_argument('--fixture-id')
+    parser.add_argument('--date', help='Fixture date in Kyiv, YYYY-MM-DD')
+    options = parser.parse_args(args)
+    if options.finished:
+        store.use(options.db)
+        try:
+            clubs = map(find_club, options.finished)
+            match = finished_fixture(*clubs, options.fixture_id, options.date)
+        except SourceError as error:
+            raise SystemExit(f'Source unavailable: {error}') from error
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
+        return print(f'Fixture {match.id}. {day_and_time(match.kickoff)} Kyiv. {match.competition}. '
+                     f'{match.home} {score(match)} {match.away}.')
+    if options.fixture_id or options.date:
+        parser.error('Use --finished HOME AWAY with a fixture ID or date')
+    with closing(connect(options.db)) as db:
         games = load_games(db, datetime.now(timezone.utc))
         known, runs = {game.id: game for game in games}, last_runs(db)
     found = [(run, review(run, known[run['match_id']], games)) for run in runs if run['match_id'] in known]

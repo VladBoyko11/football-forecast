@@ -10,7 +10,7 @@ from services.database.migrate import refresh_lineups
 from services.database.news import find_news
 from services.database.texts import RUN_TABLE
 from services.forecast import brief
-from services.forecast.prediction import Prediction, predict, view_teams
+from services.forecast.prediction import Prediction, lineup_key, predict, view_teams
 from services.match_data.betking import parse
 from services.match_data.markdown import day_and_time, number, percent, table
 from services.match_data.matches import CURRENT_SEASON, Match
@@ -124,6 +124,7 @@ def without_links(text):
 def team_summary(db, team, cutoff):
     day = cutoff.date().isoformat()
     summary = dict(club=team.club.name, formation=team.lineup.formation, official=team.lineup.is_official,
+                   is_formation_known=team.lineup.is_formation_known,
                    starters=[p.name for p in team.lineup.starters],
                    unavailable=[p.name for p in team.statuses.values() if (p.is_out or p.is_doubtful) and not p.has_left])
     for key in ('coach', 'morale'):
@@ -208,7 +209,10 @@ def counts_table(events, clubs):
 
 def team_text(team):
     kind = 'Official' if team['official'] else 'Expected'
-    lines = [f"### {team['club']}", f"{kind} lineup {team['formation'] or 'unknown'}: {', '.join(team['starters'])}. "
+    shape = team['formation'] or 'unknown'
+    if not team.get('is_formation_known', True):
+        shape = f'formation pending (forecast uses {shape})'
+    lines = [f"### {team['club']}", f"{kind} lineup {shape}: {', '.join(team['starters'])}. "
              f"Out or doubtful: {', '.join(team['unavailable']) or 'none flagged'}."]
     lines += [f"{key.capitalize()} ({team[key]['updated']}): {team[key]['conclusion']}" for key in ('coach', 'morale') if key in team]
     lines += [f"- {item['date']}: [{item['title']}]({item['url']})" for item in team['news']]
@@ -266,7 +270,7 @@ def choose_bet(book, fixture, clubs, pricer, now, score, plain_pricer=None):
     return ranked, bet_text(ranked, book, clubs, score, problem, plain), problem
 
 
-def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id=None):
+def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id=None, expected_key=None):
     """Refresh both teams, calculate the forecast and save it."""
     sync(db, live=True, clubs=clubs)
     cutoff = utcnow()
@@ -274,6 +278,8 @@ def run(db, clubs, *, without=(), line=None, note=None, detail=False, fixture_id
     note, book = check_note(note, fixture, cutoff), parse(line) if line else None
     refresh_lineups(db, fixture)
     teams = view_teams(fixture, *clubs, without, include_stats=detail)
+    if expected_key is not None and lineup_key(fixture, teams) != expected_key:
+        raise ValueError('Lineup, formation or absences changed. Check both teams and repeat the match analysis.')
     prediction = baseline(db, fixture, teams, cutoff)
     referee = referee_of(fixture)
     games = load_games(db, cutoff)

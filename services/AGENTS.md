@@ -26,7 +26,7 @@ football-forecast/
 │   ├── quotes/, notes/       # prices and match characters
 │   └── backups/
 ├── forecasts/                # forecasts, one file per match
-├── .claude/agents/           # thin files pointing to the roles
+├── .claude/agents/, .codex/agents/   # thin files pointing to the roles
 ├── _bmad/, .agents/skills/   # BMAD
 ├── README.md                 # project status
 └── AGENTS.md, CLAUDE.md      # entry point
@@ -77,4 +77,4 @@ The [database](database/AGENTS.md) is different: agent texts, news history, tact
 - A new bet market: a label in `services/match_data/betking.py` and a chance in `services/model/markets.py`, following the [betting rule](../docs/rules/betting.md).
 - A new formation: save a description with `python3 -m services.tactics --save`, the pages will link to it. A new style also needs a trait in `services/model/styles.py`.
 - A new team: follow the [rule](../docs/rules/team-docs.md#a-new-team), no code changes needed.
-- An agent role: a file in `services/forecast/agents`, with only a thin file in `.claude/agents` pointing to it.
+- An agent role: a file in `services/forecast/agents`, with thin [host configurations](forecast/AGENTS.md#roles) pointing to it.

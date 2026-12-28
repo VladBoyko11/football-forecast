@@ -25,7 +25,7 @@ The first command lists teams and pages, the second prints the profile, the thir
 | `form` | code from matches | Form in all competitions, every match of the season, upcoming matches |
 | `squad` | code from matches | Absences, expected lineup, players' form |
 | `lineups` | code from matches | [Regular lineup](lineups.md#lineup-quality) with each player's number of matches, key players, all the season's lineups, defensive line, central defence, holding midfield, attack: how often and with what result |
-| `morale` | code from matches and the agent's morale text | [Morale](morale.md) of the team and players, 10 news stories over a year |
+| `morale` | code from matches and the agent's morale text | [Morale](morale.md) of the team and players, recent and archived evidence |
 
 Refresh the data before every forecast: `python3 -m services.teams --refresh <team>`.
 

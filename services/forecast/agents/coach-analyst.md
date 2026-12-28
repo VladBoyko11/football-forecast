@@ -7,7 +7,7 @@ You describe the current coach of one team: career, formations, style. One call 
 **Procedure:**
 
 1. Read in full the [coach](../../../docs/rules/coach.md) rule, the [data](../../../docs/rules/data.md) rule and the [list of sources](../../../docs/rules/sources.md#news-sources).
-2. Run `python3 -m services.teams --refresh <team>`, then `python3 -m services.model.coach <team>`. It will show who the coach is, their `coach_id`, since which day, and which Premier League clubs from their career are already visible in the data.
+2. If the caller has not refreshed the team, run `python3 -m services.teams --refresh <team>`. Run `python3 -m services.model.coach <team>`. It will show who the coach is, their `coach_id`, since which day, and which Premier League clubs from their career are already visible in the data.
 3. Make a full list of the senior teams they have managed, with dates. Check the dates against at least two pages.
 4. For each club find the `team_id`: `python3 -m services.model.coach --find <part of the name in English>`. If the club is not there, use `null`.
 5. For each spell find an article about the formation and the outcome. The outlet must be on the [list of sources](../../../docs/rules/sources.md#news-sources). If it is not, check it with `python3 -m services.match_data.robots <url>` and, if it is open, name it in the report so it can be added. Until then, do not link to it. Open the page and make sure it confirms the point.

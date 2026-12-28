@@ -18,6 +18,9 @@ _memories = []
 def use(path):
     """Read from another database file and return the previous one."""
     previous, _state['path'] = _state['path'], Path(path)
+    known = getattr(_threads, 'known', None)
+    if known:
+        known[1].close()
     _threads.known = None
     forget()
     return previous
@@ -73,6 +76,26 @@ def refreshed(team_id):
     """Return when the data of the team was downloaded, None when it was not."""
     found = rows('SELECT observed_at FROM sync_state WHERE resource=?', (f'team/{team_id}',))
     return found[0]['observed_at'] if found else None
+
+
+def saved_news(team_id, since, until, reviewed):
+    """Return every archived candidate in the window in the same format as the review."""
+    found = rows("""SELECT day AS date,title,source,url,outlets,about,impact,why FROM news
+                    WHERE team_id=? AND day BETWEEN ? AND ? ORDER BY day DESC,id""",
+                 (team_id, since.isoformat(), until.isoformat()))
+    # Event names live in review JSON. Use the latest name known at the review date.
+    reviews = rows("SELECT content FROM team_texts WHERE team_id=? AND kind='morale' AND updated<=? ORDER BY updated",
+                   (team_id, reviewed.isoformat()))
+    events = {(item['date'], item['url']): item['event'] for review in reviews
+              for item in json.loads(review['content']).get('news', []) if 'event' in item}
+    stories = []
+    for row in found:
+        item = dict(row, about=json.loads(row['about']))
+        event = events.get((row['date'], row['url']))
+        if event:
+            item['event'] = event
+        stories.append(item)
+    return stories
 
 
 def team_text(team_id, kind):

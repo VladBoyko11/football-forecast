@@ -1,4 +1,5 @@
 """Regression tests for two-year restart attribution and missing data."""
+from contextlib import closing
 from dataclasses import replace
 from datetime import datetime, timezone
 import sqlite3
@@ -84,7 +85,7 @@ class TwoYearHistory(TestCase):
         self.assertEqual(start.isoformat(), '2022-02-28T00:00:00+00:00')
 
     def test_idempotent_transaction_venue_coverage_and_cutoff(self):
-        with sqlite3.connect(':memory:') as db:
+        with closing(sqlite3.connect(':memory:')) as db, db:
             db.execute('PRAGMA foreign_keys=ON')
             db.execute('CREATE TABLE teams (id TEXT PRIMARY KEY)')
             db.executemany('INSERT INTO teams VALUES (?)', [('3',), ('14',)])

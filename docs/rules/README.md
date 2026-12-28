@@ -8,7 +8,7 @@
 | [lineups.md](lineups.md) | Previous, expected and official lineups, absences |
 | [ratings.md](ratings.md) | Player ratings: scale, calculation, limits |
 | [coach.md](coach.md) | Coach: career, formations, results against clubs |
-| [morale.md](morale.md) | Morale: criteria, weights, choosing 10 news stories |
+| [morale.md](morale.md) | Morale: criteria, weights, choosing recent and archived evidence |
 | [forecast.md](forecast.md) | User response, calculation, accuracy on past matches |
 | [character.md](character.md) | What kind of game to expect, what tempo and a deep block change |
 | [betting.md](betting.md) | Choosing the best BetKing selection, settlement rules, reading the line |

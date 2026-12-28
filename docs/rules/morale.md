@@ -8,8 +8,8 @@ The score is subjective. It cannot be tested on past matches, so [it does not ch
 
 | Part | Who |
 |---|---|
-| 10 news stories, their impact, the criteria "News", "Health", "Coach and dressing room", "Pressure and goals", conclusion | [Morale analyst](../../services/forecast/agents/morale-analyst.md), saved as the [morale text](team-docs.md#saving-a-text) |
-| The criteria "Role", "Level of play", "Results", the total, the `morale` page | code |
+| Recent events, their impact, the criteria "News", "Health", "Coach and dressing room", "Pressure and goals", conclusion | [Morale analyst](../../services/forecast/agents/morale-analyst.md), saved as the [morale text](team-docs.md#saving-a-text) |
+| The ranked archive, the criteria "Role", "Level of play", "Results", the total, the `morale` page | code |
 
 ## Scale
 
@@ -35,7 +35,7 @@ Total = 5 + 2.5 × the weighted sum of the criteria, that is, from 0 to 10.
 
 ## Player criteria
 
-Rated are the 11 players with the most minutes, the five with the highest [rating](ratings.md) and everyone who has played this season and has a news story among the ten. For someone who has left or has not yet played, write the word "team" in `about`.
+Rated are the 11 players with the most minutes, the five with the highest [rating](ratings.md) and everyone who has played this season and has a news story in either selection. For someone who has left or has not yet played, write the word "team" in `about`.
 
 | Criterion | Weight | How it is scored |
 |---|---|---|
@@ -50,20 +50,18 @@ Rated are the 11 players with the most minutes, the five with the highest [ratin
 |---|---|---|
 | Results | 25% | Code. Points per match in the last 10 against the three previous seasons, only those when the club was in the Premier League. If there were none, 0. Otherwise at least +0.4 is +2, at least +0.15 is +1, down to −0.15 is 0, down to −0.4 is −1, below is −2 |
 | State of the players | 25% | Code. Average of the players' scores weighted by minutes |
-| News of the year | 20% | Code. Average impact of the 10 news stories, a story's weight halves every 90 days |
+| News of the year | 20% | Code. Average impact of both selections together, with each story’s weight halved every 90 days |
 | Coach and dressing room | 15% | Agent. Trust in the coach, stability of the staff, public conflicts or unity |
 | Pressure and goals | 15% | Agent. What the team is fighting for, the expectations of the club and supporters, affairs around the club |
 
-## How to choose 10 news stories
+## Choosing evidence
 
-1. The period is 365 days up to the review date.
-2. Sources do not show popularity directly. Instead, count how many different outlets wrote about the event: the `outlets` field.
-3. Importance means how much the event changed the team: coach, key transfers, trophies, heavy defeats, long injuries, conflicts, club affairs.
-4. With equal importance, take the one that was written about more.
-5. One event is one news story. At least three stories must be about specific players, at least three from the last 90 days.
-6. Bad and good are equally interesting. Do not fit the ten to the results.
-7. Every judgement based on news has a link. A story from the ten already has its own. A player who is not in the ten but has a non-zero "News" score, and both team criteria, need a `url` field.
-8. Link to a page that is open to our robots. To check: `python3 -m services.match_data.robots <url>`.
+1. Research 20 distinct events from the review date through 90 days earlier. Cover at least three about individual players. Check each date and source, count different outlets and give one impact mark per event. Use the same `event` name for coverage of the same occurrence. If evidence is insufficient, report the gap.
+2. Select by significance for the club and players, including both positive and negative developments. For equal impact prefer wider coverage. Check that the [approved source](sources.md#news-sources) confirms the event and that `python3 -m services.match_data.robots <url>` permits access.
+3. Put these stories in `news` in the [draft](../templates/team/morale.json). Run `python3 -m services.model.morale <team> --select <draft>`. It fills `archive` from the club’s saved news 91–365 days before review. It ranks by absolute impact, then outlet count, then newest date. It takes at most ten eligible events and skips repeats across both selections. Keep the result even when it is empty.
+4. The code compares links, normalized titles and event names where supplied. Check other reports of the same event yourself. For earlier stories, only names of current players with appearances this season remain in the draft. A story with no such player is attributed to `team`. The saved news keeps its original subjects.
+5. After selection, assess the players listed by the command. Each judgement needs a source. A selected story supplies its own link. Give a `url` for any additional evidence and for both team criteria.
+6. New saves require both lists and the archive selected from the database. Earlier ten-story reviews retain their original selection and scoring method under `morale#top-10-stories-of-the-year`. They are marked as legacy.
 
 ## What not to do
 
@@ -74,4 +72,4 @@ Rated are the 11 players with the most minutes, the five with the highest [ratin
 
 ## When to update
 
-Before a forecast if the news is more than 30 days old, and also after a change of coach, a transfer window or a high-profile event. Between updates the code refreshes role, level and results itself.
+Review each team afresh before every forecast and [after a match](../../services/forecast/agents/updater.md). Also review after a change of coach, a transfer window or a high-profile event. The page marks a review older than 30 days as stale. Between updates the code refreshes role, level and results itself.

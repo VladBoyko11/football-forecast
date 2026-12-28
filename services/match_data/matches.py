@@ -10,7 +10,7 @@ import json
 
 from services.match_data.clubs import club_name
 from services.match_data import store
-from services.match_data.source import PREMIER_LEAGUE, fetch
+from services.match_data.source import HOUR, PREMIER_LEAGUE, fetch
 
 LEAGUE = '8'
 CURRENT_SEASON = 2026
@@ -133,11 +133,11 @@ def match_settled(match):
     return match.kickoff + timedelta(days=2)
 
 
-def fetch_raw_matches(query, season):
+def fetch_raw_matches(query, season, *, max_age=HOUR):
     found, cursor = [], ''
     while True:
         page = fetch(f'{PREMIER_LEAGUE}/v2/matches?{query}&season={season}&_limit=100{cursor}',
-                     settled=season_settled(season))
+                     max_age=max_age, settled=season_settled(season))
         found += page['data']
         following = page['pagination'].get('_next')
         if not following:

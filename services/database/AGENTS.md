@@ -39,7 +39,7 @@ The first command imports from the cache without network access, `--live` downlo
 | Forecast files and frozen runs | `forecasts`, `forecast_runs` | files: from `forecasts`; runs: **no** |
 | What has been imported | `sync_state` | rebuilt by the import |
 
-- The morale text holds the ten most important stories now. When a story leaves the ten, its row in `news` stays with `is_current=0`.
+- The [morale review](../../docs/rules/morale.md#choosing-evidence) holds the current selection and the ranked archive. Only the main selection has `is_current=1`. Earlier stories stay searchable with `is_current=0`.
 - An unknown count is `NULL`, never zero. The source drops zero corners, `with_zeros` in `restarts.py` restores them.
 
 ## The tracked copy

@@ -1,4 +1,5 @@
 """The local store: news history, search, upgrades and backups."""
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,9 +8,9 @@ import json
 import sqlite3
 
 from services.database import SQL, VERSION, backup, connect, migrate, require_english, sync, texts
-from services.database.news import find_news, save_news
+from services.database.news import find_news, line, save_news
 from services.database.texts import export, restore, save_tactic, save_text
-from services.match_data import restarts
+from services.match_data import restarts, store
 from services.match_data.clubs import CLUBS
 from services.match_data.source import SourceError
 from services.teams import events
@@ -36,6 +37,48 @@ class NewsHistory(TestCase):
                          {'2026-12-01': 0, '2026-12-02': 1, '2026-12-03': 1})
         self.assertEqual(rows['2026-12-02']['first_saved'], NOW.isoformat(timespec='seconds'))
         self.assertGreater(rows['2026-12-02']['last_saved'], rows['2026-12-02']['first_saved'])
+
+    def test_archive_and_legacy_history_survive_a_new_review_and_export(self):
+        club = CLUBS[0]
+        self.db.execute('INSERT OR IGNORE INTO teams VALUES(?,?,?)', (club.id, club.slug, club.name))
+        earlier = story(1, date='2026-06-01')
+        legacy = dict(updated='2026-06-01', news=[earlier])
+        current = dict(updated='2026-12-27', news=[story(2)], archive=[earlier])
+        save_text(self.db, club, 'morale', legacy)
+        save_text(self.db, club, 'morale', current)
+        save_text(self.db, club, 'morale', legacy)
+        recent, archived = find_news(self.db, club.id)
+        self.assertIn('current review', line(recent))
+        self.assertIn('archive', line(archived))
+        self.assertEqual(archived['url'], earlier['url'])
+        with TemporaryDirectory() as folder, closing(connect(':memory:')) as copy:
+            restore(copy, export(self.db, Path(folder) / 'context.json'))
+            rows = copy.execute('SELECT content FROM team_texts ORDER BY updated').fetchall()
+            self.assertEqual([json.loads(row[0]) for row in rows], [legacy, current])
+            self.assertEqual([row['is_current'] for row in find_news(copy, club.id)], [1, 0])
+
+    def test_backdated_review_inserts_only_unseen_stories_as_inactive(self):
+        club = CLUBS[0]
+        self.db.execute('INSERT OR IGNORE INTO teams VALUES(?,?,?)', (club.id, club.slug, club.name))
+        save_text(self.db, club, 'morale', dict(updated='2026-12-27', news=[story(2)]))
+        before = dict(find_news(self.db, club.id)[0])
+        older = dict(updated='2026-12-10', news=[story(1, 'New historical story'), story(2, 'Old title')])
+        save_text(self.db, club, 'morale', older)
+        save_text(self.db, club, 'morale', older)
+        current, historic = find_news(self.db, club.id)
+        self.assertEqual(dict(current), before)
+        self.assertEqual(historic['is_current'], 0)
+        self.assertEqual(historic['title'], 'New historical story')
+        self.assertEqual(len(find_news(self.db, club.id, words='historical')), 1)
+
+    def test_earlier_events_recover_only_the_teams_known_names_at_review_time(self):
+        club = CLUBS[0]
+        self.db.execute('INSERT OR IGNORE INTO teams VALUES(?,?,?)', (club.id, club.slug, club.name))
+        for day, event in (('2026-06-01', 'Injury'), ('2026-12-28', 'Recovery')):
+            save_text(self.db, club, 'morale', dict(updated=day, news=[story(1, date='2026-06-01', event=event)]))
+        with mock.patch.object(store, 'connection', return_value=self.db):
+            saved = store.saved_news(club.id, NOW.date() - timedelta(days=365), NOW.date() - timedelta(days=91), NOW.date())
+        self.assertEqual([item['event'] for item in saved], ['Injury'])
 
     def test_teams_do_not_touch_each_other(self):
         save_news(self.db, '1', [story(1)], NOW)
@@ -208,8 +251,8 @@ class Versions(TestCase):
             db.execute("INSERT INTO teams VALUES('1','one','One')")
             db.commit()
             copy = sqlite3.connect(str(backup(db, folder)))
-            self.addCleanup(copy.close)
-            self.assertEqual(copy.execute('SELECT name FROM teams').fetchone()[0], 'One')
+            with closing(copy):
+                self.assertEqual(copy.execute('SELECT name FROM teams').fetchone()[0], 'One')
 
     def test_only_english_text_is_stored(self):
         require_english('Arsenal, Kadıoğlu')

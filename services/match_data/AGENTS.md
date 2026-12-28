@@ -7,7 +7,7 @@ Readers take data from the [database](../database/AGENTS.md) through `store.py` 
 | File | What it does |
 |---|---|
 | `source.py` | Request, retries, cache. An error is a `SourceError` with the address |
-| `store.py` | Read-only access to the database: queries, team texts, remembered results |
+| `store.py` | Read-only access to the database: queries, team texts, saved news, remembered results |
 | `clubs.py` | 20 Premier League clubs of 2026/27: folder name, id, English name |
 | `matches.py` | Matches from all competitions, tables, match and season statistics |
 | `squads.py` | Lineups, minutes, goals, assists, player availability |

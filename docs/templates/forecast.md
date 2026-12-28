@@ -12,7 +12,7 @@
 
 ## Match character
 
-{Cautious, balanced or open, who sits deep, why, and what would turn the game. Expected goals before and after the call.}
+{Cautious, balanced or open, who sits deep, why, and what would turn the game. Compare each team’s results by tempo with the proposed formation and players. State sample sizes and missing evidence. Expected goals before and after the call.}
 
 ## Best bet
 

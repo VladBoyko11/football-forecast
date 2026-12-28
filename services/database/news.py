@@ -12,17 +12,18 @@ from services.match_data.clubs import find_club
 SHOWN = 40
 
 
-def save_news(db, team_id, stories, moment=None):
-    """Add new stories and refresh known ones. A story that left the top ten stays with is_current=0."""
+def save_news(db, team_id, stories, moment=None, *, current=True):
+    """Keep earlier evidence searchable, with only the latest review’s main selection current."""
     saved = (moment or datetime.now(timezone.utc)).isoformat(timespec='seconds')
-    db.execute('UPDATE news SET is_current=0 WHERE team_id=? AND is_current=1', (team_id,))
-    db.executemany('''INSERT INTO news(team_id,day,url,title,why,source,outlets,impact,about,first_saved,last_saved)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?)
-                      ON CONFLICT(team_id,url,day) DO UPDATE SET title=excluded.title,why=excluded.why,
-                      source=excluded.source,outlets=excluded.outlets,impact=excluded.impact,about=excluded.about,
-                      is_current=1,last_saved=excluded.last_saved''',
+    if current:
+        db.execute('UPDATE news SET is_current=0 WHERE team_id=? AND is_current=1', (team_id,))
+    conflict = '''DO UPDATE SET title=excluded.title,why=excluded.why,source=excluded.source,outlets=excluded.outlets,
+                  impact=excluded.impact,about=excluded.about,is_current=1,last_saved=excluded.last_saved''' if current else 'DO NOTHING'
+    db.executemany(f'''INSERT INTO news(team_id,day,url,title,why,source,outlets,impact,about,first_saved,last_saved,is_current)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+                       ON CONFLICT(team_id,url,day) {conflict}''',
                    [(team_id, item['date'], item['url'], item['title'], item['why'], item['source'], item.get('outlets'),
-                     item['impact'], json.dumps(item['about'], ensure_ascii=False), saved, saved) for item in stories])
+                     item['impact'], json.dumps(item['about'], ensure_ascii=False), saved, saved, int(current)) for item in stories])
 
 
 def expression(words):
@@ -51,7 +52,7 @@ def find_news(db, team_id=None, words=None, since=None, until=None, limit=SHOWN)
 
 
 def line(row):
-    state = 'top 10' if row['is_current'] else 'archive'
+    state = 'current review' if row['is_current'] else 'archive'
     return f"{row['day']} | {row['team']} | {row['impact']:+d} | {state} | {row['title']} | {row['why']} | {row['url']}"
 
 

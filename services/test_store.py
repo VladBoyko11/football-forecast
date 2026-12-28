@@ -67,6 +67,17 @@ class SmallDatabase(TestCase):
 
 
 class Readers(SmallDatabase):
+    def test_post_match_refresh_rechecks_all_schedules_before_import(self):
+        with mock.patch.object(teams, 'connect', return_value=connect(':memory:')), \
+                mock.patch('services.match_data.matches.fetch', return_value={'data': [], 'pagination': {}}) as fetch, \
+                mock.patch.object(teams, 'sync') as sync:
+            self.printed(teams, '--refresh', HOME.slug, AWAY.slug, '--fresh-schedule')
+        self.assertEqual(fetch.call_count, 3)
+        for call, query in zip(fetch.call_args_list, ('competition=8', f'team={HOME.id}', f'team={AWAY.id}')):
+            self.assertIn(query, call.args[0])
+            self.assertEqual(call.kwargs['max_age'], 0)
+        self.assertEqual(sync.call_args.kwargs['clubs'], [HOME, AWAY])
+
     def test_match_table_and_coach_come_from_the_database(self):
         match, = team_matches(HOME.id, CURRENT_SEASON)
         self.assertEqual((match.kickoff, match.home, match.home_goals, match.is_league), (self.match.kickoff, 'Arsenal', 2, self.match.is_league))

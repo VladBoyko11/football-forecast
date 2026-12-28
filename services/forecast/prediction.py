@@ -1,6 +1,8 @@
 """Expected goals step by step: team strength, line-ups and formations."""
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
+from hashlib import sha256
+import json
 
 from services.match_data.analysis import ExpectedLineup, expected_lineup
 from services.match_data.history import career_lines, league_chances
@@ -97,6 +99,18 @@ def view_teams(fixture, home, away, absent=(), include_stats=True):
     statuses = [availability(club.id) for club in (home, away)]
     rule_out(statuses, absent)
     return [view(club, fixture, found, include_stats) for club, found in zip((home, away), statuses)]
+
+
+def lineup_key(fixture, teams):
+    """Bind the analyst’s evidence to the fixture and both selections after the live refresh."""
+    inputs = [fixture.id, fixture.kickoff.isoformat()]
+    for team in teams:
+        lineup = team.lineup
+        starters = [(player.player_id, player.position) for player in lineup.starters]
+        absences = sorted((key, status.status, status.chance) for key, status in team.statuses.items()
+                          if (status.is_out or status.is_doubtful) and not status.has_left)
+        inputs.append((team.club.id, lineup.is_official, lineup.is_formation_known, lineup.formation, starters, absences))
+    return sha256(json.dumps(inputs).encode()).hexdigest()
 
 
 def lineup_reason(team, change):

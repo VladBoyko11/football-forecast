@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import TestCase, main, mock
@@ -6,16 +7,18 @@ import io
 import tempfile
 
 from services.checks import links
-from services.forecast import brief, prediction
+from services.forecast import brief, local, prediction, review, tempo
 from services.match_data.analysis import expected_lineup
 from services.match_data.clubs import find_club
 from services.match_data.positions import lineup_roles
+from services.match_data.matches import CURRENT_SEASON
+from services.model.events import Game
 from services.model import backtest
 from services.model.backtest import ranked_error
 from services.model.formations import Effect
 from services.model.morale import MoraleError
 from services.model.verdict import choose
-from services.test_match_data import REGULARS, lineup, status
+from services.test_match_data import REGULARS, lineup, raw_match, status
 
 
 class ExpectedLineups(TestCase):
@@ -97,6 +100,13 @@ class Brief(TestCase):
         chosen = prediction.choose_lineup(announced, past, past, {}, set())
         self.assertEqual((chosen.formation, chosen.is_formation_known, chosen.is_official), ('4-2-3-1', False, True))
         self.assertEqual([player.position for player in chosen.starters], [player.position for player in past[0].starters])
+        team = mock.Mock(club=find_club('arsenal'), lineup=chosen, league_lineups=past, statuses={})
+        self.assertIn('formation pending', brief.lineup_text(team))
+        db = mock.Mock()
+        db.execute.return_value.fetchone.return_value = None
+        with mock.patch.object(local, 'find_news', return_value=[]):
+            summary = local.team_summary(db, team, datetime.now(timezone.utc))
+        self.assertIn('formation pending (forecast uses 4-2-3-1)', local.team_text(summary))
 
     def test_broken_morale_file_does_not_stop_the_forecast(self):
         with mock.patch.object(brief, 'load', side_effect=MoraleError('broken')):
@@ -110,6 +120,93 @@ class Brief(TestCase):
     def test_ranked_error_prefers_near_misses(self):
         self.assertEqual(ranked_error([1, 0, 0], 0), 0)
         self.assertLess(ranked_error([0, 1, 0], 0), ranked_error([0, 0, 1], 0))
+
+
+class TacticalFit(TestCase):
+    def setUp(self):
+        self.home, self.away = find_club('manchester-city'), find_club('arsenal')
+        self.match = replace(raw_match(), is_league=True, season=CURRENT_SEASON, away_id=self.away.id,
+                             away=self.away.name, home_goals=3, away_goals=1)
+        self.reverse = replace(self.match, id='2', home_id=self.away.id, away_id=self.home.id,
+                               home=self.away.name, away=self.home.name, home_goals=0, away_goals=0)
+        self.fixture = replace(self.match, id='3', finished=False, kickoff=self.match.kickoff + timedelta(days=5))
+        self.game = Game(self.match.id, self.match.kickoff, CURRENT_SEASON, self.home.id, self.away.id,
+                         3, 1, None, ({'possession': 60}, {'possession': 40}))
+
+    def team(self, club, starters=None):
+        past = [lineup(REGULARS), lineup(['new'] + REGULARS[1:])]
+        selection = prediction.choose_lineup(starters or lineup([]), past, past, {}, set())
+        return prediction.TeamView(club, [self.match, self.reverse], {}, past, {}, set(), selection, lineup([]))
+
+    def test_results_are_team_relative_and_lineups_join_by_match_id(self):
+        home, away = self.team(self.home), self.team(self.away, lineup(REGULARS))
+        with mock.patch.object(tempo, 'standing', return_value=None), mock.patch.object(tempo, 'real_tempo', return_value=(1.2, 'open')):
+            text = tempo.report(self.fixture, [home, away], [self.game])
+        self.assertIn('Expected lineup, 4-2-3-1, 11 starters', text)
+        self.assertIn('Official lineup, 4-2-3-1, 11 starters', text)
+        self.assertIn('home | W | 3:1 | 1.20 open | 60% | 4-2-3-1 | 10 | 10', text)
+        self.assertIn('away | L | 1:3 | 1.20 open | 40% | 4-2-3-1 | 11 | 11', text)
+        self.assertIn('home | D | 0:0 | — | — | 4-2-3-1 | 10 | 10', text)
+        self.assertIn('All | All | 1 | 1-0-0 | 3:1 | 3.00 | small sample | 2 | 1-1-0 | 3:1 | 2.00', text)
+        self.assertIn('open | 4-2-3-1 | 1 | 0-0-1 | 1:3', text)
+        self.assertIn('no data', text)
+        self.assertIn('p0 | goalkeeper | goalkeeper | 1 | 1', text)
+
+    def test_unpublished_shape_or_missing_prior_lineup_leaves_roles_unknown(self):
+        published = lineup(REGULARS)
+        published.formation = ''
+        team = self.team(self.home, published)
+        team.lineups[1] = lineup([])
+        with mock.patch.object(tempo, 'standing', return_value=None):
+            rows = tempo.evidence(team, [])
+        self.assertEqual((rows[0].shared, rows[0].same_role), (11, None))
+        self.assertEqual((rows[1].shared, rows[1].same_role), (None, None))
+        self.assertIn('p0 | — | goalkeeper | — | 1', tempo.player_fit(team))
+
+    def test_tempo_cli_passes_same_absences_and_fixture_to_forecast_selection(self):
+        teams = [self.team(self.home), self.team(self.away)]
+        with mock.patch.object(tempo.store, 'connection'), mock.patch.object(tempo, 'upcoming', return_value=self.fixture) as upcoming, \
+                mock.patch.object(tempo, 'view_teams', return_value=teams) as select, mock.patch.object(tempo, 'load_games'), \
+                mock.patch.object(tempo, 'report'), mock.patch('builtins.print'):
+            tempo.main([self.home.slug, self.away.slug, '--fixture-id', '3', '--without', 'p0', '--without', 'p2'])
+        self.assertEqual(upcoming.call_args.args[-1], '3')
+        select.assert_called_once_with(self.fixture, self.home, self.away, ['p0', 'p2'], include_stats=False)
+
+    def test_partial_historical_lineup_cannot_establish_starter_overlap(self):
+        team = self.team(self.home)
+        team.lineups[0].starters = team.lineups[0].starters[:6]
+        with mock.patch.object(tempo, 'standing', return_value=None):
+            row = tempo.evidence(team, [])[0]
+        self.assertEqual((row.shared, row.same_role), (None, None))
+
+    def test_changed_inputs_cancel_final_call_before_saving(self):
+        teams = [self.team(self.home), self.team(self.away)]
+        key = prediction.lineup_key(self.fixture, teams)
+        for change in ('published', 'formation', 'starters', 'absence'):
+            changed = [self.team(self.home), self.team(self.away)]
+            if change == 'published':
+                changed[0].lineup.is_official = True
+            if change == 'formation':
+                changed[0].lineup.formation = '4-4-2'
+            if change == 'starters':
+                changed[1].lineup.starters.pop()
+            if change == 'absence':
+                changed[1].statuses['p1'] = status('p1', 'i')
+            with mock.patch.object(local, 'sync'), mock.patch.object(local, 'upcoming', return_value=self.fixture), \
+                    mock.patch.object(local, 'refresh_lineups'), mock.patch.object(local, 'view_teams', return_value=changed), \
+                    mock.patch.object(local, 'record') as record, self.assertRaisesRegex(ValueError, 'changed'):
+                local.run(None, [self.home, self.away], expected_key=key)
+            record.assert_not_called()
+
+    def test_updater_selects_only_finished_meetings_in_the_requested_direction(self):
+        older = replace(self.match, id='0', kickoff=self.match.kickoff - timedelta(days=30))
+        with mock.patch.object(review, 'team_matches', return_value=[older, self.match, self.reverse, self.fixture]):
+            self.assertEqual(review.finished_fixture(self.home, self.away), self.match)
+            self.assertEqual(review.finished_fixture(self.home, self.away, '0'), older)
+            self.assertEqual(review.finished_fixture(self.home, self.away, date='2026-10-28'), self.match)
+            for invalid in ('2', '3', '4'):
+                with self.assertRaisesRegex(ValueError, 'No matching finished fixture'):
+                    review.finished_fixture(self.home, self.away, invalid)
 
 
 class Links(TestCase):

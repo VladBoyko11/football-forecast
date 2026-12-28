@@ -7,7 +7,7 @@ The [team](team/profile.md) templates are the structure of the [team pages](../r
 | Template | Describes | Filled in by |
 |---|---|---|
 | [profile.md](team/profile.md) | `profile`: description and conclusions | [team analyst](../../services/forecast/agents/team-analyst.md) |
-| [morale.json](team/morale.json) | Morale text: 10 news stories of the year and their scores | [morale analyst](../../services/forecast/agents/morale-analyst.md) |
+| [morale.json](team/morale.json) | Morale text: recent and archived evidence and scores | [morale analyst](../../services/forecast/agents/morale-analyst.md) |
 | [coach.json](team/coach.json) | Coach text: career, formations according to publications and the coach's style | [coach analyst](../../services/forecast/agents/coach-analyst.md) |
 | [form.md](team/form.md) | Current form | code |
 | [squad.md](team/squad.md) | Players and absences | code |

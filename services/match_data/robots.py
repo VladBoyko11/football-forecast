@@ -32,22 +32,33 @@ def is_listed_as_blocked(url):
         or any(name in host.split('.') for name in BLOCKED_NAMES)
 
 
-def listed_sites():
-    """Return sites docs/rules/sources.md allows: every link above the section of refused ones."""
+def listed_sites(*, morale=False):
+    """Use the news table and the supplemental morale outlets for new morale evidence."""
     allowed = SOURCES.read_text(encoding='utf-8').split(REFUSED_SECTION)[0]
+    if morale:
+        news = allowed.partition('## News sources')[2].partition('## Possible later additions')[0]
+        allowed = '\n'.join(line for line in news.splitlines()
+                            if line.startswith(('|', 'For [morale](morale.md)')))
     return {site(url) for url in re.findall(r'\]\((https://[^)]+)\)', allowed)}
 
 
-def link_errors(title, url):
+def link_errors(title, url, *, morale=False):
     """Check a link an agent cites. The list of outlets has one owner, docs/rules/sources.md."""
     if not isinstance(url, str) or not url.startswith('https://'):
         return [f'{title}: requires a link https']
     if is_listed_as_blocked(url):
         return [f'{title}: site blocks crawlers from Anthropic']
     host = site(url)
-    if not any(host == known or host.endswith(f'.{known}') for known in listed_sites()):
+    if morale and (host == 'fantasy.premierleague.com' or host.endswith('.fantasy.premierleague.com')):
+        return [f'{title}: Fantasy is a statistics source, use a news outlet']
+    if not any(host == known or host.endswith(f'.{known}') for known in listed_sites(morale=morale)):
         return [f'{title}: publisher {host} not in docs/rules/sources.md, verify it and add it there']
     return []
+
+
+def morale_link_errors(title, url):
+    """Check an article against the news sources approved for morale."""
+    return link_errors(title, url, morale=True)
 
 
 def rule_groups(rules):

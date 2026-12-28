@@ -11,7 +11,7 @@
 | Regular lineup | [Who has played and how often](team:{team}/lineups#regular-lineup), [key players](team:{team}/lineups#key-players) |
 | Who plays with whom | [Defensive line](team:{team}/lineups#defensive-line), [central defence](team:{team}/lineups#central-defence), [holding midfield](team:{team}/lineups#holding-midfield), [attack](team:{team}/lineups#attack) |
 | How strong the players are | [Player ratings](team:{team}/ratings#player-ratings), [strength of the units](team:{team}/ratings#strength-by-position), [who creates the goals](team:{team}/ratings#chance-creators) |
-| Morale | [Team](team:{team}/morale#team-assessment), [players](team:{team}/morale#player-morale), [news stories of the year](team:{team}/morale#top-10-stories-of-the-year) |
+| Morale | [Team](team:{team}/morale#team-assessment), [players](team:{team}/morale#player-morale), [recent stories](team:{team}/morale#recent-stories), [earlier stories](team:{team}/morale#top-10-stories-of-the-year) |
 | Current form | [Summary](team:{team}/form#summary), [all matches this season](team:{team}/form#season-matches) |
 | Coach | [Career](team:{team}/coach#career), [his formations](team:{team}/coach#formations), [against Premier League clubs](team:{team}/coach#against-premier-league-clubs), [style](team:{team}/coach#style-and-conclusion) |
 | Formations | [The team's formations](team:{team}/tactics#team-formations), [against opponents' formations](team:{team}/tactics#against-opposing-formations) |

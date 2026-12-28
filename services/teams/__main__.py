@@ -4,6 +4,7 @@ python3 -m services.teams                                     teams and pages
 python3 -m services.teams arsenal form#summary tactics        pages or single sections
 python3 -m services.teams team:arsenal/form#summary           the same by a stored link
 python3 -m services.teams --refresh arsenal chelsea           new data from the sources
+python3 -m services.teams --refresh arsenal chelsea --fresh-schedule   check results again after a match
 python3 -m services.teams --save arsenal morale draft.json    a checked text: profile, coach or morale
 """
 from contextlib import closing
@@ -15,7 +16,7 @@ import sys
 
 from services.database import connect, sync
 from services.database.texts import KINDS, export, save_text
-from services.match_data import store
+from services.match_data import snapshots, store
 from services.match_data.clubs import CLUBS, find_club
 from services.match_data.source import SourceError
 from services.model import coach as coach_model, morale as morale_model
@@ -72,9 +73,11 @@ def index():
     return f'Teams\n\n{teams}\n\nPages\n\n{pages}'
 
 
-def refresh(clubs):
+def refresh(clubs, *, fresh_schedule=False):
     """Load new data of the teams. A failed source leaves the stored data untouched."""
     with closing(connect()) as db:
+        if fresh_schedule:
+            snapshots.refresh_schedules(clubs)
         sync(db, live=True, clubs=clubs)
 
 
@@ -103,7 +106,10 @@ def check(club, kind, content):
         if current and current.id != content['coach_id']:
             raise CoachError(f'{club.name}: the coach in charge is {current.name}, coach_id {current.id}')
     elif kind == 'morale':
-        morale_model.check_players(club, morale_model.checked(club, content))
+        morale_model.checked(club, content)
+        if content['archive'] != morale_model.ranked_archive(club, content):
+            raise MoraleError(f'{club.name}: run services.model.morale {club.slug} --select on the draft first')
+        morale_model.check_players(club, content)
     else:
         found = profile_problems(content)
         if found:
@@ -136,8 +142,11 @@ def main(arguments):
     if not arguments:
         return print(index())
     if arguments[0] == '--refresh' and len(arguments) > 1:
-        clubs = [find_club(slug) for slug in arguments[1:]]
-        refresh(clubs)
+        fresh_schedule = '--fresh-schedule' in arguments
+        clubs = [find_club(slug) for slug in arguments[1:] if slug != '--fresh-schedule']
+        if not clubs:
+            raise SystemExit(__doc__)
+        refresh(clubs, fresh_schedule=fresh_schedule)
         return print(f'Refreshed: {", ".join(club.name for club in clubs)}')
     if arguments[0] == '--save' and len(arguments) == 4:
         return save(find_club(arguments[1]), *arguments[2:])

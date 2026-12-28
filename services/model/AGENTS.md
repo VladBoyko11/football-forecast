@@ -19,6 +19,6 @@ All the project's calculations. It takes data from [match_data](../match_data/AG
 | `backtest.py` | Accuracy of team strength, parameter tuning, accuracy of the expected lineup |
 | `checks.py` | Whether the forecast becomes more accurate with xG, lineup and formations, verdict accuracy, checks of rating, head to head, European competitions, lineup quality and coach |
 
-- `python3 -m services.model.coach <team>` and `python3 -m services.model.morale <team>` show the signals to use before writing a text. With `--check` they check the stored text; errors in a draft are reported by `teams --save`.
+- `python3 -m services.model.coach <team>` and `python3 -m services.model.morale <team>` show the signals to use before writing a text. For morale, `--select <draft>` fills the archive and lists the players to assess. With `--check` they check the stored text; errors in a draft are reported by `teams --save`.
 - If you change a parameter or add a factor, run `python3 -m services.model.checks` and update the [accuracy tables](../../docs/rules/forecast.md#accuracy).
 - Tune parameters only on the 2023/24 and 2024/25 seasons, validate on newer ones.

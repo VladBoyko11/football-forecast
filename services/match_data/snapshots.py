@@ -30,6 +30,12 @@ def schedule(query, season, live):
         cursor = f'&_next={token}'
 
 
+def refresh_schedules(clubs):
+    """Fetch the current schedules before a post-match import, including the league's authoritative results."""
+    for query in (f'competition={fixtures.LEAGUE}', *(f'team={club.id}' for club in clubs)):
+        fixtures.fetch_raw_matches(query, fixtures.CURRENT_SEASON, max_age=0)
+
+
 def calendar(clubs, seasons, live, with_league=False):
     """Yield the league and club matches of the seasons. The league status takes precedence over an older club schedule.
 

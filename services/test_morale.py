@@ -1,4 +1,7 @@
 from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 from unittest import TestCase, main, mock
 import gzip
 
@@ -8,6 +11,7 @@ from services.match_data.lines import DEFENCE, HOLDING, centre_backs, formation_
 from services.match_data.squads import Lineup
 from services.model import morale
 from services.teams import europe, morale as page
+from services.teams.__main__ import check
 from services.teams.structure import TEMPLATES, page_problems, sections
 from services.test_match_data import REGULARS, lineup, raw_match
 
@@ -15,14 +19,14 @@ TODAY = date(2026, 12, 27)
 
 
 def news(index, **changes):
-    item = {'date': (TODAY - timedelta(days=index)).isoformat(), 'title': f'Event {index}', 'source': 'Outlet',
+    item = {'date': (TODAY - timedelta(days=index)).isoformat(), 'event': f'Event {index}', 'title': f'Event {index}', 'source': 'Outlet',
             'url': f'https://www.skysports.com/{index}', 'outlets': 3, 'about': ['p0'] if index < 3 else ['team'],
             'impact': 1, 'why': 'Reason'}
     return {**item, **changes}
 
 
 def review(**changes):
-    data = {'updated': TODAY.isoformat(), 'news': [news(index) for index in range(10)],
+    data = {'updated': TODAY.isoformat(), 'news': [news(index) for index in range(20)], 'archive': [],
             'players': {'p0': {'news': 1, 'health': 0, 'why': 'Reason'}},
             'team': {key: {'mark': 1, 'why': 'Reason', 'url': f'https://www.skysports.com/{key}'} for key in ('dressing_room', 'pressure')},
             'conclusion': 'Conclusion'}
@@ -92,6 +96,118 @@ class Marks(TestCase):
 
 
 class Review(TestCase):
+    def test_legacy_review_is_read_only(self):
+        data = review(news=[news(index) for index in range(10)])
+        del data['archive']
+        club = find_club('hull-city')
+        with mock.patch.object(morale.store, 'team_text', return_value=data):
+            self.assertEqual(morale.load(club), data)
+        with self.assertRaisesRegex(morale.MoraleError, 'archive'):
+            check(club, 'morale', data)
+
+    def test_legacy_validation_accepts_original_news_and_health_rules(self):
+        data = review(news=[news(index) for index in range(10)])
+        del data['archive']
+        for item in data['news']:
+            del item['event']
+        data['news'][0]['url'] = 'https://en.wikipedia.org/wiki/Football'
+        data['news'][0]['date'] = TODAY.strftime('%Y%m%d')
+        data['players']['another'] = {'news': 0, 'health': -1, 'why': 'Reason'}
+        with mock.patch.object(morale.store, 'team_text', return_value=data):
+            self.assertEqual(morale.load(find_club('hull-city')), data)
+        data['news'][0]['url'] = 'https://www.bbc.co.uk/football'
+        self.assertTrue(morale.problems(data, TODAY, legacy=True))
+
+    def test_new_stories_require_stable_event_names(self):
+        data = review()
+        del data['news'][0]['event']
+        self.assertIn('event must be text', '\n'.join(morale.problems(data, TODAY)))
+        data['news'][0]['event'] = ' '
+        self.assertIn('event must be text', '\n'.join(morale.problems(data, TODAY)))
+        data['news'][0]['event'] = ' EVENT   1 '
+        self.assertIn('duplicate event', '\n'.join(morale.problems(data, TODAY)))
+
+    def test_archive_uses_saved_event_names_and_legacy_headlines(self):
+        older = news(100, event='Event 1', title='Different headline')
+        legacy = news(120)
+        del legacy['event']
+        selected = morale.select_archive(review()['news'], [older, legacy], TODAY)
+        self.assertEqual(selected, [{**legacy, 'event': legacy['title']}])
+        with mock.patch.object(morale.store, 'saved_news', return_value=[news(91, event='Known event', url='https://skysports.com/0/#news')]):
+            with self.assertRaisesRegex(morale.MoraleError, 'saved event name'):
+                morale.ranked_archive(find_club('hull-city'), review())
+
+    def test_health_assessment_needs_a_source_outside_both_selections(self):
+        opinion = {'news': 0, 'health': -1, 'why': 'Reason'}
+        data = review(players={'other': opinion})
+        self.assertIn('other: requires a link', '\n'.join(morale.problems(data, TODAY)))
+        data['archive'] = [news(100, about=['other'])]
+        self.assertEqual(morale.problems(data, TODAY), [])
+        data['archive'] = []
+        opinion['url'] = 'https://www.goal.com/en/news/1'
+        self.assertEqual(morale.problems(data, TODAY), [])
+
+    def test_new_morale_links_use_only_news_outlets(self):
+        for url in ('https://www.arsenal.com/news/one', 'https://www.skysports.com/one',
+                    'https://www.fourfourtwo.com/news/one', 'https://www.goal.com/en/news/one'):
+            self.assertFalse(robots.morale_link_errors('story', url))
+        for url in ('https://en.wikipedia.org/wiki/Club', 'https://www.coachesvoice.com/news',
+                    'https://totalfootballanalysis.com/one', 'https://betkings.com.ua/one',
+                    'https://github.com/vaastav/Fantasy-Premier-League', 'https://fantasy.premierleague.com/api',
+                    'https://www.bbc.co.uk/sport/one'):
+            data = review()
+            data['news'][0]['url'] = url
+            data['players']['p0']['url'] = url
+            data['team']['pressure']['url'] = url
+            errors = '\n'.join(morale.problems(data, TODAY))
+            for label in ('story 1:', 'p0:', 'pressure:'):
+                self.assertIn(label, errors)
+            self.assertFalse(morale.select_archive([], [news(100, url=url)], TODAY))
+
+    def test_archive_uses_distinct_eligible_saved_events_in_order(self):
+        saved = [news(90, impact=2), news(366, impact=2), news(365, impact=-2, outlets=4),
+                 news(91, impact=2, outlets=4), news(105, impact=-2, outlets=8),
+                 news(120, impact=1, outlets=90), news(99, title='event 0', impact=2),
+                 news(111, title='event 105', impact=1), news(110, url='https://www.bbc.co.uk/sport/1')]
+        archive = morale.select_archive(review()['news'], saved, TODAY)
+        self.assertEqual([item['title'] for item in archive], ['Event 105', 'Event 91', 'Event 365', 'Event 120'])
+        self.assertEqual(len(morale.select_archive([], [news(i) for i in range(91, 120)], TODAY)), 10)
+
+    def test_new_review_checks_both_windows_and_duplicates(self):
+        for item, reason in ((news(90), 'older than'), (news(366), 'outside'), (news(100, event='Event 0'), 'duplicate event'),
+                             (news(100, url='https://skysports.com/0/#section'), 'duplicate event'),
+                             (news(100, url='https://www.bbc.co.uk/x'), 'site blocks')):
+            self.assertIn(reason, '\n'.join(morale.problems(review(archive=[item]), TODAY)))
+        self.assertIn('ranked', '\n'.join(morale.problems(review(archive=[news(91), news(100, impact=-2)]), TODAY)))
+
+    def test_selection_uses_database_and_lists_players_after_research(self):
+        club = find_club('hull-city')
+        saved = [news(91, about=['departed']), news(92, about=['new'])]
+        with TemporaryDirectory() as folder, mock.patch.object(morale.store, 'saved_news', return_value=saved), \
+                mock.patch.object(morale, 'key_players', return_value=[signal(), signal(name='new')]) as players, \
+                mock.patch.object(morale, 'results_signal', return_value=(1.5, 1.5, 0)), mock.patch('builtins.print'):
+            path = Path(folder) / 'draft.json'
+            path.write_text(json.dumps(review(archive=[news(110)])), encoding='utf-8')
+            morale.main([club.slug, '--select', str(path)])
+            data = json.loads(path.read_text(encoding='utf-8'))
+            self.assertEqual([item['about'] for item in data['archive']], [['team'], ['new']])
+            self.assertEqual(saved[0]['about'], ['departed'])
+            players.assert_called_with(club, {'p0', 'new'})
+            with self.assertRaisesRegex(morale.MoraleError, 'missing player assessments'):
+                check(club, 'morale', data)
+            data['players']['new'] = {**data['players']['p0'], 'url': saved[1]['url']}
+            check(club, 'morale', data)
+            with self.assertRaisesRegex(morale.MoraleError, '--select'):
+                check(club, 'morale', {**data, 'archive': []})
+
+    def test_news_score_counts_each_selection_once(self):
+        data = review(archive=[news(100, impact=-2)])
+        with mock.patch.object(morale, 'key_players', return_value=[signal()]), \
+                mock.patch.object(morale, 'results_signal', return_value=(1.5, 1.5, 0)):
+            _, marks, reasons, _ = morale.assess(find_club('hull-city'), data)
+        self.assertEqual(marks['news'], morale.news_mark(data['news'] + data['archive'], TODAY))
+        self.assertIn('21 stories', reasons['news'])
+
     def test_correct_file_has_no_problems(self):
         self.assertEqual(morale.problems(review(), TODAY), [])
 
@@ -107,7 +223,7 @@ class Review(TestCase):
     def test_choice_of_news_is_checked_as_a_whole(self):
         team_only = [news(index + 100, about=['team'], url='https://www.skysports.com/a/same') for index in range(9)]
         found = '\n'.join(morale.problems(review(news=team_only), TODAY))
-        for expected in ('stories 9, expected 10', 'duplicate story URLs', 'stories about individual players', 'stories over the last 90 days below'):
+        for expected in ('stories 9, expected 20', 'duplicate story URLs', 'stories about individual players', 'news must be from the last 90 days'):
             self.assertIn(expected, found)
 
     def test_malformed_file_is_described_instead_of_crashing(self):
@@ -116,7 +232,7 @@ class Review(TestCase):
                      review(updated='2027-01-30')):
             self.assertTrue(morale.problems(data, TODAY), data)
 
-    def test_judgement_outside_the_ten_needs_a_link(self):
+    def test_judgement_outside_the_selection_needs_a_link(self):
         opinion = {'news': -1, 'health': 0, 'why': 'Reason'}
         self.assertIn('other: requires a link', '\n'.join(morale.problems(review(players={'other': opinion}), TODAY)))
         self.assertEqual(morale.problems(review(players={'other': {**opinion, 'url': 'https://www.skysports.com/a/1'}, 'quiet': {**opinion, 'news': 0}}), TODAY), [])
@@ -145,6 +261,19 @@ class Page(TestCase):
         template = (TEMPLATES / 'morale.md').read_text(encoding='utf-8')
         for data in (review(), None):
             self.assertEqual(page_problems('morale.md', template, self.render(data)), [])
+
+    def test_old_anchor_and_original_legacy_assessment(self):
+        data = review(news=[news(index) for index in range(10)])
+        del data['archive']
+        legacy = self.render(data)
+        self.assertIn('Legacy review', legacy)
+        self.assertIn('10 stories', legacy)
+        self.assertIn('[Event 0](https://www.skysports.com/0)', legacy)
+        self.assertIn('## Top 10 stories of the year', legacy)
+        current = self.render(review(archive=[news(100)]))
+        self.assertIn('## Recent stories', current)
+        self.assertIn('## Top 10 stories of the year', current)
+        self.assertIn('[Event 100](https://www.skysports.com/100)', current)
 
     def test_player_without_past_seasons_is_marked_and_neutral(self):
         self.assertIn('0, no previous comparison', self.render(review()))

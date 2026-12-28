@@ -19,6 +19,7 @@ def main(args=None):
     parser.add_argument('away', nargs='?', help='Away club slug')
     parser.add_argument('--db', default=DEFAULT_DB, type=Path)
     parser.add_argument('--fixture-id', help='Only forecast this exact match')
+    parser.add_argument('--lineup-key', help='Require the same selections as the tempo report after refresh')
     parser.add_argument('--replay', type=int, metavar='ID', help='Display a frozen forecast run')
     parser.add_argument('--without', action='append', default=[], metavar='PLAYER',
                         help='Confirmed absence by Fantasy name, repeat as needed')
@@ -28,7 +29,7 @@ def main(args=None):
     options = parser.parse_args(args)
     if options.replay is not None:
         if any((options.home, options.away, options.fixture_id, options.line, options.character,
-                options.without, options.detail)):
+                options.without, options.detail, options.lineup_key)):
             parser.error('Only --db may accompany --replay')
         if not options.db.is_file():
             parser.error('Forecast database not found')
@@ -45,7 +46,7 @@ def main(args=None):
                 line, note = (json.loads(path.read_text(encoding='utf-8')) if path else None
                               for path in (options.line, options.character))
                 run_id, text = run(db, clubs, without=options.without, line=line, note=note,
-                                   detail=options.detail, fixture_id=options.fixture_id)
+                                   detail=options.detail, fixture_id=options.fixture_id, expected_key=options.lineup_key)
                 if options.db == DEFAULT_DB:
                     export(db)
             print(f'{text}\n\nSaved forecast run {run_id}.')

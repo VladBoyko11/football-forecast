@@ -14,6 +14,7 @@ For example `python3 -m services.teams arsenal form#summary tactics`. Without a 
 
 | Question | Where to go |
 |---|---|
+| Agent roles and model settings | [Roles](services/forecast/AGENTS.md#roles) |
 | Match forecast | [run.md](services/forecast/run.md), the answer format is in the [forecast rule](docs/rules/forecast.md#user-response) |
 | Best bet, how its chance is calculated | [Betting rule](docs/rules/betting.md) |
 | What kind of game to expect | [Match character](docs/rules/character.md), role [match-analyst](services/forecast/agents/match-analyst.md) |
@@ -23,7 +24,7 @@ For example `python3 -m services.teams arsenal form#summary tactics`. Without a 
 | Whether the regular lineup started the match | [Lineup quality](docs/rules/lineups.md#lineup-quality), role [lineup-rater](services/forecast/agents/lineup-rater.md) |
 | Morale, the main news of the year | the team's `morale` page, criteria in the [rule](docs/rules/morale.md) |
 | How strong a player is now and was before | the team's `ratings` page, scale in the [rating rule](docs/rules/ratings.md#scale) |
-| Old news about a team, not only the ten current stories | `python3 -m services.database.news <team> --search "words"` |
+| Saved news about a team | `python3 -m services.database.news <team> --search "words"` |
 | Yellow and red cards, corners, set-piece goals over two years | the team's `events` page |
 | Current form, home and away | the team's `form` page, rule: [form](docs/rules/form.md) |
 | Team formations and style | the team's `tactics` page |
@@ -46,7 +47,7 @@ The line below is only the gist. Before the relevant work, read the rule file in
 4. **[Form](docs/rules/form.md)**: all official matches: Premier League, cups, [European competitions](docs/rules/forecast.md#european-competitions). Home and away are always separate.
 5. **[Lineups and absences](docs/rules/lineups.md)**: previous lineups, the expected one, then the official one. Check every absence that affects the forecast against a second source.
 6. **[Player ratings](docs/rules/ratings.md)**: five seasons and the current one. The code calculates the numbers, the agent does not invent them.
-7. **[Morale](docs/rules/morale.md)**: 10 news stories over a year and a score against the criteria. It does not change the forecast numbers.
+7. **[Morale](docs/rules/morale.md)**: recent and archived evidence and a score against the criteria. It does not change the forecast numbers.
 8. **[Coach](docs/rules/coach.md)**: results are counted for the coach, not the club. If the coach has changed, describe the new one.
 9. **[Match character](docs/rules/character.md)**: before every forecast predict tempo and who sits deep. It moves the numbers within measured limits.
 10. **[Best bet](docs/rules/betting.md)**: one BetKing selection with an honest grade of its price. Never place bets.
@@ -66,9 +67,10 @@ The line below is only the gist. Before the relevant work, read the rule file in
 | "Best bet for …", "What to bet on …" | Carry out [run.md](services/forecast/run.md), the bet needs the forecast and the match character |
 | "What was the news about …" | `python3 -m services.database.news <team> --search "words"`, join synonyms with OR |
 | "Update tactics" | Comparisons are always current, nothing to refresh. A new or corrected description: `python3 -m services.tactics --save <draft>.json` |
+| "Update after the match …" | Delegate to [updater](services/forecast/agents/updater.md) for both clubs |
 | "How did the forecast do" | [After the match](services/forecast/run.md#6-after-the-match) |
 
-You have been launched as a subagent: carry out only your own task in your [role](services/forecast/AGENTS.md#roles).
+If you are a subagent, carry out only your own task in your [role](services/forecast/AGENTS.md#roles).
 
 ## Commands
 
@@ -80,6 +82,7 @@ python3 -m services.teams newcastle-united squad lineups#key-players
 python3 -m services.teams --refresh newcastle-united manchester-city
 python3 -m services.teams --save newcastle-united morale data/drafts/newcastle-united-morale.json
 python3 -m services.forecast newcastle-united manchester-city
+python3 -m services.forecast.tempo newcastle-united manchester-city
 python3 -m services.forecast.review
 python3 -m services.database --live
 python3 -m services.database --check
@@ -90,7 +93,7 @@ python3 -m services.tactics low-block formations styles
 python3 -m services.model.checks
 python3 -m services.model.event_checks
 python3 -m services.model.character_checks
-python3 -B -m unittest services.test_match_data services.test_model services.test_forecast services.test_morale services.test_lineup_quality services.test_coach services.test_restarts services.test_database services.test_store services.test_events services.test_betking services.test_local
+python3 -B -m unittest discover -s services
 python3 -m services.teams.structure
 python3 -B -m services.checks.links
 python3 -B -m services.checks.language

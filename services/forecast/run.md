@@ -4,39 +4,45 @@ The main agent runs it. Before starting, read the [forecast rule](../../docs/rul
 
 ## 1. Update the data
 
+Follow the [role and write order](AGENTS.md#roles). Stop on unavailable data or an incomplete review. Refresh both clubs together.
+
 ```sh
 python3 -m services.teams --refresh <home> <away>
-python3 -m services.forecast <home> <away>
 ```
-
-The first command refreshes the [database](../database/AGENTS.md), from which the [team pages](../../docs/rules/team-docs.md#pages) are built. The second gives a short draft: result, expected counts, what differs from the norm, absences, coach, morale and news. Add `--detail` for the full comparison of form, ratings, styles, defensive line, European competitions and head to head. If a team has no profile, coach or morale text yet, first [add the team](../../docs/rules/team-docs.md#a-new-team). If a source is unavailable, stop and report it.
 
 ## 2. Read the teams
 
-The draft is usually enough. Open a team page only for a specific question, using the “Where to look” table in its profile (`python3 -m services.teams <team>`). If a profile is more than five matches old, pass it to `team-analyst`, one agent per team. If the morale news is more than 30 days old, first pass the team to `morale-analyst`. If the coach is not described or has changed, use `coach-analyst`. Each finishes by saving its text. Then repeat both commands from step 1.
+1. Check both coaches and profiles. Delegate missing or changed coaches to `coach-analyst`. Use the [team documentation](../../docs/rules/team-docs.md#a-new-team) for a new club.
+2. **Delegate to `morale-analyst` once for each team at the start of every forecast, even with a review already saved today.** Give each analyst the team, match and any new evidence. Wait for each fresh review and confirm the saved date, both selections, score and conclusion. A previous review cannot stand in for this call.
+3. Delegate missing or outdated profiles to `team-analyst`, passing the current coach and morale findings. Use the [profile rules](../../docs/rules/team-docs.md#description-of-the-team) to decide which need an update.
+4. Run `python3 -m services.forecast <home> <away> --detail` for the draft. Record the fixture ID and time. Check the current reviews, form, tactics, ratings, coaches, European commitments, lineups and absences. Open specific team pages as needed.
 
 ## 3. Check lineups and absences
 
-Give `lineup-analyst` the team names, the match time and the “Teams” section from the draft. It returns confirmed absences, contradictions and links. The rule is [lineups and absences](../../docs/rules/lineups.md).
+Give `lineup-analyst` the team names, match time and draft. Collect the [lineup findings](../../docs/rules/lineups.md), including expected starters, dated sources, confirmed absences and contradictions.
 
-### The lineup is already published
-
-Repeat the second command from step 1: it will pick up the official lineup. Give `lineup-rater` the team names, the match time and the `lineup-analyst` conclusion. It returns [lineup quality](../../docs/rules/lineups.md#lineup-quality): how close it is to the regular one, who is out of position, which key players are missing. This goes into the analysis and is not saved to team texts.
+Repeat the draft with `--fixture-id <id>` and the same [confirmed absence flags](../../docs/rules/forecast.md#lineup) that will be used for the tactical report and final forecast. If a lineup is published, delegate to `lineup-rater` with the match time, latest draft and absence findings. Collect the [quality assessment](../../docs/rules/lineups.md#lineup-quality) for published lineups only. Mark other lineups as expected and any pending formation as provisional.
 
 ## 4. Predict the match character
 
-Give `match-analyst` the draft and the conclusion from step 3. It decides whether the game will be cautious, balanced or open and who will sit deep, and writes `data/notes/<fixture id>.json`. Do not skip this step: two attacking teams can still play a careful match. If there are no subagents, do it yourself using [the role](agents/match-analyst.md).
+Give `match-analyst` the fixture ID, time, latest draft and exact `--without` flags. Include the following for **both teams**.
+
+- Current profiles, coach findings, recent results, rest, tactics, ratings and relevant changes in player roles.
+- Both fresh morale conclusions, relevant dated events and links.
+- The lineup analyst’s findings, the actual selections from the draft, absences and replacements, and any published lineup assessments. Explicitly identify pending assessments.
+
+Require the [tactical comparison](../../docs/rules/character.md#tactical-fit) and the [match analyst’s call](agents/match-analyst.md). Collect the lineup key, comparison for each side, sources, counterargument and path to the note. Resolve discrepancies before accepting the call.
 
 ## 5. Read prices and record the forecast
 
 1. Read the BetKing page as described in [the betting rule](../../docs/rules/betting.md#reading-the-line) and save the prices.
-2. Run the final forecast. Prices must be younger than 60 minutes:
+2. Recheck the news, absences, publication status and formations. If any relevant input changed, repeat the affected reviews and steps 3–4 before the final call. Run the final forecast with the lineup key and the same absence flags. Prices must be younger than 60 minutes.
 
 ```sh
-python3 -m services.forecast <home> <away> --character data/notes/<fixture id>.json --line data/quotes/<fixture id>.json
+python3 -m services.forecast <home> <away> --fixture-id <id> --lineup-key <key> --character data/notes/<fixture id>.json --line data/quotes/<fixture id>.json
 ```
 
-3. If the club has confirmed an absence that Fantasy does not have, add [`--without`](../../docs/rules/forecast.md#lineup). Make no other adjustments.
+3. The final command refreshes both clubs and checks the key before saving. If it reports changed inputs, repeat steps 3–4 with the new selections and call. Recheck the price age before retrying.
 4. Write a file in `forecasts` following the [template](../../docs/templates/forecast.md) and a row in the [list of forecasts](../../forecasts/README.md).
 5. Reply in chat [in the forecast format](../../docs/rules/forecast.md#user-response): winner, score, total goals, match character, best bet with its grade, reasons, risks.
 6. If the lineup is not out yet, give the time when the forecast should be updated and say that lineup quality has not been rated yet.
@@ -45,6 +51,6 @@ Every run is saved in the database and `data/context.json` and cannot be changed
 
 ## 6. After the match
 
-`python3 -m services.forecast.review` compares all saved forecasts with results: winner, side of 2.5 goals, tempo called and real, and the profit of one unit on each named bet. Refresh the teams first with `python3 -m services.teams --refresh <home> <away>`.
+`python3 -m services.forecast.review` compares all saved forecasts with results: winner, side of 2.5 goals, tempo called and real, and the profit of one unit on each named bet. First delegate to [updater](agents/updater.md) with both teams and the finished fixture. Wait for the update and stop on unavailable data.
 
 On request, add the score and total goals to the “Result” section and to the [list of forecasts](../../forecasts/README.md). Write what came true and what did not. Do not rewrite the forecast itself.

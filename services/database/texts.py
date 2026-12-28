@@ -36,7 +36,8 @@ def save_text(db, club, kind, content, today=None):
     updated = (today or date.today()).isoformat() if kind == 'profile' else content['updated']
     db.execute('INSERT OR REPLACE INTO team_texts VALUES (?,?,?,?)', (club.id, kind, updated, text))
     if kind == 'morale':
-        save_news(db, club.id, content['news'])
+        latest = db.execute("SELECT max(updated) FROM team_texts WHERE team_id=? AND kind='morale'", (club.id,)).fetchone()[0]
+        save_news(db, club.id, content['news'], current=updated == latest)
     if kind == 'coach':
         db.execute('DELETE FROM coach_spells WHERE coach_id=?', (content['coach_id'],))
         db.executemany('INSERT INTO coach_spells VALUES (?,?,?,?,?,?,?)',

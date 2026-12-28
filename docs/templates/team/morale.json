@@ -3,6 +3,7 @@
   "news": [
     {
       "date": "YYYY-MM-DD",
+      "event": "Stable event name across reports",
       "title": "Gist of the event in up to 12 words",
       "source": "Outlet name",
       "url": "https://page-open-to-robots",
@@ -14,6 +15,7 @@
       "why": "Why this matters for the mood, one sentence"
     }
   ],
+  "archive": [],
   "players": {
     "Name as in the command output": {
       "news": 0,

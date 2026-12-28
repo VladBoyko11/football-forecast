@@ -11,6 +11,12 @@ What kind of game to expect. Two attacking teams can still play a careful match,
 
 Statistics foresee tempo weakly: the correlation of expected and real tempo is 0.21 ± 0.04 on 550 matches. That is why the call matters, and why it moves the numbers only within measured limits.
 
+## Tactical fit
+
+Use `python3 -m services.forecast.tempo <home> <away> --fixture-id <id>` with the same confirmed absences as the draft. For each side compare its home or away results with the whole Premier League season. Look at W-D-L, goals for and against and points per match by tempo, formation and their combination. Check opponent strength, possession and the actual games behind each row.
+
+Compare the proposed starters with those matches by shared players and shared roles. Check which players have started in their proposed positions and who carries out the press, build-up or counterattack. A pending formation leaves roles unknown. A dash marks missing evidence and fewer than three matches is a small sample. State the limits and explain what the other side can do to disrupt that plan. Use this evidence for the call within the [measured limits](#how-the-call-is-used).
+
 ## What tempo changes
 
 Matches of 2025/26 and 2026/27 split into thirds by real tempo, against what the model expected before kickoff:

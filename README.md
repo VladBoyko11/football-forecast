@@ -7,7 +7,7 @@ An agent forecasts Premier League matches from team documentation. Rules for age
 - Data collection from the official Premier League API, Fantasy and its archive: five completed seasons, 2021/22–2025/26, and the current 2026/27.
 - Team documentation for all 20 Premier League clubs of the 2026/27 season: `python3 -m services.teams` lists the teams and their pages.
 - A [rating](docs/rules/ratings.md) of every player, formations and styles (`python3 -m services.tactics`), European competitions, head to head.
-- Lineups and units for the whole season, [morale](docs/rules/morale.md) based on 10 news stories of the year.
+- Lineups and units for the whole season, [morale](docs/rules/morale.md) based on recent events and the ranked archive.
 - Each team's [coach](docs/rules/coach.md): formations over their career and now, results against Premier League clubs.
 - [Rating of a published lineup](docs/rules/lineups.md#lineup-quality): regular or not, positions, key players.
 - [Templates](docs/templates/README.md) for the team pages and a check that the structure is the same.
@@ -20,14 +20,14 @@ An agent forecasts Premier League matches from team documentation. Rules for age
 - The [match character](docs/rules/character.md): tempo and who sits deep, predicted before every forecast.
 - The [best bet](docs/rules/betting.md) from the BetKing line with a grade of its price.
 - Everything stored is in [English](docs/rules/language.md).
-- The forecast procedure with agent roles: [run.md](services/forecast/run.md).
+- The [forecast procedure](services/forecast/run.md) includes fresh news for both teams, tactical fit and [agent roles](services/forecast/AGENTS.md#roles). The [post-match updater](services/forecast/agents/updater.md) refreshes both clubs and coordinates text reviews.
 
 ## What is next
 
 1. Accounting for the absence of a goalkeeper and defenders. For now the code counts only chance creators, and the agent names a defensive absence as a risk.
 2. A summary of forecast accuracy once at least 30 forecasts have built up. By then `python3 -m services.forecast.review` also shows how often tempo calls and bets were right, and the weights in [match character](docs/rules/character.md#how-the-call-is-used) and [betting](docs/rules/betting.md) can be set from data.
 
-The plans are in `_bmad-output`: [the plan for the database, match character and bets](_bmad-output/plan-sqlite-match-analysis.md), [the plan for team data in SQLite](_bmad-output/plan-team-data-in-sqlite.md), `plan-football-forecast-foundation.md`, `plan-ratings-tactics-exact-forecast.md`, `plan-european-cups.md`, `plan-lines-morale-templates.md`, `plan-lineup-quality-agent.md`, `plan-coach-profile.md`, `plan-three-teams.md`, `plan-expected-lineup-positions.md`, [the plan for Coventry, Crystal Palace and Arsenal](_bmad-output/plan-coventry-palace-arsenal.md), [the plan for Tottenham, Liverpool, Aston Villa and Sunderland](_bmad-output/plan-tottenham-liverpool-villa-sunderland.md), [the plan for the remaining eight teams](_bmad-output/plan-remaining-eight-teams.md).
+The plans are in `_bmad-output`: [forecast agents](_bmad-output/plan-forecast-agents.md), [the plan for the database, match character and bets](_bmad-output/plan-sqlite-match-analysis.md), [the plan for team data in SQLite](_bmad-output/plan-team-data-in-sqlite.md), `plan-football-forecast-foundation.md`, `plan-ratings-tactics-exact-forecast.md`, `plan-european-cups.md`, `plan-lines-morale-templates.md`, `plan-lineup-quality-agent.md`, `plan-coach-profile.md`, `plan-three-teams.md`, `plan-expected-lineup-positions.md`, [the plan for Coventry, Crystal Palace and Arsenal](_bmad-output/plan-coventry-palace-arsenal.md), [the plan for Tottenham, Liverpool, Aston Villa and Sunderland](_bmad-output/plan-tottenham-liverpool-villa-sunderland.md), [the plan for the remaining eight teams](_bmad-output/plan-remaining-eight-teams.md).
 
 ## BMAD
 

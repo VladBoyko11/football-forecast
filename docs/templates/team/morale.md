@@ -18,9 +18,16 @@
 |---|---|---|---|---|---|---|---|
 | … | … | … | … | … | … | … | … |
 
+## Recent stories
+
+{The 20 recent events, each with a date, link and impact. A legacy review has no separate recent selection.}
+
+| № | Date | News | Subject | Outlets | Impact | Significance |
+|---|---|---|---|---|---|---|---|
+
 ## Top 10 stories of the year
 
-{Exactly ten, each with a date, link and impact.}
+{Up to ten ranked earlier stories from saved news. For a legacy review this section shows the original selection.}
 
 | № | Date | News | Subject | Outlets | Impact | Significance |
 |---|---|---|---|---|---|---|

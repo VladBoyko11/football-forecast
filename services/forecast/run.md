@@ -44,7 +44,7 @@ python3 -m services.forecast <home> <away> --fixture-id <id> --lineup-key <key> 
 
 3. The final command refreshes both clubs and checks the key before saving. If it reports changed inputs, repeat steps 3–4 with the new selections and call. Recheck the price age before retrying.
 4. Write a file in `forecasts` following the [template](../../docs/templates/forecast.md) and a row in the [list of forecasts](../../forecasts/README.md).
-5. Reply in chat [in the forecast format](../../docs/rules/forecast.md#user-response): winner, score, total goals, match character, best bet with its grade, reasons, risks.
+5. Reply in chat [in the forecast format](../../docs/rules/forecast.md#user-response): winner, score, total goals, match character, best bet with its chance and grade, reasons, risks.
 6. If the lineup is not out yet, give the time when the forecast should be updated and say that lineup quality has not been rated yet.
 
 Every run is saved in the database and `data/context.json` and cannot be changed. To show one again: `python3 -m services.forecast --replay <id>`.

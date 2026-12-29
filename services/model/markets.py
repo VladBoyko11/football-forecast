@@ -1,4 +1,4 @@
-"""Price every BetKing selection for one match and name the best one."""
+"""Price every BetKing selection for one match and name the most likely one."""
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -147,7 +147,7 @@ def bookmaker_chances(quotes):
 
 
 def price(quotes, pricer):
-    """Return every selection with known chances, the best expected return first."""
+    """Return every selection with known chances, the most likely first."""
     fair, found = bookmaker_chances(quotes), []
     for quote in quotes:
         key = quote['market'], quote['selection'], quote['line']
@@ -156,7 +156,7 @@ def price(quotes, pricer):
             continue
         chance = fair[key] + TRUST[quote['market']] * (chances[0] - fair[key])
         found.append(Priced(*key, quote['odds'], *chances, fair[key], chance, chance * quote['odds'] - 1))
-    return sorted(found, key=lambda item: -item.edge)
+    return sorted(found, key=lambda item: (-item.chance, -item.edge))
 
 
 def agrees(item, score):
@@ -165,11 +165,9 @@ def agrees(item, score):
 
 
 def pick_of(ranked, score):
-    """Name the best eligible selection. Without real value it must not contradict the forecast score."""
+    """Name the most likely eligible selection that wins at the forecast score, or the most likely one if none does."""
     eligible = [item for item in ranked if item.is_eligible]
-    if not eligible or eligible[0].grade == 'value':
-        return eligible[0] if eligible else None
-    return next((item for item in eligible if agrees(item, score)), eligible[0])
+    return next((item for item in eligible if agrees(item, score)), eligible[0] if eligible else None)
 
 
 def usual_lines(events):

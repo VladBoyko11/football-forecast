@@ -32,7 +32,7 @@ TEMPO_TEXT = {
 GRADE_TEXT = {
     'value': 'The price is higher than the chance deserves.',
     'fair price': 'The price is about right, so there is no clear advantage.',
-    'overpriced': 'No listed price gives an advantage. This is only the least bad option, so skipping the match is better.',
+    'overpriced': 'The price is too low for this chance, so such bets lose money in the long run.',
 }
 
 
@@ -183,10 +183,10 @@ def bet_text(ranked, book, clubs, score, problem=None, plain=()):
     verdict = {'value': 'Take it', 'fair price': 'Only if you want to bet on this match', 'overpriced': 'Better skip'}[pick.grade]
     caution = " The value rests on the analyst's call: by statistics alone this price is not a bargain." if rests_on_call(pick, plain) else ''
     if not agrees(pick, score):
-        caution += ' It loses at the forecast score: the price is good, the outcome is not the most likely one.'
+        caution += ' It loses at the forecast score.'
     rows = [(title(item.market, item.selection, item.line, *names), f'{item.odds:.2f}', percent(item.model), percent(item.league),
              percent(item.bookmaker), percent(item.chance), f'{item.edge * 100:+.1f}%') for item in [pick, *others][:SHOWN_BETS]]
-    return f'''**{title(pick.market, pick.selection, pick.line, *names)} at {pick.odds:.2f}.** {verdict}. {GRADE_TEXT[pick.grade]}{caution} Break-even price {pick.needed_odds:.2f}.
+    return f'''**{title(pick.market, pick.selection, pick.line, *names)} at {pick.odds:.2f}, chance {percent(pick.chance)}.** {verdict}. {GRADE_TEXT[pick.grade]}{caution} Break-even price {pick.needed_odds:.2f}.
 
 {table(['Selection', 'Price', 'This match', 'League norm', 'Bookmaker', 'Blended chance', 'Expected return'], rows)}
 

@@ -6,12 +6,12 @@ A forecast is one specific result, not percentages. Format:
 
 > **Manchester City to win 2:1.** The score on the board is 1:2, total goals 3, over 2.5. Both teams to score. Confidence medium.
 > Character: cautious, the visitors sit deep and wait for counter-attacks. One or two sentences.
-> Best bet on BetKing: Brighton corners under 4.5 at 1.90, a fair price without a clear advantage.
+> Best bet on BetKing: Manchester City to win or draw at 1.40, chance 70%, a fair price without a clear advantage.
 > Why: two or three reasons with links to the team pages.
 > What could change the forecast: one or two things.
 
 - Take the winner or draw, score and total goals from the "Forecast" section of the `python3 -m services.forecast` command. Do not change them yourself: they are consistent with each other.
-- Take the bet and its grade from the "Best bet" section and keep the grade. If the price is overpriced, say that skipping is better. The method is in the [betting rule](betting.md).
+- Take the bet, its chance and its grade from the "Best bet" section and keep the grade. It is the [most likely selection](betting.md#choice), not the best price. If the price is overpriced, say that skipping is better. The method is in the [betting rule](betting.md).
 - Give percentages only if asked about them, except for the bet, where the match chance against the league norm explains the choice.
 - Do not say "guaranteed" or "for certain". How often such forecasts have come true is in [accuracy](#accuracy).
 

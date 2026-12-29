@@ -16,7 +16,7 @@
 
 ## Best bet
 
-{One BetKing selection with its price, grade and the time the price was read. Chance in this match against the league norm. If the price is overpriced, say that skipping is better.}
+{The most likely BetKing selection with its price, blended chance, grade and the time the price was read. Chance in this match against the league norm. If the price is overpriced, say that skipping is better.}
 
 ## Why
 

@@ -8,4 +8,6 @@ One file per match; the working procedure is in [run.md](../services/forecast/ru
 | 27.12.2026 | [Coventry City – Chelsea](2026-12-27-coventry-city-chelsea.md) | Chelsea to win, 1:2, total goals 3 (official lineups) | not played yet |
 | 27.12.2026 | [Manchester United – Nottingham Forest](2026-12-27-manchester-united-nottingham-forest.md) | Manchester United to win, 2:1, total goals 3 | not played yet |
 | 27.12.2026 | [Crystal Palace – Arsenal](2026-12-27-crystal-palace-arsenal.md) | Arsenal to win, 1:2, total goals 3 | not played yet |
-| 29.12.2026 | [Tottenham Hotspur – Brighton](2026-12-29-tottenham-hotspur-brighton.md) | Brighton to win, 1:2, total goals 3 (expected lineups). Bet: Brighton to win at 2.50, fair price | not played yet |
+| 29.12.2026 | [Tottenham Hotspur – Brighton](2026-12-29-tottenham-hotspur-brighton.md) | Brighton to win, 0:1, total goals 1 (official lineups). Bet: Brighton corners under 3.5 at 3.10, fair price | not played yet |
+| 29.12.2026 | [Hull City – Leeds United](2026-12-29-hull-city-leeds-united.md) | Hull City to win, 1:0, total goals 1 (official lineups). Bet: Hull City or draw at 2.05, value | not played yet |
+| 29.12.2026 | [Everton – Manchester City](2026-12-29-everton-manchester-city.md) | Manchester City to win, 1:2, total goals 3 (official lineups). Bet: total shots under 26.5 at 2.10, fair price | not played yet |

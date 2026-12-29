@@ -133,13 +133,16 @@ class BestBet(TestCase):
         self.assertAlmostEqual(fair['total_goals', 'over', 2.5], 0.5)
         self.assertLess(fair['home_goals', 'over', 1.5], 0.5)
 
-    def test_generous_price_wins_and_blend_stays_between_both_opinions(self):
+    def test_most_likely_selection_comes_first_and_blend_stays_between_both_opinions(self):
         ranked = price([quote('total_goals', 'over', 1.9, 2.5), quote('total_goals', 'under', 1.9, 2.5),
-                        quote('home_corners', 'over', 2.6, 4.5), quote('home_corners', 'under', 1.6, 4.5)], self.pricer)
-        best = ranked[0]
-        self.assertEqual((best.market, best.selection, best.grade), ('home_corners', 'over', 'value'))
-        self.assertTrue(best.bookmaker < best.chance < best.model)
-        self.assertAlmostEqual(best.edge, best.chance * best.odds - 1)
+                        quote('home_corners', 'over', 2.6, 4.5), quote('home_corners', 'under', 1.6, 4.5),
+                        quote('double_chance', 'home_draw', 1.2)], self.pricer)
+        self.assertEqual([item.chance for item in ranked], sorted((item.chance for item in ranked), reverse=True))
+        generous = max(ranked, key=lambda item: item.edge)
+        self.assertEqual((generous.market, generous.selection, generous.grade), ('home_corners', 'over', 'value'))
+        self.assertEqual(ranked[0].market, 'double_chance')
+        self.assertTrue(generous.bookmaker < generous.chance < generous.model)
+        self.assertAlmostEqual(generous.edge, generous.chance * generous.odds - 1)
 
     def test_usual_margin_leaves_no_value(self):
         chance = self.pricer.chances('total_goals', 'over', 2.5)[0]
@@ -150,14 +153,17 @@ class BestBet(TestCase):
         for item in price([quote('1x2', 'away', 9), quote('double_chance', 'home_draw', 1.05)], self.pricer):
             self.assertFalse(item.is_eligible)
 
-    def test_weak_pick_does_not_contradict_the_forecast_but_value_may(self):
-        def item(market, selection, line, edge):
-            return Priced(market, selection, line, 2.0, 0.5, 0.5, 0.5, 0.5, edge)
-        under, corners = item('away_goals', 'under', 1.5, -0.02), item('home_corners', 'over', 4.5, -0.04)
-        self.assertEqual(pick_of([under, corners], (1, 2)), corners)
-        self.assertEqual(pick_of([under, corners], (1, 1)), under)
+    def test_most_likely_pick_does_not_contradict_the_forecast(self):
+        def item(market, selection, line, odds, chance):
+            return Priced(market, selection, line, odds, chance, chance, chance, chance, chance * odds - 1)
+        tiny = item('home_goals', 'under', 3.5, 1.05, 0.93)
+        under, corners = item('away_goals', 'under', 1.5, 1.4, 0.68), item('home_corners', 'over', 4.5, 1.5, 0.63)
+        value = item('home_cards', 'over', 2.5, 3.0, 0.4)
+        ranked = [tiny, under, corners, value]
+        self.assertEqual(pick_of(ranked, (1, 1)), under)
+        self.assertEqual(pick_of(ranked, (1, 2)), corners)
         self.assertEqual(pick_of([under], (1, 2)), under)
-        self.assertEqual(pick_of([item('away_goals', 'under', 1.5, 0.05), corners], (1, 2)).market, 'away_goals')
+        self.assertIsNone(pick_of([tiny], (1, 2)))
         self.assertIsNone(pick_of([], (1, 2)))
 
     def test_leanings_start_with_the_biggest_difference(self):

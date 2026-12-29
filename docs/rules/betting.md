@@ -1,6 +1,6 @@
 # Best bet
 
-For every match the service names one selection from the BetKing line and says honestly how good its price is. It only analyses. Never place a bet, sign in, register or deposit for the user.
+For every match the service names the most likely selection from the BetKing line and says honestly how good its price is. It only analyses. Never place a bet, sign in, register or deposit for the user.
 
 ## Chance of a selection
 
@@ -13,17 +13,28 @@ Each selection gets four numbers, all visible in the report:
 | Bookmaker | Chance implied by the price after removing the margin |
 | Blended chance | The bookmaker's chance moved towards the model by the trust share below |
 
-Expected return = blended chance × price − 1. The selection with the highest return wins, if its price is between 1.30 and 5.00 and its chance is at least 30%. Without real value the pick must also win at the forecast score, so the bet and the forecast do not contradict each other. A pick with value may contradict it, and the report says so.
+## Choice
+
+The bet is the selection with the highest blended chance, not the one with the best price. Two conditions apply:
+
+- Its price is between 1.30 and 5.00 and its chance at least 30%. Below 1.30 there are almost certain outcomes that pay next to nothing, such as a team scoring under 3.5 goals at 1.02.
+- It wins at the forecast score, so the bet and the forecast do not contradict each other. If every priced selection contradicts the score, the most likely one is named and the report says so. Cards, corners and shots never contradict it.
+
+Always tell the user the blended chance next to the price. The agent does not replace the pick with another selection because its price looks better.
+
+## Price grade
+
+Expected return = blended chance × price − 1. It grades the price of the pick and does not choose it.
 
 | Grade | Expected return | Advice |
 |---|---|---|
 | value | 3% or more | Take it |
 | fair price | from −3% to 3% | Only if the user wants to bet on this match |
-| overpriced | below −3% | Better skip. Name it as the least bad option |
+| overpriced | below −3% | Better skip. The bet is likely to win, but the price is too low for its chance |
 
 If the value appears only because of the analyst's match character, the report says so. Repeat that warning to the user.
 
-BetKing's margin is about 5–6% on goals and about 10% on corners and cards, so most matches have no value. Say so, do not dress up a weak pick.
+BetKing's margin is about 5–6% on goals and about 10% on corners and cards, so most matches have no value, and the most likely selection is usually overpriced. Say so: a bet that often wins can still lose money in the long run.
 
 ## Where the model knows something
 

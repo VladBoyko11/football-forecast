@@ -11,6 +11,6 @@
 | [morale.md](morale.md) | Morale: criteria, weights, choosing recent and archived evidence |
 | [forecast.md](forecast.md) | User response, calculation, accuracy on past matches |
 | [character.md](character.md) | What kind of game to expect, what tempo and a deep block change |
-| [betting.md](betting.md) | Choosing the best BetKing selection, settlement rules, reading the line |
+| [betting.md](betting.md) | Choosing the most likely BetKing selection, settlement rules, reading the line |
 | [language.md](language.md) | Everything stored is in English |
 | [context-editing.md](context-editing.md) | One owner per fact, links |

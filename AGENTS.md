@@ -50,7 +50,7 @@ The line below is only the gist. Before the relevant work, read the rule file in
 7. **[Morale](docs/rules/morale.md)**: recent and archived evidence and a score against the criteria. It does not change the forecast numbers.
 8. **[Coach](docs/rules/coach.md)**: results are counted for the coach, not the club. If the coach has changed, describe the new one.
 9. **[Match character](docs/rules/character.md)**: before every forecast predict tempo and who sits deep. It moves the numbers within measured limits.
-10. **[Best bet](docs/rules/betting.md)**: one BetKing selection with an honest grade of its price. Never place bets.
+10. **[Best bet](docs/rules/betting.md)**: the most likely BetKing selection priced from 1.30, with its chance and an honest grade of its price. Never place bets.
 11. **[Language](docs/rules/language.md)**: everything stored in the project is in English. Reply to the user in their language.
 12. **[Context editing](docs/rules/context-editing.md)**: every fact has one owner, elsewhere there are links. A new file must be reachable from here.
 

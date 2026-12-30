@@ -7,11 +7,13 @@ A forecast is one specific result, not percentages. Format:
 > **Manchester City to win 2:1.** The score on the board is 1:2, total goals 3, over 2.5. Both teams to score. Confidence medium.
 > Character: cautious, the visitors sit deep and wait for counter-attacks. One or two sentences.
 > Best bet on BetKing: Manchester City to win or draw at 1.40, chance 70%, a fair price without a clear advantage.
+> Cards and corners: one sentence on what each analyst found, and which selection they rejected if there was one.
 > Why: two or three reasons with links to the team pages.
 > What could change the forecast: one or two things.
 
 - Take the winner or draw, score and total goals from the "Forecast" section of the `python3 -m services.forecast` command. Do not change them yourself: they are consistent with each other.
 - Take the bet, its chance and its grade from the "Best bet" section and keep the grade. It is the [most likely selection](betting.md#choice), not the best price. If the price is overpriced, say that skipping is better. The method is in the [betting rule](betting.md).
+- Take the findings of the card and the corner analyst from the “Cards and corners” section. If a note is missing, say that this was not checked.
 - Give percentages only if asked about them, except for the bet, where the match chance against the league norm explains the choice.
 - Do not say "guaranteed" or "for certain". How often such forecasts have come true is in [accuracy](#accuracy).
 
@@ -31,7 +33,7 @@ If you know from club news that someone will not play and Fantasy does not yet s
 
 ### Formations
 
-For each [pair of formations](tactics:formations#formation-matchups) the goal difference beyond team strength is known. It is added to the forecast, shrunk towards zero if there are few matches. Identical formations have no effect.
+For each [pair of formations](../tactics/formations.md#formation-matchups) the goal difference beyond team strength is known. It is added to the forecast, shrunk towards zero if there are few matches. Identical formations have no effect.
 
 ### Match character
 
@@ -43,7 +45,7 @@ These sections explain the forecast but do not change the verdict. Say so in the
 
 ### Styles
 
-Describe how the teams' [styles](tactics:styles) fit together, using their `tactics` pages. The differences between styles are smaller than the standard error, so they do not change the numbers directly. Use them as evidence for the [match character](character.md).
+Describe how the teams' [styles](../tactics/styles.md) fit together, using their `tactics` pages. The differences between styles are smaller than the standard error, so they do not change the numbers directly. Use them as evidence for the [match character](character.md).
 
 ### Head to head
 

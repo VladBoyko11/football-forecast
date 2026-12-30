@@ -1,10 +1,9 @@
-"""Line-ups, minutes and availability of players, read from the local database."""
-from collections import defaultdict
+"""Line-ups, minutes and availability of players, read from saved responses."""
 from dataclasses import dataclass, field
 from typing import Optional
-import json
 
-from services.match_data import store
+from services.match_data.memory import remembered
+from services.match_data.snapshots import cached, fantasy_url, match_resources, saved
 
 FULL_TIME = 90
 POSITIONS = {'Goalkeeper': 'GK', 'Defender': 'DF', 'Midfielder': 'MF', 'Forward': 'FW'}
@@ -39,6 +38,18 @@ class Lineup:
     @property
     def is_published(self):
         return len(self.starters) == 11
+
+
+@dataclass(frozen=True)
+class Sheet:
+    """What a team sheet says about the team: the head coach, the formation and its rows of player ids."""
+    coach_id: str
+    coach: str
+    formation: str
+    rows: list
+
+
+NO_SHEET = Sheet('', '', '', [])
 
 
 @dataclass(frozen=True)
@@ -149,46 +160,49 @@ def parse_lineup(team, side):
     return lineup
 
 
-def stored_lineup(sheet, players):
-    """Build a line-up from database rows. Without events a starter counts as playing the whole match."""
-    lineup = Lineup(sheet['formation'] or '', sheet['manager'] or '', bench={row['player_id'] for row in players if not row['started']})
-    for row in players:
-        if row['slot'] is None:
-            continue
-        minutes = FULL_TIME if row['minutes'] is None else row['minutes']
-        (lineup.starters if row['started'] else lineup.substitutes).append(Appearance(
-            row['player_id'], row['name'], row['position'], bool(row['started']), minutes, row['goals'] or 0, row['assists'] or 0))
-    return lineup
+def head_of(team):
+    """Return (coach id, coach name) from a raw team sheet, empty strings when it names no head coach."""
+    head = next((raw for raw in team.get('managers') or [] if raw.get('type') == 'Manager'), {})
+    return head.get('id', ''), player_name(head) if head else ''
 
 
-@store.remembered
-def sheets(match_ids):
-    """Return {(match id, team id): line-up row} for the matches."""
-    return {(row['match_id'], row['team_id']): row
-            for row in store.rows_for('SELECT * FROM lineups WHERE match_id IN ({keys})', match_ids)}
+def raw_sheets(match_id):
+    """Return {side: raw team sheet}, without the sides the source has not published."""
+    known = cached(match_resources(match_id)[1]) or {}
+    return {side: known[f'{side}_team'] for side in ('home', 'away') if known.get(f'{side}_team')}
 
 
-def team_lineups(matches, team_id):
-    """Return line-ups of the team in the order of the matches, empty until the source publishes them."""
-    ids, players = tuple(match.id for match in matches), defaultdict(list)
-    for row in store.rows_for('SELECT * FROM match_players WHERE team_id=? AND match_id IN ({keys}) ORDER BY slot', ids, (team_id,)):
-        players[row['match_id']].append(row)
-    known = sheets(ids)
-    return [stored_lineup(known[match_id, team_id], players[match_id]) if (match_id, team_id) in known else Lineup('', '')
-            for match_id in ids]
+@remembered
+def match_sheets(match_id):
+    """Return {side: Sheet} of a match, an empty sheet for a side without data."""
+    known, found = raw_sheets(match_id), {}
+    for side in ('home', 'away'):
+        raw = known.get(side)
+        formation = (raw or {}).get('formation') or {}
+        found[side] = Sheet(*head_of(raw), formation.get('formation', ''), formation.get('lineup') or []) if raw else NO_SHEET
+    return found
+
+
+@remembered
+def match_lineups(match_id):
+    """Return {side: line-up}. Without saved events a starter counts as playing the whole match."""
+    known = raw_sheets(match_id)
+    events = (cached(match_resources(match_id)[2]) or {}) if known else {}
+    return {side: parse_lineup(raw, events.get(f'{side}Team') or {}) for side, raw in known.items()}
 
 
 def match_lineup(match, team_id):
-    return team_lineups([match], team_id)[0]
+    """Return the line-up of the team, empty until the source publishes it."""
+    return match_lineups(match.id).get(match.side(team_id)) or Lineup('', '')
+
+
+def team_lineups(matches, team_id):
+    return [match_lineup(match, team_id) for match in matches]
 
 
 def all_match_rows(matches):
     """Return [(formation, rows of player ids) of the home and the away team] for each match, empty without data."""
-    known, found = sheets(tuple(match.id for match in matches)), []
-    for match in matches:
-        pair = [known.get((match.id, team)) for team in (match.home_id, match.away_id)]
-        found.append([(sheet['formation'] or '', json.loads(sheet['shape'] or '[]')) if sheet else ('', []) for sheet in pair])
-    return found
+    return [[(sheet.formation, sheet.rows) for sheet in match_sheets(match.id).values()] for match in matches]
 
 
 def all_match_formations(matches):
@@ -214,10 +228,10 @@ def parse_availability(raw):
     )
 
 
-@store.remembered
+@remembered
 def fantasy_players():
     """Return everyone in the Fantasy list with the field names of the source."""
-    return [dict(row) for row in store.rows('SELECT * FROM fantasy_players ORDER BY rowid')]
+    return saved(fantasy_url())['elements']
 
 
 def availability(team_id):

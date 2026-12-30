@@ -7,25 +7,27 @@ Split on the model of time-in-status and personal-health: services separate from
 ```
 football-forecast/
 ├── docs/
+│   ├── links.md              # which page answers which question
 │   ├── rules/                # rules, one file per rule, with the list of sources
+│   ├── tactics/              # formations, styles, comparisons, who has the advantage
+│   ├── teams/<team>/         # profile.md, coach.json, morale.json, news.json
 │   └── templates/            # forecast template
 │       └── team/             # sections and columns of team pages, drafts of agent texts
 ├── services/
-│   ├── database/             # local SQLite store, import, agent texts, news history and search
-│   ├── match_data/           # source requests and database readers: matches, lineups, form
+│   ├── context/              # stored texts, news with search, frozen forecast runs
+│   ├── match_data/           # requests, saved responses and their readers: matches, lineups, form
 │   ├── model/                # goals, ratings, formations, styles, verdict, checks
 │   ├── teams/                # team pages, saving of agent texts, structure check
-│   ├── tactics/              # descriptions and comparisons of formations and styles
-│   ├── forecast/             # forecast, procedure, roles
+│   ├── tactics/              # comparisons of formations and styles
+│   ├── forecast/             # forecast, cards and corners report, procedure, roles
 │   ├── checks/               # links and language of stored files
 │   └── test_*.py             # tests
-├── data/                     # not in git, except context.json
-│   ├── football.db           # team data, tactics, forecast runs
-│   ├── context.json          # tracked copy of texts, news, tactics and runs
-│   ├── drafts/               # agent texts before saving
-│   ├── quotes/, notes/       # prices and match characters
-│   └── backups/
 ├── forecasts/                # forecasts, one file per match
+│   └── runs/                 # frozen runs with everything they were based on
+├── data/                     # not in git
+│   ├── drafts/               # agent texts before saving
+│   └── quotes/, notes/       # prices, match characters, card and corner notes
+├── .cache/                   # saved source responses, not in git
 ├── .claude/agents/, .codex/agents/   # thin files pointing to the roles
 ├── _bmad/, .agents/skills/   # BMAD
 ├── README.md                 # project status
@@ -36,45 +38,47 @@ football-forecast/
 
 | Module | Responsible for | Does not |
 |---|---|---|
-| [database](database/AGENTS.md) | The local store: facts for calculations, agent texts, tactics, news and forecasts | Does not calculate |
-| [match_data](match_data/AGENTS.md) | The only access to the network and the cache, database readers, shared form and lineup calculations | Does not write the database |
+| [context](context/AGENTS.md) | The only owner of stored context: team texts, news and forecast runs as files | Does not calculate or check the meaning of a text |
+| [match_data](match_data/AGENTS.md) | The only access to the network and the cache, readers of saved responses, shared form and lineup calculations | Does not store anything derived |
 | [model](model/AGENTS.md) | All calculations and checking their accuracy | Does not write texts, takes data only through `match_data` |
 | [teams](teams/AGENTS.md) | Team pages, checking and saving agent texts, structure check | Does not write texts itself |
-| [tactics](tactics/AGENTS.md) | Descriptions and comparisons of Premier League formations and styles | Does not write descriptions itself |
-| [forecast](forecast/AGENTS.md) | Match forecast, agents' work procedure | Does not change team texts |
+| [tactics](tactics/AGENTS.md) | Comparisons of Premier League formations and styles | Does not write descriptions |
+| [forecast](forecast/AGENTS.md) | Match forecast, cards and corners report, agents' work procedure | Does not change team texts |
 | [checks](checks/links.py) | Links and references, language of stored files | Does not change anything |
 
-`teams`, `tactics` and `forecast` depend on `match_data`, `model` and `database`. `tactics` also reuses the section and link helpers of `teams`.
+`teams`, `tactics` and `forecast` depend on `match_data`, `model` and `context`. `match_data` reads the coach texts of `context` to know which careers to download. `tactics` and `forecast` also reuse helpers of `teams`.
 
 ## Data flow
 
 ```
 Premier League API ─────┐
-Premier League Fantasy ─┼→ match_data → database → match_data readers → model ─┬→ team pages ─┐
-Fantasy archive ────────┘  (cache .cache)   ↑                                  ├→ tactics ────┼→ agent → forecasts/<match>.md
-                                            │                                  └→ forecast ───┤
-Club news → agent drafts → --save ──────────┘                                                 │
-Club news ────────────────────────────────────────────────────────────────────────────────────┘
+Premier League Fantasy ─┼→ --refresh → .cache → match_data readers → model ─┬→ team pages ──────┐
+Fantasy archive ────────┘                                                  ├→ docs/tactics ────┼→ agent → forecasts/<match>.md
+                                                                           └→ forecast ────────┤
+Club news → agent drafts → --save → docs/teams ────────────────────────────────────────────────┘
+Match, card and corner notes, BetKing prices → forecast → forecasts/runs/<number>.json
 ```
 
-Pages and comparisons are built on request, nothing generated is stored as a file. The forecast also adds the match character from the agent and prices from the BetKing page, then saves the run to the database.
+`--refresh` and a forecast go online first and then calculate from what was saved. Every other reader works offline, so a page shows the same numbers until the next refresh. Results are kept in memory for one process. Two derived things are written to files: the comparisons in `docs/tactics`, with their date, and `.cache/expected-*.json`, the goals the model expected before each past match.
 
 Code calculates the numbers, the agent draws the conclusions. So a pre-match update does not wipe the analysis, and the agent does not rewrite statistics by hand.
 
 ## Cache
 
-Match data stays forever only if saved at least two days after the game, season data if saved after 15 July. Until then, tables, injuries and played matches are refreshed hourly, lineups of a match within three hours of kickoff on every refresh. The `.cache` folder can be deleted, it will be rebuilt. It does not go into git.
+Match data stays forever only if saved at least two days after the game, season data if saved after 15 July. Until then, tables, injuries and played matches are refreshed hourly, lineups of a match within three hours of kickoff on every refresh. The `.cache` folder can be deleted: the first `--refresh` downloads every club and season again and then leaves the marker `complete-download`. Without the marker the next refresh repeats the whole download, which skips what is already saved. The folder does not go into git.
 
-The [database](database/AGENTS.md) is different: agent texts, news history, tactics and saved forecast runs cannot be downloaded again. Their tracked copy is `data/context.json`. Back up the whole database with `python3 -m services.database --backup`.
+If a source fails, nothing is calculated and the command names the address. Responses that arrived before the failure stay saved, so new and old ones are mixed. The marker `unfinished-refresh` names the teams until their refresh succeeds. While it exists, pages carry a warning and `.cache/expected-*.json` is not written. Repeat the refresh before reading pages.
+
+Agent texts, news and forecast runs cannot be downloaded again. They are files in git, so commit them.
 
 ## Where to add new things
 
-- A new source: a function in `services/match_data` and a row in [sources](../docs/rules/sources.md).
-- A new stored fact: a table or column as described in [database](database/AGENTS.md#changing-the-schema), filled in `migrate.py`, read in `match_data`.
+- A new source: an address in `services/match_data/snapshots.py`, its download in `download.py`, a row in [sources](../docs/rules/sources.md) and in [links](../docs/links.md).
+- A new fact from a source: a reader in `match_data` that takes it from the saved response.
 - A new team metric: in the relevant `services/teams` module.
 - A new team page: a module in `services/teams` with `render`, a row in `PAGES` and a template in `docs/templates/team`.
 - A new forecast factor: in `services/model` together with a check in `checks.py`. It goes into the calculation only if it reduces the standard error on past matches.
 - A new bet market: a label in `services/match_data/betking.py` and a chance in `services/model/markets.py`, following the [betting rule](../docs/rules/betting.md).
-- A new formation: save a description with `python3 -m services.tactics --save`, the pages will link to it. A new style also needs a trait in `services/model/styles.py`.
+- A new formation: a file in [docs/tactics](../docs/tactics/README.md#formations) named after it, the pages will link to it. A new style also needs a trait in `services/model/styles.py`.
 - A new team: follow the [rule](../docs/rules/team-docs.md#a-new-team), no code changes needed.
 - An agent role: a file in `services/forecast/agents`, with thin [host configurations](forecast/AGENTS.md#roles) pointing to it.

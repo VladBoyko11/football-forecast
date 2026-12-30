@@ -1,47 +1,16 @@
-"""Per-side records from Premier League match stats, events and English commentary.
-
-Use python3 -m services.match_data.restarts [--team slug] [--as-of YYYY-MM-DD].
-The CLI never accesses the network. Live population uses the regular source cache.
-"""
-import argparse
+"""Cards, corners and set-piece goals of each side from Premier League match statistics, events and English commentary."""
 from collections import Counter
 from datetime import datetime, timezone
-import json
-from pathlib import Path
-import sqlite3
 
-from services.match_data.clubs import CLUBS, find_club
+from services.match_data.clubs import CLUBS
 from services.match_data.matches import match_settled
-from services.match_data.source import PREMIER_LEAGUE, ROOT, SourceError, cache_file, fetch
+from services.match_data.memory import remembered
+from services.match_data.snapshots import cached
+from services.match_data.source import PREMIER_LEAGUE, SourceError, fetch
 
 COLUMNS = ('yellow', 'red', 'card_points', 'corners', 'corners_taken', 'corner_goals', 'free_kick_goals',
            'penalty_goals', 'direct_fk_goals', 'yellow_events', 'unclassified_goals')
-SCHEMA = f"""CREATE TABLE IF NOT EXISTS restarts (
-    match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
-    team_id TEXT NOT NULL REFERENCES teams(id),
-    {', '.join(f'{column} INTEGER CHECK ({column} >= 0)' for column in COLUMNS)},
-    commentary_checked INTEGER NOT NULL,
-    PRIMARY KEY (match_id, team_id)
-)"""
-VIEW = """CREATE VIEW IF NOT EXISTS restart_sides AS
-    SELECT r.*, m.kickoff, m.competition, m.is_league,
-           CASE WHEN m.is_neutral THEN 'neutral'
-                WHEN m.home_id = r.team_id THEN 'home' ELSE 'away' END AS venue,
-           opp.team_id AS opponent_id,
-           r.corners + opp.corners AS match_corners,
-           r.corners_taken + opp.corners_taken AS match_corners_taken,
-           opp.corners AS corners_against,
-           opp.corner_goals AS corners_conceded_goals,
-           opp.free_kick_goals AS free_kicks_conceded_goals,
-           opp.penalty_goals AS penalties_conceded_goals,
-           r.corner_goals + r.free_kick_goals + r.penalty_goals AS set_piece_goals,
-           opp.corner_goals + opp.free_kick_goals + opp.penalty_goals AS set_piece_conceded
-      FROM restarts r JOIN matches m ON m.id = r.match_id
-      JOIN restarts opp ON r.match_id = opp.match_id AND opp.team_id <> r.team_id
-     WHERE m.finished = 1"""
 FIELDS = ['match_id', 'team_id', *COLUMNS, 'commentary_checked']
-UPSERT = f"""INSERT INTO restarts ({', '.join(FIELDS)}) VALUES ({', '.join('?' for _ in FIELDS)})
-    ON CONFLICT(match_id, team_id) DO UPDATE SET {', '.join(f'{k}=excluded.{k}' for k in FIELDS[2:])}"""
 
 
 def window(as_of=None):
@@ -57,10 +26,7 @@ def window(as_of=None):
 
 def feed(match, path, live):
     url = f'{PREMIER_LEAGUE}/{path}'
-    if live:
-        return fetch(url, settled=match_settled(match))
-    file = cache_file(url)
-    return json.loads(file.read_bytes()) if file.exists() else None
+    return fetch(url, settled=match_settled(match)) if live else cached(url)
 
 
 def commentary(match, live):
@@ -206,61 +172,14 @@ def extract(match, live=False):
                                          ('awayTeam', match.away_id, match.away_goals))]
 
 
-def populate(db, matches):
-    """Store counts of finished matches of the covered clubs from saved responses."""
-    db.execute(SCHEMA)
-    db.execute('CREATE INDEX IF NOT EXISTS restarts_team ON restarts(team_id,match_id)')
-    db.execute(VIEW)
-    clubs = {club.id for club in CLUBS}
-    unique = {m.id: m for m in matches if m.finished and not m.is_friendly
-              and (m.home_id in clubs or m.away_id in clubs)}
-    for match in unique.values():
-        db.executemany(UPSERT, extract(match))
+@remembered
+def match_counts(match):
+    """Return {team id: {column: count}} of a finished match, None for an unknown count.
 
-
-METRICS = {
-    'Yellow cards': 'yellow_events', 'Red cards': 'red', 'Card points': 'card_points', 'Corners won': 'corners',
-    'Corners taken': 'corners_taken', 'Both teams, corners won': 'match_corners',
-    'Corner goals for': 'corner_goals', 'Corner goals against': 'corners_conceded_goals',
-    'Free-kick goals for': 'free_kick_goals', 'Free-kick goals against': 'free_kicks_conceded_goals',
-    'Penalty goals for': 'penalty_goals', 'Penalty goals against': 'penalties_conceded_goals',
-    'Set-piece goals for': 'set_piece_goals', 'Set-piece goals against': 'set_piece_conceded',
-}
-
-
-def summary(db, team_id, as_of=None):
-    start, end = window(as_of)
-    columns = ', '.join(f'SUM({k}), COUNT({k})' for k in METRICS.values())
-    row = db.execute(f"""SELECT COUNT(*), {columns} FROM restart_sides
-                     WHERE team_id=? AND kickoff >= ? AND kickoff < ?""",
-                     (team_id, start.isoformat(), end.isoformat())).fetchone()
-    return row[0], dict(zip(METRICS, zip(row[1::2], row[2::2])))
-
-
-def markdown(db, team_id, as_of=None):
-    total, metrics = summary(db, team_id, as_of)
-    lines = [f'Last two years, {total} official matches. Missing values are excluded.',
-             '', '| Metric | Total | Matches with data | Per match |', '|---|---:|---:|---:|']
-    for label, (value, n) in metrics.items():
-        average = f'{value / n:.2f}' if n else '—'
-        lines.append(f'| {label} | {value if n else "—"} | {n}/{total} | {average} |')
-    return '\n'.join(lines)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--team', help='Team slug, default all Premier League clubs')
-    parser.add_argument('--as-of', type=datetime.fromisoformat, help='Exclusive cut-off in UTC')
-    parser.add_argument('--database', type=Path, default=ROOT / 'data' / 'football.db')
-    args = parser.parse_args()
-    clubs = [find_club(args.team)] if args.team else CLUBS
-    db = sqlite3.connect(args.database.resolve().as_uri() + '?mode=ro', uri=True)
-    try:
-        for club in clubs:
-            print(f'## {club.name}\n\n{markdown(db, club.id, args.as_of)}\n')
-    finally:
-        db.close()
-
-
-if __name__ == '__main__':
-    main()
+    A match of two clubs outside the current league gives nothing: its commentary was never downloaded.
+    """
+    covered = {club.id for club in CLUBS}
+    if not match.finished or not {match.home_id, match.away_id} & covered:
+        return {}
+    records = (dict(zip(FIELDS, row)) for row in extract(match))
+    return {record['team_id']: {column: record[column] for column in COLUMNS} for record in records}

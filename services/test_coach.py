@@ -143,7 +143,7 @@ class Description(TestCase):
             self.assertTrue(coach.problems(data, TODAY), data)
 
     def test_wrong_description_is_refused_and_a_missing_one_is_not_an_error(self):
-        with mock.patch.object(coach.store, 'team_text', side_effect=[None, description(career=[])]):
+        with mock.patch.object(coach, 'team_text', side_effect=[None, description(career=[])]):
             self.assertIsNone(coach.load(find_club('hull-city')))
             with self.assertRaisesRegex(coach.CoachError, 'career'):
                 coach.load(find_club('hull-city'))

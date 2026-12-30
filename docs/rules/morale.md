@@ -61,7 +61,7 @@ Rated are the 11 players with the most minutes, the five with the highest [ratin
 3. Put these stories in `news` in the [draft](../templates/team/morale.json). Run `python3 -m services.model.morale <team> --select <draft>`. It fills `archive` from the club’s saved news 91–365 days before review. It ranks by absolute impact, then outlet count, then newest date. It takes at most ten eligible events and skips repeats across both selections. Keep the result even when it is empty.
 4. The code compares links, normalized titles and event names where supplied. Check other reports of the same event yourself. For earlier stories, only names of current players with appearances this season remain in the draft. A story with no such player is attributed to `team`. The saved news keeps its original subjects.
 5. After selection, assess the players listed by the command. Each judgement needs a source. A selected story supplies its own link. Give a `url` for any additional evidence and for both team criteria.
-6. New saves require both lists and the archive selected from the database. Earlier ten-story reviews retain their original selection and scoring method under `morale#top-10-stories-of-the-year`. They are marked as legacy.
+6. New saves require both lists and the archive selected from the saved news. Earlier ten-story reviews retain their original selection and scoring method under `morale#top-10-stories-of-the-year`. They are marked as legacy.
 
 ## What not to do
 

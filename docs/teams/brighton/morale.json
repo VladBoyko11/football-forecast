@@ -1,0 +1,477 @@
+{
+ "updated": "2026-12-29",
+ "news": [
+  {
+   "date": "2026-12-26",
+   "event": "Fulham 0 Albion 4",
+   "title": "Hinshelwood scored twice in the first away Premier League win over Fulham",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/fulham-x-albion-x-match-report-december-2026",
+   "outlets": 9,
+   "about": [
+    "Jack Hinshelwood",
+    "Charalampos Kostoulas",
+    "Yasin Ayari"
+   ],
+   "impact": 2,
+   "why": "A third successive league win broke the club's Premier League hoodoo at Craven Cottage."
+  },
+  {
+   "date": "2026-12-23",
+   "event": "Dunk extends to June 2028",
+   "title": "Captain Dunk extended his contract until the summer of 2028",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/lewis-dunk-signs-new-contract-until-june-2028-december-2026",
+   "outlets": 7,
+   "about": [
+    "Lewis Dunk"
+   ],
+   "impact": 1,
+   "why": "The captain's continued presence gives the squad continuity while he recovers."
+  },
+  {
+   "date": "2026-12-23",
+   "event": "Dunk out over Christmas",
+   "title": "Dunk ruled out over the festive period",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/fulham-team-news-update-on-dunk-mitoma-and-tzimas-december-2026",
+   "outlets": 2,
+   "about": [
+    "Lewis Dunk"
+   ],
+   "impact": -1,
+   "why": "The defence must manage a congested spell without its captain."
+  },
+  {
+   "date": "2026-12-22",
+   "event": "Vuskovic on festive fixtures",
+   "title": "Vuskovic welcomes the prospect of a busy Christmas",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/vuskovic-embraces-hectic-schedule",
+   "outlets": 1,
+   "about": [
+    "Luka Vuskovic"
+   ],
+   "impact": 1,
+   "why": "The defender is keen to play through the unfamiliar holiday schedule."
+  },
+  {
+   "date": "2026-12-20",
+   "event": "Ipswich 4-0",
+   "title": "Gómez scored twice as Brighton beat Ipswich 4-0",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/brighton-ipswich-bhaips-pl-match-report",
+   "outlets": 3,
+   "about": [
+    "Diego Gómez",
+    "Pascal Groß",
+    "Yankuba Minteh"
+   ],
+   "impact": 1,
+   "why": "A second successive win secured third place at Christmas."
+  },
+  {
+   "date": "2026-12-20",
+   "event": "Chema returns after ban",
+   "title": "Chema returned to midfield after suspension",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/team-news-brighton-v-ipswich-december-2026",
+   "outlets": 1,
+   "about": [
+    "Chema Andrés"
+   ],
+   "impact": 1,
+   "why": "The coach could restore his midfield partnership before the festive games."
+  },
+  {
+   "date": "2026-12-13",
+   "event": "Everton 2-1",
+   "title": "Groß and Kostoulas ended the scoring drought against Everton",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-bhaeve-pl-albion-x-everton-x",
+   "outlets": 3,
+   "about": [
+    "Pascal Groß",
+    "Charalampos Kostoulas"
+   ],
+   "impact": 1,
+   "why": "The team recovered its scoring touch and moved back into third place."
+  },
+  {
+   "date": "2026-12-05",
+   "event": "Forest 0-0",
+   "title": "Four Premier League rounds without a goal or a win, two defeats",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/nottingham-forest-0-albion-0-stalemate-at-the-city-ground",
+   "outlets": 5,
+   "about": [
+    "team"
+   ],
+   "impact": -1,
+   "why": "The run exposed the risk of losing ground when chances went begging."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "Newcastle home defeat",
+   "title": "Newcastle ended Brighton's unbeaten home run",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-pl-albion-x-newcastle-bhanew",
+   "outlets": 2,
+   "about": [
+    "team"
+   ],
+   "impact": -1,
+   "why": "A first home defeat took away a source of confidence at the Amex."
+  },
+  {
+   "date": "2026-11-26",
+   "event": "Craiova home win",
+   "title": "Osman scored twice against Craiova",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/albion-4-universitatea-craiova-0-osman-at-the-double-in-comfortable-win",
+   "outlets": 1,
+   "about": [
+    "Ibrahim Osman"
+   ],
+   "impact": 1,
+   "why": "The replacements helped keep the European campaign unbeaten."
+  },
+  {
+   "date": "2026-11-25",
+   "event": "Yalcouye injury November",
+   "title": "Yalcouyé faced six to ten weeks out",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/team-news-boscagli-hadjam-gomez-and-yalcouye-all-missing-against-universitatea-craiova",
+   "outlets": 1,
+   "about": [
+    "Malick Yalcouyé"
+   ],
+   "impact": -2,
+   "why": "The midfield lost a recent European match winner for a long spell."
+  },
+  {
+   "date": "2026-11-22",
+   "event": "Hull stoppage time defeat",
+   "title": "Hull scored twice in stoppage time after Costinha's red card",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mens-report-hull-albion-premierleague-november-2026",
+   "outlets": 3,
+   "about": [
+    "Costinha"
+   ],
+   "impact": -1,
+   "why": "A late collapse after sustained pressure left the visitors empty-handed."
+  },
+  {
+   "date": "2026-11-20",
+   "event": "Kadioglu available for Hull",
+   "title": "Kadioglu and three teammates became available for Hull",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/hull-city-team-news-chema-minteh-kadioglu-and-azzez-in-contention",
+   "outlets": 1,
+   "about": [
+    "Ferdi Kadioglu"
+   ],
+   "impact": 1,
+   "why": "The coach regained options across the pitch after the international break."
+  },
+  {
+   "date": "2026-11-17",
+   "event": "Struijk appeal upheld",
+   "title": "Struijk's Sunderland red card was overturned",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/pascal-struijk-on-settling-into-brighton-life",
+   "outlets": 1,
+   "about": [
+    "Pascal Struijk"
+   ],
+   "impact": 1,
+   "why": "The successful appeal removed a threat to continuity in central defence."
+  },
+  {
+   "date": "2026-11-13",
+   "event": "October goal award",
+   "title": "Gómez won the October Goal of the Month award",
+   "source": "Premier League",
+   "url": "https://www.premierleague.com/en/news/4763465",
+   "outlets": 1,
+   "about": [
+    "Diego Gómez"
+   ],
+   "impact": 1,
+   "why": "League recognition rewarded an outstanding strike against a local rival."
+  },
+  {
+   "date": "2026-11-08",
+   "event": "Brentford 2-0",
+   "title": "Brighton moved second with victory over Brentford",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-brentford-bha-pl-november-2026",
+   "outlets": 3,
+   "about": [
+    "Pascal Groß",
+    "Diego Gómez"
+   ],
+   "impact": 1,
+   "why": "The home win reinforced confidence going into the international break."
+  },
+  {
+   "date": "2026-10-31",
+   "event": "Etihad league win",
+   "title": "Ayari secured Brighton's first win at the Etihad",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-manchester-city-bha-pl-october-2026",
+   "outlets": 3,
+   "about": [
+    "Yasin Ayari",
+    "Bart Verbruggen"
+   ],
+   "impact": 2,
+   "why": "The side held off the league leaders and proved it could defend under pressure."
+  },
+  {
+   "date": "2026-10-28",
+   "event": "City League Cup exit",
+   "title": "Manchester City eliminated Brighton on penalties",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-manchester-city-bha-carabao-cup-october-2026",
+   "outlets": 2,
+   "about": [
+    "team"
+   ],
+   "impact": -1,
+   "why": "A close defeat ended the cup run despite a strong away display."
+  },
+  {
+   "date": "2026-10-18",
+   "event": "Palace derby win",
+   "title": "Brighton beat Crystal Palace 5-0",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-match-report-premier-league-albion-v-crystal-palace",
+   "outlets": 3,
+   "about": [
+    "team"
+   ],
+   "impact": 2,
+   "why": "A sixth consecutive victory brought a particularly emphatic derby success."
+  },
+  {
+   "date": "2026-10-10",
+   "event": "Sunderland win",
+   "title": "De Cuyper and Hadjam secured a win at Sunderland",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/match-report-pl-sunderland-v-albion",
+   "outlets": 3,
+   "about": [
+    "Maxim De Cuyper",
+    "Jaouen Hadjam"
+   ],
+   "impact": 1,
+   "why": "The team held on with ten men and kept another clean sheet."
+  }
+ ],
+ "archive": [
+  {
+   "event": "Hürzeler signed a new contract until the summer of 2029",
+   "date": "2026-05-07",
+   "title": "Hürzeler signed a new contract until the summer of 2029",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/news/11095/13541128/fabian-hurzeler-brighton-boss-signs-new-three-year-contract-amid-bayer-leverkusen-interest",
+   "outlets": 10,
+   "about": [
+    "team"
+   ],
+   "impact": 2,
+   "why": "The club kept the coach despite interest from Bayer and ended talk about his future."
+  },
+  {
+   "event": "Brighton thrashed reigning champions Arsenal 3:0",
+   "date": "2026-09-19",
+   "title": "Brighton thrashed reigning champions Arsenal 3:0",
+   "source": "beIN Sports",
+   "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/brighton-3-0-arsenal-hurzelers-men-stun-premier-league-champions-with-sensational-win-2026-09-19",
+   "outlets": 8,
+   "about": [
+    "Pascal Groß",
+    "Charalampos Kostoulas",
+    "Chema Andrés"
+   ],
+   "impact": 2,
+   "why": "The win over the champions lifted the team to third place and showed that they can compete with the strongest."
+  },
+  {
+   "event": "Fans demanded Hürzeler's sacking after a 0:1 defeat to Crystal Palace",
+   "date": "2026-02-08",
+   "title": "Fans demanded Hürzeler's sacking after a 0:1 defeat to Crystal Palace",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/news/11661/13503180/brighton-0-1-crystal-palace-ismaila-sarr-ends-eagles-winless-run-as-brighton-are-booed-off",
+   "outlets": 6,
+   "about": [
+    "team"
+   ],
+   "impact": -2,
+   "why": "One win in 12 Premier League rounds led to jeers from the stands, and the coach called it the hardest moment."
+  },
+  {
+   "event": "Baleba moved to Manchester United",
+   "date": "2026-08-25",
+   "title": "Baleba moved to Manchester United",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/carlos-baleba-joins-manchester-united",
+   "outlets": 11,
+   "about": [
+    "team"
+   ],
+   "impact": -1,
+   "why": "After Welbeck and van Hecke the club lost a third important player in one summer."
+  },
+  {
+   "event": "Brighton finished eighth and returned to European competitions",
+   "date": "2026-05-24",
+   "title": "Brighton finished eighth and returned to European competitions",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/news/11661/13546254/brighton-0-3-man-utd-bruno-fernandes-breaks-premier-league-assists-record-but-seagulls-qualify-for-conference-league",
+   "outlets": 10,
+   "about": [
+    "team"
+   ],
+   "impact": 1,
+   "why": "The goal was achieved after a difficult winter, although they lost the final round to Manchester United 0:3."
+  },
+  {
+   "event": "Groß returned to Brighton from Borussia Dortmund",
+   "date": "2026-01-02",
+   "title": "Groß returned to Brighton from Borussia Dortmund",
+   "source": "Brighton website",
+   "url": "https://www.brightonandhovealbion.com/media-article/mft-transfer-news-pascal-gross-borussia-dortmund-january-2026",
+   "outlets": 10,
+   "about": [
+    "Pascal Groß"
+   ],
+   "impact": 1,
+   "why": "The team got back a leader whom fans know from the club's first Premier League seasons."
+  },
+  {
+   "event": "Brighton bought Vuskovic from Tottenham for a club record fee",
+   "date": "2026-07-14",
+   "title": "Brighton bought Vuskovic from Tottenham for a club record fee",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/news/11095/13563294/luka-vuskovic-brighton-complete-50m-deal-to-sign-tottenham-defender",
+   "outlets": 7,
+   "about": [
+    "Luka Vuskovic"
+   ],
+   "impact": 1,
+   "why": "The club showed that it does not only sell, and immediately found a replacement for van Hecke in central defence."
+  }
+ ],
+ "players": {
+  "Pascal Groß": {
+   "news": 1,
+   "health": 0,
+   "why": "His goal against Everton ended the scoring drought and he struck again against Ipswich."
+  },
+  "Bart Verbruggen": {
+   "news": 1,
+   "health": 0,
+   "why": "He highlighted the team's growing understanding and the impact of the substitutes at Fulham.",
+   "url": "https://www.brightonandhovealbion.com/media-article/verbruggen-were-seeing-the-rewards-of-our-hard-work"
+  },
+  "Luka Vuskovic": {
+   "news": 1,
+   "health": 0,
+   "why": "He sounded eager to play over Christmas and confident about the team's progress."
+  },
+  "Olivier Boscagli": {
+   "news": 0,
+   "health": 0,
+   "why": "No adverse news followed his appearance at Fulham. His November illness was temporary.",
+   "url": "https://www.brightonandhovealbion.com/media-article/team-news-boscagli-hadjam-gomez-and-yalcouye-all-missing-against-universitatea-craiova"
+  },
+  "Maxim De Cuyper": {
+   "news": 1,
+   "health": 0,
+   "why": "He spoke of growing unity after the summer departures and urged the team to stay grounded.",
+   "url": "https://www.brightonandhovealbion.com/media-article/de-cuyper-lets-stay-humble"
+  },
+  "Diego Gómez": {
+   "news": 1,
+   "health": 0,
+   "why": "The award and his two goals against Ipswich earned praise for his work in a wide role.",
+   "url": "https://www.skysports.com/football/news/13628030/diego-gomez-why-the-brighton-midfielder-turned-winger-is-a-unique-premier-league-player"
+  },
+  "Yasin Ayari": {
+   "news": 1,
+   "health": 0,
+   "why": "He added the fourth against Fulham after his earlier winner at Manchester City."
+  },
+  "Chema Andrés": {
+   "news": 0,
+   "health": 0,
+   "why": "He returned after suspension. There is no fresh personal news."
+  },
+  "Charalampos Kostoulas": {
+   "news": 1,
+   "health": 0,
+   "why": "He scored against Everton and Fulham as the attack recovered its form."
+  },
+  "Costinha": {
+   "news": 0,
+   "health": 0,
+   "why": "The red card at Hull was a setback but there is no fresh personal news."
+  },
+  "Ferdi Kadioglu": {
+   "news": 0,
+   "health": 0,
+   "why": "The coach confirmed his availability in November. No fresh personal news has emerged."
+  },
+  "Jack Hinshelwood": {
+   "news": 1,
+   "health": 0,
+   "why": "His two goals at Fulham put him at the heart of a landmark away victory."
+  },
+  "Lewis Dunk": {
+   "news": 1,
+   "health": -1,
+   "why": "The contract extension gives him security but the captain is missing the festive games through injury."
+  },
+  "Pascal Struijk": {
+   "news": 0,
+   "health": 0,
+   "why": "The successful appeal cleared him to play. No fresh personal news has emerged."
+  },
+  "Malick Yalcouyé": {
+   "news": 0,
+   "health": -2,
+   "why": "The club expects a lengthy absence. There is no separate personal news."
+  },
+  "Jaouen Hadjam": {
+   "news": 0,
+   "health": 0,
+   "why": "He scored at Sunderland and returns to the starting side at Spurs. No fresh personal news has emerged."
+  },
+  "Ibrahim Osman": {
+   "news": 1,
+   "health": 0,
+   "why": "His first goals for the club came in the European win over Craiova."
+  },
+  "Yankuba Minteh": {
+   "news": 1,
+   "health": 0,
+   "why": "He scored off the bench against Ipswich and earned a mention in the match report."
+  }
+ },
+ "team": {
+  "dressing_room": {
+   "mark": 1,
+   "why": "Hürzeler said the staff and players share a common purpose after a difficult year.",
+   "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-spurs-press-conference"
+  },
+  "pressure": {
+   "mark": 1,
+   "why": "Third place and successive four-goal wins give the squad a chance to consolidate its position going into January.",
+   "url": "https://www.brightonandhovealbion.com/media-article/verbruggen-were-seeing-the-rewards-of-our-hard-work"
+  }
+ },
+ "conclusion": "Brighton approach Spurs in good spirits after three league wins in a row. Hinshelwood and Kostoulas have helped end the scoring drought, and Verbruggen credits the whole squad for the improvement. Dunk and Yalcouyé remain out, leaving the defence and midfield with fewer options over Christmas. The quick turnaround at Tottenham will test how well the team can sustain its recent form."
+}

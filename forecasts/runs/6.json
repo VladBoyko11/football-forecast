@@ -1,0 +1,242 @@
+{
+ "id": 6,
+ "match_id": "2645368",
+ "observed_at": "2026-12-29T19:20:11+00:00",
+ "kickoff": "2026-12-29T20:15:00+00:00",
+ "evidence": {
+  "fixture": "2645368",
+  "observed_at": "2026-12-29T19:20:11+00:00",
+  "referee": "Chris Kavanagh",
+  "base_means": [
+   1.03766002270008,
+   1.8303225076324412
+  ],
+  "means": [
+   1.03766002270008,
+   1.8303225076324412
+  ],
+  "steps": [
+   [
+    "Team strength, home and away",
+    [
+     1.066023777742966,
+     1.7839494378668483
+    ],
+    "goals and xG in Premier League matches since 2021/22, recent matches carry more weight"
+   ],
+   [
+    "Lineups",
+    [
+     1.03766002270008,
+     1.8303225076324412
+    ],
+    "Everton: official lineup creates 0.13 xG+xA less than usual; Manchester City: official lineup creates 0.13 xG+xA more than usual"
+   ],
+   [
+    "Formations",
+    [
+     1.03766002270008,
+     1.8303225076324412
+    ],
+    "4-2-3-1 vs 4-2-3-1: same formations, no effect"
+   ]
+  ],
+  "verdict": {
+   "result": "away",
+   "home_goals": 1,
+   "away_goals": 2,
+   "confidence": "medium"
+  },
+  "analyst": null,
+  "without": [],
+  "character": {
+   "tempo": "balanced",
+   "deep_side": "home",
+   "statistical": {
+    "cautious": 0.3500595519928512,
+    "balanced": 0.3399531718714338,
+    "open": 0.309987276135715
+   },
+   "expected": {
+    "cautious": 0.3500595519928512,
+    "balanced": 0.3399531718714338,
+    "open": 0.309987276135715
+   }
+  },
+  "events": {
+   "card_points": {
+    "metric": "card_points",
+    "home": 2.272528640834553,
+    "away": 1.8978784315785937,
+    "total": 4.170407072413147,
+    "league_home": 2.069975001631409,
+    "league_away": 2.527994842982524,
+    "spread": 1.2190493254568033,
+    "side_spread": 1.0136754087648592,
+    "referee_factor": 1.0440628096822768,
+    "matches": 1454
+   },
+   "corners_taken": {
+    "metric": "corners_taken",
+    "home": 4.314262580912351,
+    "away": 5.966580540428556,
+    "total": 10.141623699641444,
+    "league_home": 5.445526173308993,
+    "league_away": 4.556878104632989,
+    "spread": 1.0916830545921812,
+    "side_spread": 1.4439701849268767,
+    "referee_factor": 1,
+    "matches": 1457
+   },
+   "shots": {
+    "metric": "shots",
+    "home": 10.753554035290032,
+    "away": 15.313500265486526,
+    "total": 26.067054300776558,
+    "league_home": 14.97581361705691,
+    "league_away": 12.264518127547905,
+    "spread": 1.2169039682620901,
+    "side_spread": 1.6811370205236154,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "shots_on_target": {
+    "metric": "shots_on_target",
+    "home": 3.8267908803162114,
+    "away": 4.8152424406678875,
+    "total": 8.79226646697126,
+    "league_home": 4.840029963986202,
+    "league_away": 4.1024696489722166,
+    "spread": 1.051333584418566,
+    "side_spread": 1.140246209454125,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "set_piece_goals": {
+    "metric": "set_piece_goals",
+    "home": 0.35065109653432286,
+    "away": 0.306295479949529,
+    "total": 0.6637671704701626,
+    "league_home": 0.35671004490264624,
+    "league_away": 0.30705712556751646,
+    "spread": 1.0,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 753
+   },
+   "penalties": {
+    "metric": "penalties",
+    "home": 0.1082963565371195,
+    "away": 0.08932831873267172,
+    "total": 0.21771863023326915,
+    "league_home": 0.12275894706630995,
+    "league_away": 0.09495968316695919,
+    "spread": 1.0593564535916902,
+    "side_spread": 1.0169250729461263,
+    "referee_factor": 1,
+    "matches": 1518
+   }
+  },
+  "pick": null,
+  "bet_problem": "no BetKing prices supplied",
+  "prices": [],
+  "teams": [
+   {
+    "club": "Everton",
+    "formation": "4-2-3-1",
+    "official": true,
+    "is_formation_known": true,
+    "starters": [
+     "Jordan Pickford",
+     "Jake O'Brien",
+     "James Tarkowski",
+     "Jarrad Branthwaite",
+     "Vitalii Mykolenko",
+     "Harrison Armstrong",
+     "James Garner",
+     "Brennan Johnson",
+     "Kiernan Dewsbury-Hall",
+     "Tyrique George",
+     "Charly Alcaraz"
+    ],
+    "unavailable": [
+     "Nørgaard",
+     "Grealish"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Moyes's main formation over his career is 4-2-3-1, 235 matches of the 384 where the formation is known, and since returning to Everton it has been almost the only one: 79 of 82. He used to be more flexible: in his first spell at West Ham the data show mostly three central defenders, at Sunderland he tried 12 …"
+    },
+    "morale": {
+     "updated": "2026-12-27",
+     "conclusion": "Results are spoiling the mood: in early November the side were seventh, but from 23 November they have not won any of seven Premier League matches, and they are booed at home. On top of this come the sale of the club, a thin squad and Moyes's contract, which expires in the summer. What keeps the side going is the EFL …"
+    },
+    "news": [
+     {
+      "date": "2026-12-26",
+      "title": "Everton lost 0:2 to Sunderland, the stadium booed the side",
+      "url": "https://www.skysports.com/football/everton-vs-sunderland/report/559607"
+     },
+     {
+      "date": "2026-12-20",
+      "title": "Moyes criticised Barry and the side's desire after the defeat by Forest",
+      "url": "https://www.livescore.com/en/news/football/premier-league/i-wanted-him-to-act-like-a-6ft-4in-centre-forward-david-moyes-slams-thierno-barry-and-blasts-evertons-lack-of-desire-after-forest-loss-goal/"
+     },
+     {
+      "date": "2026-12-17",
+      "title": "Everton thrashed Fleetwood and reached the EFL Cup semi-final",
+      "url": "https://www.skysports.com/football/fleetwood-vs-everton/report/579049"
+     }
+    ]
+   },
+   {
+    "club": "Manchester City",
+    "formation": "4-2-3-1",
+    "official": true,
+    "is_formation_known": true,
+    "starters": [
+     "Gerónimo Rulli",
+     "Matheus Nunes",
+     "Rúben Dias",
+     "Marc Guéhi",
+     "Nico O'Reilly",
+     "Ayyoub Bouaddi",
+     "Elliot Anderson",
+     "Antoine Semenyo",
+     "Rayan Cherki",
+     "Jérémy Doku",
+     "Erling Haaland"
+    ],
+    "unavailable": [
+     "Kovačić"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Their main formation over their career is 4-2-3-1: in the data it is 92 of 104 matches where a formation is given, and the 3-2-5 and 2-3-5 in publications are the same line-up shape when their team have the ball. At Parma and Leicester they played 4-3-3, at Chelsea they switched to 4-2-3-1 and carried it over to …"
+    },
+    "morale": {
+     "updated": "2026-12-27",
+     "conclusion": "Morale is low: in the last ten matches the team have taken noticeably fewer points than they are used to, and a financial breaches case hangs over the club. Three wins in a row have brought back hope of the title but have not yet made up for a poor autumn. The team are held up by Haaland's goals, the new signings …"
+    },
+    "news": [
+     {
+      "date": "2026-12-26",
+      "title": "Donnarumma gifted a goal for the second match in a row, this time to Newcastle",
+      "url": "https://www.skysports.com/football/newcastle-vs-man-city/report/559612"
+     },
+     {
+      "date": "2026-12-19",
+      "title": "Haaland scored a brace against Hull and has now scored against all 26 Premier League opponents",
+      "url": "https://www.si.com/soccer/erling-haaland-keeps-pace-harry-kane-premier-league-record"
+     },
+     {
+      "date": "2026-11-29",
+      "title": "Maresca left Cherki out against Arsenal because of their training",
+      "url": "https://www.si.com/soccer/why-rayan-cherki-not-playing-man-city-vs-arsenal"
+     }
+    ]
+   }
+  ]
+ },
+ "report": "# Everton – Manchester City\n\nPremier League, 29.12.2026 22:15 Kyiv. Fixture 2645368. Referee: Chris Kavanagh. Forecast from 2026-12-29T19:20:11+00:00.\n\n## Forecast\n\n- **Result: winner Manchester City.**\n- **Score: 1:2.**\n- **Total: 3 goals, over 2.5.**\n- Both teams to score: yes.\n- Confidence: medium.\n\n## Match character\n\n**No clear tempo yet.** Statistics do not favour a cautious, balanced or open match.\n\nEverton usually spends less time high up the pitch than an average home side.\n\nNo analyst call yet, so the numbers follow statistics only.\n\nTempo by statistics: cautious 35%, balanced 34%, open 31%. Used in the forecast: cautious 35%, balanced 34%, open 31%. Expected goals 1.04 : 1.83 became 1.04 : 1.83.\n\n## Best bet\n\n**No bet named:** no BetKing prices supplied.\n\n## Where this match differs from the norm\n\n| Selection | This match | League norm | Difference | Fair price |\n| --- | --- | --- | --- | --- |\n| Manchester City corners: over 4.5 | 66% | 46% | +20 pts | 1.51 |\n| Manchester City cards: under 2.5 | 70% | 54% | +17 pts | 1.42 |\n| Everton corners: under 5.5 | 72% | 55% | +16 pts | 1.39 |\n| Total shots: under 27.5 | 62% | 53% | +8 pts | 1.62 |\n\n## Expected counts\n\n| Expected | Everton | Manchester City | Match | League average |\n| --- | --- | --- | --- | --- |\n| Card points | 2.3 | 1.9 | 4.2 | 4.6 |\n| Corners taken | 4.3 | 6.0 | 10.1 | 10.0 |\n| Shots | 10.8 | 15.3 | 26.1 | 27.2 |\n| Shots on target | 3.8 | 4.8 | 8.8 | 8.9 |\n| Set-piece goals | 0.4 | 0.3 | 0.7 | 0.7 |\n| Penalties awarded | 0.1 | 0.1 | 0.2 | 0.2 |\n\n## Teams\n\n### Everton\n\nOfficial lineup 4-2-3-1: Jordan Pickford, Jake O'Brien, James Tarkowski, Jarrad Branthwaite, Vitalii Mykolenko, Harrison Armstrong, James Garner, Brennan Johnson, Kiernan Dewsbury-Hall, Tyrique George, Charly Alcaraz. Out or doubtful: Nørgaard, Grealish.\n\nCoach (2026-12-27): Moyes's main formation over his career is 4-2-3-1, 235 matches of the 384 where the formation is known, and since returning to Everton it has been almost the only one: 79 of 82. He used to be more flexible: in his first spell at West Ham the data show mostly three central defenders, at Sunderland he tried 12 …\n\nMorale (2026-12-27): Results are spoiling the mood: in early November the side were seventh, but from 23 November they have not won any of seven Premier League matches, and they are booed at home. On top of this come the sale of the club, a thin squad and Moyes's contract, which expires in the summer. What keeps the side going is the EFL …\n\n- 2026-12-26: [Everton lost 0:2 to Sunderland, the stadium booed the side](https://www.skysports.com/football/everton-vs-sunderland/report/559607)\n- 2026-12-20: [Moyes criticised Barry and the side's desire after the defeat by Forest](https://www.livescore.com/en/news/football/premier-league/i-wanted-him-to-act-like-a-6ft-4in-centre-forward-david-moyes-slams-thierno-barry-and-blasts-evertons-lack-of-desire-after-forest-loss-goal/)\n- 2026-12-17: [Everton thrashed Fleetwood and reached the EFL Cup semi-final](https://www.skysports.com/football/fleetwood-vs-everton/report/579049)\n\n### Manchester City\n\nOfficial lineup 4-2-3-1: Gerónimo Rulli, Matheus Nunes, Rúben Dias, Marc Guéhi, Nico O'Reilly, Ayyoub Bouaddi, Elliot Anderson, Antoine Semenyo, Rayan Cherki, Jérémy Doku, Erling Haaland. Out or doubtful: Kovačić.\n\nCoach (2026-12-27): Their main formation over their career is 4-2-3-1: in the data it is 92 of 104 matches where a formation is given, and the 3-2-5 and 2-3-5 in publications are the same line-up shape when their team have the ball. At Parma and Leicester they played 4-3-3, at Chelsea they switched to 4-2-3-1 and carried it over to …\n\nMorale (2026-12-27): Morale is low: in the last ten matches the team have taken noticeably fewer points than they are used to, and a financial breaches case hangs over the club. Three wins in a row have brought back hope of the title but have not yet made up for a poor autumn. The team are held up by Haaland's goals, the new signings …\n\n- 2026-12-26: [Donnarumma gifted a goal for the second match in a row, this time to Newcastle](https://www.skysports.com/football/newcastle-vs-man-city/report/559612)\n- 2026-12-19: [Haaland scored a brace against Hull and has now scored against all 26 Premier League opponents](https://www.si.com/soccer/erling-haaland-keeps-pace-harry-kane-premier-league-record)\n- 2026-11-29: [Maresca left Cherki out against Arsenal because of their training](https://www.si.com/soccer/why-rayan-cherki-not-playing-man-city-vs-arsenal)\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.07 : 1.78 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.04 : 1.83 | Everton: official lineup creates 0.13 xG+xA less than usual; Manchester City: official lineup creates 0.13 xG+xA more than usual |\n| Formations | 1.04 : 1.83 | 4-2-3-1 vs 4-2-3-1: same formations, no effect |\n\n# Everton – Manchester City\n\nPremier League, 29.12.2026 22:15 Kyiv time. Everton: Premier League position — 14, days since the previous match — 3, matches in three weeks — 4. Manchester City: Premier League position — 2, days since the previous match — 3, matches in three weeks — 4.\n\n## Forecast\n\n- **Result: winner Manchester City.**\n- **Score: 1:2.**\n- **Total: 3 goals, over 2.5.**\n- Both teams to score: yes.\n- Confidence: medium.\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.07 : 1.78 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.04 : 1.83 | Everton: official lineup creates 0.13 xG+xA less than usual; Manchester City: official lineup creates 0.13 xG+xA more than usual |\n| Formations | 1.04 : 1.83 | 4-2-3-1 vs 4-2-3-1: same formations, no effect |\n\nTeam strength already reflects form. Ratings, tactics, coaching, European performances and head-to-head results did not improve accuracy on past matches. Lineup quality highlights risks. Morale relies on news, with no historical validation. These factors explain the forecast without changing its numerical estimates.\n\n## Form\n\n| Team | Matches | Played | W-D-L | Goals | Points per match | xG : xG against | Results |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Everton | last 5, all competitions | 5 | 1-1-3 | 8:8 | 0.80 | 1.38 : 1.85 | D L W L L |\n| Everton | season, all competitions | 21 | 8-6-7 | 30:26 | 1.43 | 1.31 : 1.61 | D L W L L |\n| Everton | season at home | 10 | 5-3-2 | 15:11 | 1.80 | 1.36 : 1.38 | W W D D L |\n| Everton | last 5 at home | 5 | 2-2-1 | 9:7 | 1.60 | 1.53 : 1.37 | W W D D L |\n| Manchester City | last 5, all competitions | 5 | 3-1-1 | 13:7 | 2.00 | 2.49 : 0.97 | L D W W W |\n| Manchester City | season, all competitions | 27 | 15-6-6 | 61:38 | 1.89 | 1.99 : 1.24 | L D W W W |\n| Manchester City | season away | 11 | 6-2-3 | 21:14 | 1.82 | 1.69 : 1.18 | L D D L W |\n| Manchester City | last 5 away | 5 | 1-2-2 | 7:9 | 1.00 | 1.83 : 1.55 | L D D L W |\n\n## Starter ratings\n\n| Unit | Everton | Players | Manchester City | Players |\n| --- | --- | --- | --- | --- |\n| GK | 6.6 | Pickford 6.6 | — |  |\n| DF | 6.5 | O'Brien 6.2, Tarkowski 6.6, Branthwaite 6.6, Mykolenko 6.4 | 6.9 | Matheus N. 6.9, Rúben 6.8, Guéhi 6.9, O'Reilly 6.9 |\n| MF | 6.4 | Armstrong 6.2, Garner 6.6, Johnson 6.2, Dewsbury-Hall 6.8, George 6.5 | 7.0 | Bouaddi 6.4, Anderson 6.8, Semenyo 6.6, Cherki 7.7, Doku 7.4 |\n| FW | 6.6 | Alcaraz 6.6 | 7.5 | Haaland 7.5 |\n\n## Formations and tactics\n\n- Everton: formation 4-2-3-1, strong Premier League style — set pieces. Details: [formations and tactics](team:everton/tactics).\n- Manchester City: formation 4-2-3-1, strong Premier League style — possession, high press, counterattack, set pieces. Details: [formations and tactics](team:manchester-city/tactics).\n\n## Coaches\n\n| Team | Coach | Current formations | Career formations on record | Against this club | Against this coach |\n| --- | --- | --- | --- | --- | --- |\n| Everton | David Moyes | 4-2-3-1 — 96%, 4-3-3 — 2% | 4-2-3-1 — 61%, 3-4-2-1 — 9% | 7-5-17, goals 28:51 | 0-0-2, goals 0:3 |\n| Manchester City | Enzo Maresca | 4-2-3-1 — 93%, 4-3-3 — 4% | 4-2-3-1 — 88%, 4-3-3 — 6% | 2-1-0, goals 3:0 | 2-0-0, goals 3:0 |\n\n- David Moyes: Moyes's main formation over his career is [4-2-3-1, 235 matches of the 384 where the formation is known](team:everton/coach#formations), and since returning to Everton it has been almost the only one: 79 of 82. He used to be more flexible: in his first spell at West Ham the data show [mostly three central defenders](team:everton/coach#by-club), at Sunderland he [tried 12 formations](https://www.premierleague.com/news/406186), so data and publications differ there, and it is hard to judge his first spell at Everton, because the formation is known for only 11 matches of 190. The goal difference in his Premier League matches with Everton is [slightly better than expected](team:everton/coach#current-coach), +0.19 per match with a standard error of 0.20, so this may be chance. His favourable opponents are [Fulham, 14-5-3 in 22 matches, and Crystal Palace, 8-5-4 in 17](team:everton/coach#against-premier-league-clubs), while against Liverpool there are only three wins in 32 matches, and against Arsenal also three in 31. Expect the same formation, crosses and reliance on set pieces, and if the side are losing, substitutions after half-time. Reviewed 2026-12-27. Details: [coach](team:everton/coach).\n- Enzo Maresca: Their main formation over their career is 4-2-3-1: [in the data](team:manchester-city/coach#formations) it is 92 of 104 matches where a formation is given, and the 3-2-5 and 2-3-5 in publications are the same line-up shape when their team have the ball. At Parma and Leicester they played 4-3-3, at Chelsea they switched to 4-2-3-1 and carried it over to City, 25 matches out of 27: [Cole Palmer's role](https://www.premierleague.com/en/news/4676111/analysis-how-will-man-city-look-under-maresca) behind the striker is most often played here by Cherki. According to the data, they have been comfortable against Liverpool, 3-0-2 over 5 matches, and against 5-3-2, 6-1-0 over 7, and uncomfortable against Brighton, 1-1-4 over 6. They have not yet beaten Arsenal either, 0-3-2 over 5, although adjusted for team strength they have done no worse against them than expected. There are few matches, so this is not yet a pattern ([all opponents](team:manchester-city/coach#against-premier-league-clubs)). Expect a 4-2-3-1, long spells of possession and a high press. The main risk is failing to hold on to a lead: with Chelsea they [lost 30 points that way in the Premier League](https://www.premierleague.com/en/news/4524533/analysis-of-enzo-maresca-tenure-as-chelsea-head-coach-following-departure-on-1-january-2026), the fourth-highest figure in the league over that period. Reviewed 2026-12-27. Details: [coach](team:manchester-city/coach).\n\n## Absences and lineups\n\n### Everton\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Jack Grealish | MF | unavailable | Ineligible to face parent club - Expected back 1 Jan | 2026-12-26 | 48% | 0 of 30 | 3/5 |\n| Christian Nørgaard | MF | injured | Achilles injury - Unknown return date | 2026-12-01 | 1% | 0 of 30 | 0/5 |\n\nLineup. Official. **4-2-3-1** — Jordan Pickford; Jake O'Brien, James Tarkowski, Jarrad Branthwaite, Vitalii Mykolenko; Harrison Armstrong, James Garner; Brennan Johnson, Kiernan Dewsbury-Hall, Tyrique George; Charly Alcaraz.\n\nRecent starters, missing today: Merlin Röhl, Hayden Hackney, Tyler Dibling, Jack Grealish, Thierno Barry. Not recent starters, starting today: Jake O'Brien, Harrison Armstrong, Brennan Johnson, Tyrique George, Charly Alcaraz.\n\nDefensive line: Jake O'Brien, James Tarkowski, Jarrad Branthwaite, Vitalii Mykolenko, started together in 2 of 21 matches this season, 1-0-1, conceded 2.00 per match. Most frequent this season — Merlin Röhl – James Tarkowski – Jarrad Branthwaite – Vitalii Mykolenko, matches 7. Details: [lineups and units](team:everton/lineups).\n\n### Manchester City\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Mateo Kovacic | MF | injured | Unspecified injury - Unknown return date | 2026-12-05 | 19% | 1 of 61 | 0/5 |\n\nLineup. Official. **4-2-3-1** — Gerónimo Rulli; Matheus Nunes, Rúben Dias, Marc Guéhi, Nico O'Reilly; Ayyoub Bouaddi, Elliot Anderson; Antoine Semenyo, Rayan Cherki, Jérémy Doku; Erling Haaland.\n\nRecent starters, missing today: Gianluigi Donnarumma, Abdukodir Khusanov, Josko Gvardiol, Enzo Fernández, Iliman Ndiaye. Not recent starters, starting today: Gerónimo Rulli, Nico O'Reilly, Rayan Cherki.\n\nDefensive line: Matheus Nunes, Rúben Dias, Marc Guéhi, Nico O'Reilly, started together in 3 of 27 matches this season, 2-1-0, conceded 1.00 per match. Most frequent this season — Abdukodir Khusanov – Rúben Dias – Marc Guéhi – Josko Gvardiol, matches 8. Details: [lineups and units](team:manchester-city/lineups).\n\n## Lineup quality\n\n**Everton: 8.0 of 10, lineup first choice.** Regulars 77%, key players 73%, positions 96%.\n\n- Missing regulars and key players: Thierno Barry ★ (21/21, on the bench); Jack Grealish ★ (9/21, out of the squad, unavailable); Merlin Röhl (16/21, on the bench); Tyler Dibling (10/21, on the bench).\n- Replacing regulars: right-back: Jake O'Brien instead of Merlin Röhl; right winger: Brennan Johnson instead of Tyler Dibling; forward: Charly Alcaraz instead of Thierno Barry.\n- Outside primary position: Charly Alcaraz — forward, related, normally: attacking midfielder 7, left winger 5.\n\n| Starter | Role today | Season starts | Regular | Position | Usual roles, starts over three seasons |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Pickford ★ | goalkeeper | 21/21 | yes | regular | goalkeeper 97 |\n| Jake O'Brien | right-back | 7/21 | no | regular | right-back 46, centre-back 13 |\n| James Tarkowski ★ | centre-back | 17/21 | yes | regular | centre-back 87 |\n| Jarrad Branthwaite ★ | centre-back | 16/21 | yes | regular | centre-back 48, left-back 3 |\n| Vitalii Mykolenko ★ | left-back | 20/21 | yes | regular | left-back 88 |\n| Harrison Armstrong | central midfielder | 14/21 | yes | regular | central midfielder 15 |\n| James Garner | central midfielder | 19/21 | yes | regular | central midfielder 65, right-back 6, left-back 3 |\n| Brennan Johnson | right winger | 5/21 | no | regular | right winger 33, attacking midfielder 9, left winger 5 |\n| Kiernan Dewsbury-Hall ★ | attacking midfielder | 21/21 | yes | regular | attacking midfielder 47, central midfielder 5 |\n| Tyrique George | left winger | 11/21 | yes | regular | left winger 12 |\n| Charly Alcaraz | forward | 0/21 | no | related | attacking midfielder 7, left winger 5 |\n\n★ — key player.\n\n**Manchester City: 7.1 of 10, lineup near first choice.** Regulars 68%, key players 57%, positions 100%.\n\n- Missing regulars and key players: Gianluigi Donnarumma ★ (24/27, on the bench); Josko Gvardiol ★ (19/27, on the bench); Phil Foden ★ (11/27, on the bench); Enzo Fernández (19/27, on the bench); Abdukodir Khusanov (18/27, on the bench); Iliman Ndiaye (14/27, on the bench).\n- Replacing regulars: goalkeeper: Gerónimo Rulli instead of Gianluigi Donnarumma; right-back: Matheus Nunes instead of Abdukodir Khusanov; left-back: Nico O'Reilly instead of Josko Gvardiol; central midfielder: Ayyoub Bouaddi instead of Enzo Fernández; right winger: Antoine Semenyo instead of Iliman Ndiaye.\n- Outside primary position: all in position.\n\n| Starter | Role today | Season starts | Regular | Position | Usual roles, starts over three seasons |\n| --- | --- | --- | --- | --- | --- |\n| Gerónimo Rulli | goalkeeper | 3/27 | no | regular | goalkeeper 3 |\n| Matheus Nunes | right-back | 13/27 | no | regular | right-back 57, left winger 5 |\n| Rúben Dias | centre-back | 20/27 | yes | regular | centre-back 69 |\n| Marc Guéhi ★ | centre-back | 22/27 | yes | regular | centre-back 89 |\n| Nico O'Reilly | left-back | 12/27 | no | regular | left-back 37, left winger 6, central midfielder 3 |\n| Ayyoub Bouaddi | central midfielder | 13/27 | no | regular | central midfielder 13 |\n| Elliot Anderson | central midfielder | 22/27 | yes | regular | central midfielder 86, attacking midfielder 3 |\n| Antoine Semenyo | right winger | 13/27 | no | regular | right winger 40, left winger 39, forward 6 |\n| Rayan Cherki ★ | attacking midfielder | 16/27 | yes | regular | attacking midfielder 26, right winger 4, central midfielder 3 |\n| Jérémy Doku | left winger | 13/27 | yes | regular | left winger 42, attacking midfielder 4 |\n| Erling Haaland ★ | forward | 23/27 | yes | regular | forward 88 |\n\n★ — key player.\n\n## Morale\n\n- Everton: 3.7 of 10, subdued, legacy review. Results are spoiling the mood: in early November the side were seventh, but from 23 November they have not won any of seven Premier League matches, and they are booed at home. On top of this come the sale of the club, a thin squad and Moyes's contract, which expires in the summer. What keeps the side going is the EFL Cup: a semi-final against Manchester City awaits them. This matters most for Barry, because there is no other genuine striker in the squad, and for Grealish, who has returned to the lineup after a breach of discipline. Wins in the next rounds and a new striker in January could change the mood. Details: [morale](team:everton/morale).\n- Manchester City: 3.6 of 10, subdued, legacy review. Morale is low: in the last ten matches the team have taken noticeably fewer points than they are used to, and a financial breaches case hangs over the club. Three wins in a row have brought back hope of the title but have not yet made up for a poor autumn. The team are held up by Haaland's goals, the new signings Fernández and Anderson, who became regulars at once, and a coach who publicly stands by their players. It is hardest right now for Donnarumma, who is making mistakes match after match, and also for Foden and Cherki, who have lost their starting places. In the near future everything could be changed by the appeal decision, expected by 20 January, the January transfers and the choice of who to put in goal. Details: [morale](team:manchester-city/morale).\n\n## European competitions\n\n| Season | Everton | Manchester City |\n| --- | --- | --- |\n| 2026/27 | did not play | Champions League: league phase, in progress, 3-1-2 |\n| 2025/26 | did not play | Champions League: round of 16, 5-1-4 |\n| 2024/25 | did not play | Champions League: play-offs, 3-2-5 |\n| 2023/24 | did not play | Champions League: quarter-final, 8-2-0 |\n| 2022/23 | did not play | Champions League: winner, 8-5-0 |\n| 2021/22 | did not play | Champions League: semi-final, 7-2-3 |\n\nOverall since 2021/22:\n\n- Everton: no matches. Next match in 3 days: Premier League, Leeds United. Details: [European competitions](team:everton/europe).\n- Manchester City: 34-13-14, goals 141:79, last 5: L W W D L. Next match in 5 days: Premier League, Tottenham Hotspur. Details: [European competitions](team:manchester-city/europe).\n\n## Head to head\n\nEverton vs Manchester City since 2021/22: 0-3-7, goals 6:21, on average 2.7 per match. At the home ground: 0-1-4, goals 4:12. All matches: [head to head](team:everton/head-to-head).\n\n| Date | Competition | Home | Score | Away |\n| --- | --- | --- | --- | --- |\n| 04.05.2026 | Premier League | Everton | 3:3 | Manchester City |\n| 18.10.2025 | Premier League | Manchester City | 2:0 | Everton |\n| 19.04.2025 | Premier League | Everton | 0:2 | Manchester City |\n| 26.12.2024 | Premier League | Manchester City | 1:1 | Everton |\n| 10.02.2024 | Premier League | Manchester City | 2:0 | Everton |\n| 27.12.2023 | Premier League | Everton | 1:3 | Manchester City |\n| 14.05.2023 | Premier League | Everton | 0:3 | Manchester City |\n| 31.12.2022 | Premier League | Manchester City | 1:1 | Everton |\n| 26.02.2022 | Premier League | Everton | 0:1 | Manchester City |\n| 21.11.2021 | Premier League | Manchester City | 3:0 | Everton |\n\n## Probabilities for verification\n\nOmit from the reply unless requested.\n\n| Home | Draw | Away | Over 2.5 | Both teams to score | Most likely scores |\n| --- | --- | --- | --- | --- | --- |\n| 21% | 23% | 56% | 55% | 54% | 1:1 (11%), 0:1 (10%), 1:2 (10%) |\n\n## Documentation\n\n- Everton: [profile](team:everton/profile), [form](team:everton/form), [lineups](team:everton/squad), [ratings](team:everton/ratings)\n- Manchester City: [profile](team:manchester-city/profile), [form](team:manchester-city/form), [lineups](team:manchester-city/squad), [ratings](team:manchester-city/ratings)\n"
+}

@@ -6,7 +6,8 @@ from unittest import TestCase
 from services.model.character import CONFIDENCE, TEMPOS, called, foresee, leading, real_tempo, tempo_chances
 from services.model.events import EventModel, Expectation, Game, chance_more, chance_over, count_chances, expectations
 from services.model.goals import outcome
-from services.model.markets import (MAX_AGE, TITLES, TRUST, Priced, Pricer, book_problem, bookmaker_chances, is_won, leanings, pick_of, price, title)
+from services.model.markets import (
+    MAX_AGE, TITLES, TRUST, Priced, Pricer, analyst_of, book_problem, bookmaker_chances, is_won, leanings, pick_of, price, title)
 
 UTC = timezone.utc
 NOW = datetime(2026, 12, 28, 12, tzinfo=UTC)
@@ -165,6 +166,22 @@ class BestBet(TestCase):
         self.assertEqual(pick_of([under], (1, 2)), under)
         self.assertIsNone(pick_of([tiny], (1, 2)))
         self.assertIsNone(pick_of([], (1, 2)))
+
+    def test_rejected_selection_is_passed_over_without_changing_it(self):
+        def item(line, chance):
+            return Priced('total_cards', 'over', line, 1.6, chance, chance, chance, chance, chance * 1.6 - 1)
+        ranked = [item(3.5, 0.7), item(4.5, 0.6), Priced('btts', 'yes', None, 1.8, 0.5, 0.5, 0.5, 0.5, -0.1)]
+        rejected = lambda line, selection='over': [dict(market='total_cards', selection=selection, line=line, why='The referee changed.')]
+        self.assertEqual(pick_of(ranked, (1, 1), rejected(3.5)), ranked[1])
+        self.assertEqual(pick_of(ranked, (1, 1), rejected(None)), ranked[2])
+        self.assertEqual(pick_of(ranked, (1, 1), rejected(None, 'under')), ranked[0])
+        self.assertIsNone(pick_of(ranked[:2], (1, 1), rejected(None)))
+
+    def test_only_cards_and_corners_have_an_analyst(self):
+        self.assertEqual({market: analyst_of(market) for market in TITLES if analyst_of(market)}, {
+            'total_corners': 'corners', 'home_corners': 'corners', 'away_corners': 'corners', 'corners_1x2': 'corners',
+            'total_cards': 'cards', 'home_cards': 'cards', 'away_cards': 'cards', 'cards_1x2': 'cards'})
+        self.assertIsNone(analyst_of('throw-ins'))
 
     def test_leanings_start_with_the_biggest_difference(self):
         rows = leanings(self.pricer)

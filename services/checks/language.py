@@ -7,8 +7,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-PLACES = ('*.md', 'docs/**/*', 'forecasts/**/*', 'services/**/*', '_bmad-output/**/*', '.claude/agents/*', 'data/context.json')
-KINDS = ('.md', '.json', '.py', '.js', '.sql')
+PLACES = ('*.md', 'docs/**/*', 'forecasts/**/*', 'services/**/*', '_bmad-output/**/*', '.claude/agents/*')
+KINDS = ('.md', '.json', '.py', '.js')
 PAGE_LABELS = ('services/match_data/betking.py', 'services/forecast/read_line.js', 'services/test_betking.py')
 CYRILLIC = re.compile('[\u0400-\u052f]')
 

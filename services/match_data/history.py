@@ -1,13 +1,13 @@
 """Season and match statistics of every Premier League player since 2021/22.
 
-Readers use the local database. history_rows and match_appearances read the archive, for the refresh and model checks.
+Past seasons come from the Fantasy archive, the current one from Fantasy and match statistics.
 """
 from dataclasses import dataclass
 from typing import Optional
 
-from services.match_data import store
-from services.match_data.matches import CURRENT_SEASON, PAST_SEASONS, season_settled
-from services.match_data.source import FANTASY_HISTORY, fetch, parse_csv
+from services.match_data.matches import CURRENT_SEASON, PAST_SEASONS, league_matches, match_stats
+from services.match_data.memory import remembered
+from services.match_data.snapshots import archive_url, cached, player_url, saved
 from services.match_data.squads import fantasy_players
 
 CHANCE_SEASONS = tuple(season for season in PAST_SEASONS if season >= 2022)
@@ -23,12 +23,9 @@ class SeasonLine:
     creation: Optional[float]
 
 
-def season_folder(season):
-    return f'{season}-{(season + 1) % 100:02d}'
-
-
 def history_rows(season, name):
-    return fetch(f'{FANTASY_HISTORY}/{season_folder(season)}/{name}.csv', settled=season_settled(season), parse=parse_csv)
+    """Return rows of a table in the archive."""
+    return saved(archive_url(season, name))
 
 
 def season_line(raw):
@@ -41,14 +38,12 @@ def season_line(raw):
     )
 
 
-@store.remembered
+@remembered
 def season_lines(season):
-    """Return {player id: SeasonLine}. The id is the same in every season and source."""
-    if season != CURRENT_SEASON:
-        return {row['player_id']: SeasonLine(row['position'], row['minutes'], row['bps'], row['creation'])
-                for row in store.rows('SELECT * FROM player_seasons WHERE season=? ORDER BY rowid', (season,))}
-    lines = {str(raw['code']): season_line(raw) for raw in fantasy_players()}
-    return {player: line for player, line in lines.items() if line.position != '—'}
+    """Return {player id: SeasonLine}, without those who have no position. The id is the same in every season and source."""
+    rows = fantasy_players() if season == CURRENT_SEASON else history_rows(season, 'players_raw')
+    lines = ((str(raw['code']), season_line(raw)) for raw in rows)
+    return {player: line for player, line in lines if line.position != '—'}
 
 
 def career_lines():
@@ -82,11 +77,46 @@ def match_key(match):
     return match.kickoff.date().isoformat(), match.home_id, match.away_id
 
 
+def archive_chances(season):
+    """Return {match id: expected goals of both teams} as the sum over players in the archive."""
+    played, found = match_appearances(season), {}
+    for match in league_matches(season):
+        sides = played.get(match_key(match)) if match.finished else None
+        if sides:
+            found[match.id] = tuple(sum(float(row['expected_goals']) for row in sides[team]) for team in (match.home_id, match.away_id))
+    return found
+
+
+def current_chances():
+    """Return {match id: expected goals of both teams} from match statistics of this season."""
+    found = {}
+    for match in league_matches(CURRENT_SEASON):
+        if match.finished:
+            goals = tuple(match_stats(match.id).get(team, {}).get('expectedGoals') for team in (match.home_id, match.away_id))
+            if None not in goals:
+                found[match.id] = goals
+    return found
+
+
+@remembered
 def league_chances():
     """Return {match id: expected goals of the home and the away team} since 2022/23."""
-    return {row['match_id']: (row['home'], row['away']) for row in store.rows('SELECT * FROM match_xg')}
+    past = {match_id: goals for season in CHANCE_SEASONS for match_id, goals in archive_chances(season).items()}
+    return {**past, **current_chances()}
+
+
+@remembered
+def fantasy_ids():
+    return {str(raw['code']): raw['id'] for raw in fantasy_players()}
+
+
+def played_rows(fantasy_id):
+    """Return raw league matches of a Fantasy player this season where he played, None without data."""
+    data = cached(player_url(fantasy_id))
+    return None if data is None else [row for row in data['history'] if row['team_h_score'] is not None and row['minutes']]
 
 
 def recent_matches(player_id):
     """Return finished league matches of the player this season, the oldest first."""
-    return store.rows('SELECT minutes,bps FROM player_matches WHERE player_id=? ORDER BY kickoff', (player_id,))
+    fantasy_id = fantasy_ids().get(player_id)
+    return sorted(played_rows(fantasy_id) or [], key=lambda row: row['kickoff_time']) if fantasy_id is not None else []

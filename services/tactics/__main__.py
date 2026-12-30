@@ -1,28 +1,18 @@
-"""Read descriptions and comparisons of formations and styles from the local database.
+"""Compare formations and styles over Premier League matches and write docs/tactics/formations.md and styles.md.
 
-python3 -m services.tactics                                   what there is
-python3 -m services.tactics low-block 4-2-3-1                 descriptions
-python3 -m services.tactics formations styles#style-matchups  comparisons calculated from the matches
-python3 -m services.tactics --save draft.json                 a new or corrected description
+python3 -m services.tactics   run it after about five rounds, the descriptions next to these files are written by hand
 """
 from collections import defaultdict
-from contextlib import closing
-from pathlib import Path
 from statistics import mean, pstdev
-import json
-import sys
 
-from services.database import connect
-from services.database.texts import export, save_tactic
-from services.match_data import store
+from services.context.files import links_from, write
 from services.match_data.clubs import club_name
-from services.match_data.markdown import MISSING, number, table
+from services.match_data.markdown import MISSING, day, now, number, table
 from services.match_data.matches import CURRENT_SEASON, league_history, season_name
-from services.match_data.source import SourceError
+from services.match_data.source import ROOT, SourceError
 from services.model.formations import FORMATION_SEASONS, formation_matches, pair_effects
 from services.model.styles import LEADERS, METRICS, STYLE_SEASONS, TRAITS, league_styles, trait_clashes
-from services.teams.sections import section_of
-from services.teams.tactics import scheme_link
+from services.teams.tactics import TACTICS, scheme_link
 
 LEAST_FORMATION = 20
 LEAST_PAIR = 15
@@ -50,13 +40,14 @@ def uneven(rows):
 
 
 def trait_link(trait):
-    return f'[{trait.title}](tactics:{trait.slug})'
+    return f'[{trait.title}]({TACTICS}/{trait.slug}.md)'
 
 
-def head(title):
+def head(title, history):
+    last = max(match.kickoff for match in history if match.finished)
     return f'''# {title}
 
-How this affects the forecast — in [rules](docs/rules/forecast.md#formations).
+Calculated {day(now())} from matches up to {day(last)}. How this affects the forecast — in [rules](docs/rules/forecast.md#formations).
 '''
 
 
@@ -80,7 +71,7 @@ def formations_page(history):
         [(scheme_link(own), scheme_link(rival), effect.matches, with_error(effect.surplus), signed(effect.shrunk),
           sureness(effect.surplus)) for (own, rival), effect in pairs])
     seasons = ', '.join(season_name(season) for season in FORMATION_SEASONS)
-    return f'''{head('Comparing formations')}
+    return f'''{head('Comparing formations', history)}
 Premier League, seasons {seasons}, {len(rows) // 2} matches. “Above expectation” — goal difference per match above the prediction based on team strength. This controls for the strength of teams using each formation. Points per match lack this adjustment. “Appearances” — the number of times teams used a formation, so games between equal formations count twice. In “Above expectation” these games are excluded.
 
 ## Formation overview
@@ -116,7 +107,7 @@ def styles_page(history):
                      *(f'{number(style.values[key], metric.digits)} ({style.ranks[key]})' for key, metric in METRICS.items()))
                     for style in current])
     seasons = ', '.join(season_name(season) for season in STYLE_SEASONS)
-    return f'''{head('Comparing styles')}
+    return f'''{head('Comparing styles', history)}
 Premier League, seasons {seasons}. A team qualifies for a style if it ranks in the top {LEADERS} of 20 for that measure. “Above expectation” — goal difference per match beyond team strength.
 
 ## Style overview
@@ -138,73 +129,18 @@ Per-match averages, rank in parentheses. Teams sorted by points.
 
 
 COMPARISONS = {'formations': formations_page, 'styles': styles_page}
-LINK = 'tactics:'
 
 
-def description(slug):
-    """Return the stored description of a formation or a style."""
-    found = store.rows('SELECT * FROM tactics WHERE slug=?', (slug,))
-    if not found:
-        raise SystemExit(f'No tactic {slug}. {index()}')
-    row = found[0]
-    return f'''# {row['title']}
-
-{row['summary']}
-
-Recognised by: {row['recognised_by']}.
-
-## Strengths
-
-{row['strengths']}
-
-## Weaknesses
-
-{row['weaknesses']}
-
-## Against whom
-
-{row['matchups']}
-
-## In the forecast
-
-{row['advice']}'''
-
-
-def index():
-    names = {kind: ', '.join(row['slug'] for row in store.rows('SELECT slug FROM tactics WHERE kind=? ORDER BY slug', (kind,)))
-             for kind in ('formation', 'style')}
-    return f"Formations: {names['formation']}. Styles: {names['style']}. Comparisons: {', '.join(COMPARISONS)}."
-
-
-def read(target):
-    """Return a description or a comparison, or one section of it."""
-    name, _, wanted = target[len(LINK):].partition('#') if target.startswith(LINK) else target.partition('#')
-    text = COMPARISONS[name](league_history()) if name in COMPARISONS else description(name)
-    return section_of(text, wanted) if wanted else text
-
-
-def save(path):
-    """Store a description and update the tracked copy."""
-    with closing(connect()) as db:
-        with db:
-            save_tactic(db, json.loads(Path(path).read_text(encoding='utf-8')))
-        export(db)
-    store.forget()
-    print('Saved')
-
-
-def main(arguments):
-    if arguments[:1] == ['--save'] and len(arguments) == 2:
-        return save(arguments[1])
-    if any(argument.startswith('--') for argument in arguments):
-        raise SystemExit(__doc__)
-    print('\n\n'.join(read(target).strip() for target in arguments) or index())
+def main():
+    history, folder = league_history(), ROOT / TACTICS
+    for name, page in COMPARISONS.items():
+        file = folder / f'{name}.md'
+        write(file, links_from(folder, page(history)))
+        print(f'Written {file.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
     try:
-        main(sys.argv[1:])
+        main()
     except SourceError as error:
         raise SystemExit(f'Source unavailable: {error}')
-    except ValueError as error:
-        raise SystemExit(str(error))

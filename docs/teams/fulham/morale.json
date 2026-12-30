@@ -1,0 +1,224 @@
+{
+ "updated": "2026-12-27",
+ "news": [
+  {
+   "date": "2026-12-26",
+   "title": "Brighton thrashed Fulham 4:0, fans demanded the coach be sacked",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/news/13626795/fulham-0-4-brighton-alvaro-arbeloa-booed-as-jack-hinshelwood-scores-twice-in-dominant-premier-league-win-for-seagulls",
+   "outlets": 8,
+   "about": [
+    "team"
+   ],
+   "impact": -2,
+   "why": "A third defeat in a row without scoring and a ninth round without a win turned their own stands against the coach."
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Fulham are not selling Bassey to Manchester United and are preparing a new contract",
+   "source": "TEAMtalk",
+   "url": "https://www.teamtalk.com/manchester-united/fabrizio-romano-man-utd-fulham-calvin-bassey-official-contact",
+   "outlets": 9,
+   "about": [
+    "Calvin Bassey"
+   ],
+   "impact": 1,
+   "why": "According to reports, the club is holding on to one of the captains even in a relegation battle, although the interest has not gone away."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Robinson's red card wrecked the game at Leeds, 0:3 defeat",
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/football/leeds-vs-fulham/report/559599",
+   "outlets": 7,
+   "about": [
+    "Antonee Robinson"
+   ],
+   "impact": -2,
+   "why": "The side played half the match with ten men, and were then left without their left-back for the next round."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "King out for six weeks, Sessegnon for eight",
+   "source": "Sports Mole",
+   "url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-dealt-major-setback-as-arbeloa-confirms-double-injury-blow-ahead-of-brentford-meeting_611046.html",
+   "outlets": 8,
+   "about": [
+    "Josh King",
+    "Ryan Sessegnon"
+   ],
+   "impact": -2,
+   "why": "Both were injured in the same match against Everton, and since then the side have not scored a single goal."
+  },
+  {
+   "date": "2026-11-21",
+   "title": "Draw in Manchester ended a run of 20 straight defeats by City",
+   "source": "Goal",
+   "url": "https://www.goal.com/en-us/news/-alvaro-arbeloa-fulham-manchester-city-record-/bltae3190d66aec2fbb",
+   "outlets": 8,
+   "about": [
+    "Rodrigo Muniz"
+   ],
+   "impact": 2,
+   "why": "The side proved they can contain a strong opponent, and Muniz scored on his very first Premier League start of the season and secured his place in the lineup."
+  },
+  {
+   "date": "2026-10-17",
+   "title": "Iwobi goal gave Arbeloa his first Premier League win",
+   "source": "Irish Examiner",
+   "url": "https://www.irishexaminer.com/sport/soccer/arid-41925412.html",
+   "outlets": 9,
+   "about": [
+    "Alex Iwobi"
+   ],
+   "impact": 1,
+   "why": "Victory over Hull City after six rounds without a win lifted the side off the bottom and gave the coach time."
+  },
+  {
+   "date": "2026-08-03",
+   "title": "Fulham bought forward Gonzalo García from Real for 34 million pounds",
+   "source": "beIN Sports",
+   "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/real-madrid-duo-garcia-and-palacios-join-fulham-2026-08-03",
+   "outlets": 8,
+   "about": [
+    "Gonzalo García"
+   ],
+   "impact": 1,
+   "why": "The club trusted the coach's choice and paid heavily for a forward he knew from Madrid."
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Top scorer Wilson left for Leeds on a free",
+   "source": "beIN Sports",
+   "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/wilson-makes-leeds-switch-following-fulham-exit-2026-07-08",
+   "outlets": 8,
+   "about": [
+    "team"
+   ],
+   "impact": -2,
+   "why": "The club received nothing for a player who had 10 goals and 7 assists in the Premier League last year."
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Arbeloa took charge of Fulham on a three-year deal",
+   "source": "beIN Sports",
+   "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/arbeloa-announced-as-fulham-boss-following-real-madrid-exit-2026-07-07",
+   "outlets": 9,
+   "about": [
+    "team"
+   ],
+   "impact": 0,
+   "why": "A big name from Real added interest, but the coach had less than half a year of work with a top-level senior side behind him."
+  },
+  {
+   "date": "2026-06-02",
+   "title": "Marco Silva left after five years at Fulham",
+   "source": "Football365",
+   "url": "https://www.football365.com/news/fulham-confirm-marco-silva-exit-manager-joining-euro-giants-romano-agreement",
+   "outlets": 13,
+   "about": [
+    "team"
+   ],
+   "impact": -2,
+   "why": "The club's most stable period of recent years ended: four seasons in a row in Premier League mid-table."
+  }
+ ],
+ "players": {
+  "Calvin Bassey": {
+   "news": 1,
+   "health": 0,
+   "why": "Arbeloa calls him [one of his captains](https://www.livescore.com/en/news/football/premier-league/fulham-boss-alvaro-arbeloa-delivers-firm-warning-to-man-utd-as-mauricio-pochettino-eyes-calvin-bassey-transfer-goal/), and the club is holding talks about a new contract. Available, but plays almost without a break."
+  },
+  "Bernd Leno": {
+   "news": 0,
+   "health": 0,
+   "why": "In the game against Brighton he failed to hold a shot before the third goal, while at Leeds he saved a penalty. Available, played without being substituted in December.",
+   "url": "https://www.skysports.com/football/news/13626795/fulham-0-4-brighton-alvaro-arbeloa-booed-as-jack-hinshelwood-scores-twice-in-dominant-premier-league-win-for-seagulls"
+  },
+  "Sander Berge": {
+   "news": 0,
+   "health": 0,
+   "why": "No significant recent news about him. Available, plays with almost no rest."
+  },
+  "Alex Iwobi": {
+   "news": 0,
+   "health": 0,
+   "why": "In the autumn he brought the first Premier League win of the season; no recent news about him. Available, has plenty of minutes."
+  },
+  "Shea Charles": {
+   "news": 0,
+   "health": 0,
+   "why": "Missed the match against Brighton through a fifth yellow card, can already play against Arsenal. No injuries.",
+   "url": "https://sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html"
+  },
+  "Antonee Robinson": {
+   "news": -1,
+   "health": 0,
+   "why": "A red card at Leeds cost him one missed round, and in October the coach explained [a dip in his form](https://www.skysports.com/football/video/13605845/fulham-antonee-robinsons-dip-in-form-and-emile-smith-rowes-absence-alvaro-arbeloa-explains-all). Has served his ban, no injuries."
+  },
+  "David Affengruber": {
+   "news": 1,
+   "health": 0,
+   "why": "After the draw with Manchester City Arbeloa compared him and Bassey to Baresi and Maldini. Available, rarely rests.",
+   "url": "https://www.goal.com/en-in/news/manchester-city-fulham-arbeloa-affengruber-and-bassey-were-like-baresi-and-maldini-against-haaland/blt0074834f8c4cdf98"
+  },
+  "Timothy Castagne": {
+   "news": 0,
+   "health": 0,
+   "why": "No significant news about him. Available, shares the right-sided place with Tete."
+  },
+  "Josh King": {
+   "news": 0,
+   "health": -2,
+   "why": "No new developments apart from the injury. The ankle will keep him out until roughly the second half of January."
+  },
+  "Gonzalo García": {
+   "news": -1,
+   "health": 1,
+   "why": "Has not scored in the Premier League since his debut and lost his place to Muniz, and the press writes that the newcomers from Real are not used to the league. Available, has played little lately.",
+   "url": "https://sportsmole.co.uk/football/fulham/news/i-feel-the-support-arbeloa-defiant-over-fulham-future-after-latest-defeat_611850.html"
+  },
+  "Oscar Bobb": {
+   "news": 0,
+   "health": -2,
+   "why": "No new developments apart from the injury. After groin surgery the coach expects him in January or February.",
+   "url": "https://www.goal.com/en/news/fulham-alvaro-arbeloa-oscar-bobb-groin-surgery/blt075475c03cb9cf07"
+  },
+  "Hugo Larsson": {
+   "news": 1,
+   "health": 0,
+   "why": "At Everton he scored his first Premier League goal, but picked up a knock in the same match. Has already come off the bench against Brighton.",
+   "url": "https://www.skysports.com/football/everton-vs-fulham/559578"
+  },
+  "Tom Cairney": {
+   "news": 1,
+   "health": -1,
+   "why": "In January extended his contract to summer 2027. In the autumn he [missed matches several times with a knee problem](https://www.foxsports.com/soccer/tom-cairney-player), now available.",
+   "url": "https://www.sportsmole.co.uk/football/fulham/news/its-a-special-thing-fulham-stalwart-signs-contract-extension_590554.html"
+  },
+  "Rodrigo Muniz": {
+   "news": 1,
+   "health": 0,
+   "why": "Says that Arbeloa's advice helped him find his best form, and he has become the first-choice striker. Available, has started all recent matches.",
+   "url": "https://sportsmole.co.uk/football/fulham/news/muniz-reveals-how-arbeloas-advice-helped-him-find-his-best-form-at-fulham_611426.html"
+  },
+  "Ryan Sessegnon": {
+   "news": 0,
+   "health": -2,
+   "why": "No new developments apart from the injury. The hip will keep him out until roughly early February."
+  }
+ },
+ "team": {
+  "dressing_room": {
+   "mark": -1,
+   "why": "Arbeloa says he feels the support of the owners and players. But after Brighton he himself did not recognise his side, and the stands demanded his sacking.",
+   "url": "https://www.skysports.com/football/news/13627669/alvaro-arbeloa-insists-thats-not-my-team-after-fulham-thrashed-4-0-by-brighton-as-fans-call-for-his-sacking"
+  },
+  "pressure": {
+   "mark": -2,
+   "why": "A club that spent four years in mid-table is now above the relegation zone only on goal difference. Nine rounds without a win is the second-longest such run in the league.",
+   "url": "https://sportsmole.co.uk/football/fulham/news/i-feel-the-support-arbeloa-defiant-over-fulham-future-after-latest-defeat_611850.html"
+  }
+ },
+ "conclusion": "Morale is low: the side have not won for nine rounds, and lost the last three matches without scoring. They are held together by the leaders the coach trusts: Bassey, Affengruber and Muniz. The thrashing by Brighton, the booing from the stands and the calls to sack Arbeloa weigh on them. It is hardest for the injured King, Bobb and Sessegnon, and for García, who, bought for 34 million pounds, has lost his starting place. In the near future the mood could be changed by the return of Robinson and Charles from suspension, January transfers or a decision on the coach."
+}

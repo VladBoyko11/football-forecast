@@ -5,7 +5,7 @@ import json
 
 from services.match_data.history import league_chances
 from services.match_data.matches import CURRENT_SEASON
-from services.match_data.source import CACHE
+from services.match_data.source import CACHE, unfinished_refresh
 from services.match_data.squads import all_match_formations
 from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, fit
 
@@ -42,7 +42,10 @@ def expected_file():
 
 
 def expected_history(history, seasons, chances=None):
-    """Return {match id: expected goals before the match}. Computed once, since the past does not change."""
+    """Return {match id: expected goals before the match}. Computed once, since the past does not change.
+
+    After an unfinished refresh some xG may be missing, so nothing is stored until it is repeated.
+    """
     file = expected_file()
     known = json.loads(file.read_text(encoding='utf-8')) if file.exists() else {}
     days = defaultdict(list)
@@ -54,7 +57,7 @@ def expected_history(history, seasons, chances=None):
     for played in days.values():
         model = fit(history, min(match.kickoff for match in played), chances)
         known.update({match.id: model.expected_goals(match.home_id, match.away_id) for match in played})
-    if days:
+    if days and unfinished_refresh() is None:
         CACHE.mkdir(exist_ok=True)
         file.write_text(json.dumps(known), encoding='utf-8')
     return known

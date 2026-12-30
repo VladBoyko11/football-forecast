@@ -1,6 +1,6 @@
 # {Team}: cards, corners and set pieces
 
-Built by code from the local database. The period is two years up to the update date.
+Built by code from saved responses. The period is two years up to the update date.
 
 ## Two-year totals
 

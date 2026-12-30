@@ -1,0 +1,847 @@
+{
+ "id": 1,
+ "match_id": "2645374",
+ "observed_at": "2026-12-27T23:50:08+00:00",
+ "kickoff": "2026-12-29T19:30:00+00:00",
+ "evidence": {
+  "fixture": "2645374",
+  "observed_at": "2026-12-27T23:50:08+00:00",
+  "referee": "Jarred Gillett",
+  "base_means": [
+   1.2328536026377803,
+   1.4924694623205703
+  ],
+  "means": [
+   1.25209239852377,
+   1.5157595880015304
+  ],
+  "steps": [
+   [
+    "Team strength, home and away",
+    [
+     1.214425985063642,
+     1.4566035932232928
+    ],
+    "goals and xG in Premier League matches since 2021/22, recent matches carry more weight"
+   ],
+   [
+    "Lineups",
+    [
+     1.2328536026377803,
+     1.4924694623205703
+    ],
+    "Tottenham Hotspur: expected lineup creates 0.08 xG+xA more than usual; Brighton: expected lineup creates 0.12 xG+xA more than usual"
+   ],
+   [
+    "Formations",
+    [
+     1.2328536026377803,
+     1.4924694623205703
+    ],
+    "4-2-3-1 vs 4-2-3-1: same formations, no effect"
+   ]
+  ],
+  "verdict": {
+   "result": "away",
+   "home_goals": 1,
+   "away_goals": 2,
+   "confidence": "low"
+  },
+  "analyst": {
+   "fixture_id": "2645374",
+   "observed_at": "2026-12-27T23:49:09+00:00",
+   "tempo": "open",
+   "confidence": "low",
+   "deep_side": null,
+   "summary": "Two teams that want the ball and press high. Brighton should set the tempo: they win the ball high up more often than anyone in the league, and seven of their nine away league matches this season were open, including all four against sides now in the top nine. Tottenham play short from the goalkeeper to draw the press, so there should be space behind it when they get through and Brighton chances when they do not. Confidence is low because the signs conflict: Tottenham's home matches against Arsenal and Newcastle were only balanced, and so was the 2:2 between these coaches in April. No comments from either coach about this match were found when the note was written.",
+   "alternate": "An early Tottenham lead could slow the game: against Bournemouth they scored after 12 minutes and later dropped into a compact 4-4-2. The same could happen if they give up the ball as they did against Arsenal, or if Brighton pin them back as they did Fulham, who had only four shots. Three days of rest and managed minutes for Maddison and Udogie also point to a slower match. An early Brighton goal would open it further.",
+   "sources": [
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026",
+    "https://www.goal.com/en-us/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01",
+    "https://www.tottenhamhotspur.com/news/1272248/spurs-1-0-bournemouth-every-word-of-robertos-post-match-press-conference",
+    "https://www.tottenhamhotspur.com/news/1272252/spurs-1-0-bournemouth-robertos-verdict",
+    "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html"
+   ]
+  },
+  "without": [],
+  "character": {
+   "tempo": "open",
+   "deep_side": null,
+   "statistical": {
+    "cautious": 0.3233365882685028,
+    "balanced": 0.34039077762668296,
+    "open": 0.3362726341048142
+   },
+   "expected": {
+    "cautious": 0.2748361000282274,
+    "balanced": 0.2893321609826805,
+    "open": 0.4358317389890921
+   }
+  },
+  "events": {
+   "card_points": {
+    "metric": "card_points",
+    "home": 2.2571785864538336,
+    "away": 2.8044201341549573,
+    "total": 5.0615987206087905,
+    "league_home": 2.0702282981441775,
+    "league_away": 2.528304185983057,
+    "spread": 1.2190285706151764,
+    "side_spread": 1.0136602867163835,
+    "referee_factor": 0.9810029413154594,
+    "matches": 1454
+   },
+   "corners_taken": {
+    "metric": "corners_taken",
+    "home": 6.0719538513423785,
+    "away": 4.5598610659892085,
+    "total": 10.388200232076525,
+    "league_home": 5.44545194424768,
+    "league_away": 4.556815988912043,
+    "spread": 1.0916459701451842,
+    "side_spread": 1.4438499887773246,
+    "referee_factor": 1,
+    "matches": 1457
+   },
+   "shots": {
+    "metric": "shots",
+    "home": 13.73654952747457,
+    "away": 13.519341999925782,
+    "total": 27.25589152740035,
+    "league_home": 14.97750077047455,
+    "league_away": 12.265899830352417,
+    "spread": 1.216883731836756,
+    "side_spread": 1.6809730898842608,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "shots_on_target": {
+    "metric": "shots_on_target",
+    "home": 4.464522067031951,
+    "away": 4.442938277861089,
+    "total": 9.034693042394164,
+    "league_home": 4.840242062943826,
+    "league_away": 4.102649426689027,
+    "spread": 1.0512908197076154,
+    "side_spread": 1.1400906255853116,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "set_piece_goals": {
+    "metric": "set_piece_goals",
+    "home": 0.3527070670823365,
+    "away": 0.3085463368391462,
+    "total": 0.6636420386099531,
+    "league_home": 0.3566427987454693,
+    "league_away": 0.30699923986448374,
+    "spread": 1.0,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 753
+   },
+   "penalties": {
+    "metric": "penalties",
+    "home": 0.11700729704237513,
+    "away": 0.09530498962018852,
+    "total": 0.2176268664225543,
+    "league_home": 0.12270720675924449,
+    "league_away": 0.09491965966330981,
+    "spread": 1.0593241941029068,
+    "side_spread": 1.0168688961918269,
+    "referee_factor": 1,
+    "matches": 1518
+   }
+  },
+  "pick": {
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "odds": 2.5,
+   "model": 0.43393898478295956,
+   "league": 0.3097276146432724,
+   "bookmaker": 0.3805256510494978,
+   "chance": 0.39654965116953633,
+   "edge": -0.008625872076159169,
+   "grade": "fair price"
+  },
+  "bet_problem": null,
+  "prices": [
+   {
+    "market": "1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 2.5,
+    "model": 0.43393898478295956,
+    "league": 0.3097276146432724,
+    "bookmaker": 0.3805256510494978,
+    "chance": 0.39654965116953633,
+    "edge": -0.008625872076159169
+   },
+   {
+    "market": "away_cards",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 2,
+    "model": 0.5303004617544789,
+    "league": 0.4625119319324964,
+    "bookmaker": 0.453551912568306,
+    "chance": 0.4804139047834665,
+    "edge": -0.03917219043306697
+   },
+   {
+    "market": "away_corners",
+    "selection": "under",
+    "line": 4.5,
+    "odds": 1.9,
+    "model": 0.5405559314343509,
+    "league": 0.5410398516983312,
+    "bookmaker": 0.4794520547945205,
+    "chance": 0.5038936054504527,
+    "edge": -0.042602149644139886
+   },
+   {
+    "market": "btts",
+    "selection": "no",
+    "line": null,
+    "odds": 2.25,
+    "model": 0.44275059457477,
+    "league": 0.4386237182616176,
+    "bookmaker": 0.4186046511627907,
+    "chance": 0.42464113701578554,
+    "edge": -0.044557441714482504
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 2.22,
+    "model": 0.5048624581976806,
+    "league": 0.4881790779343836,
+    "bookmaker": 0.3979814657008948,
+    "chance": 0.43004576344993056,
+    "edge": -0.04529840514115402
+   },
+   {
+    "market": "home_corners",
+    "selection": "over",
+    "line": 5.5,
+    "odds": 1.9,
+    "model": 0.5351521672094812,
+    "league": 0.4469602431885137,
+    "bookmaker": 0.4794520547945205,
+    "chance": 0.5017320997605048,
+    "edge": -0.046709010455040945
+   },
+   {
+    "market": "total_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 2.05,
+    "model": 0.4771522781030175,
+    "league": 0.47085745091592335,
+    "bookmaker": 0.4591029023746703,
+    "chance": 0.4636152463067571,
+    "edge": -0.04958874507114808
+   },
+   {
+    "market": "double_chance",
+    "selection": "home_away",
+    "line": null,
+    "odds": 1.32,
+    "model": 0.7480237684750498,
+    "league": 0.7498614120774293,
+    "bookmaker": 0.7071980479869865,
+    "chance": 0.7194457641334054,
+    "edge": -0.05033159134390475
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 0.5,
+    "odds": 3.5,
+    "model": 0.28590596847066185,
+    "league": 0.2141291899808412,
+    "bookmaker": 0.2647058823529412,
+    "chance": 0.2710659081882574,
+    "edge": -0.05126932134109918
+   },
+   {
+    "market": "total_cards",
+    "selection": "over",
+    "line": 4.5,
+    "odds": 1.83,
+    "model": 0.552207113086252,
+    "league": 0.4753045829156648,
+    "bookmaker": 0.5,
+    "chance": 0.5182724895801882,
+    "edge": -0.05156134406825552
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 1.5,
+    "odds": 1.55,
+    "model": 0.6438866582853544,
+    "league": 0.5441400592454319,
+    "bookmaker": 0.5974025974025974,
+    "chance": 0.6113478156674245,
+    "edge": -0.05241088571549202
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.13,
+    "model": 0.8679991085529903,
+    "league": 0.7984425526199105,
+    "bookmaker": 0.822884012539185,
+    "chance": 0.8364185413433266,
+    "edge": -0.05484704828204101
+   },
+   {
+    "market": "double_chance",
+    "selection": "draw_away",
+    "line": null,
+    "odds": 1.41,
+    "model": 0.6859152163079097,
+    "league": 0.5598662025658426,
+    "bookmaker": 0.662057747051647,
+    "chance": 0.6692149878285258,
+    "edge": -0.05640686716177856
+   },
+   {
+    "market": "total_shots",
+    "selection": "under",
+    "line": 27.5,
+    "odds": 1.88,
+    "model": 0.5334376965641802,
+    "league": 0.5343036592173498,
+    "bookmaker": 0.484931506849315,
+    "chance": 0.5019086732495178,
+    "edge": -0.05641169429090653
+   },
+   {
+    "market": "total_shots_on_target",
+    "selection": "under",
+    "line": 9.5,
+    "odds": 1.75,
+    "model": 0.5829776031776706,
+    "league": 0.5947739858108554,
+    "bookmaker": 0.5231607629427794,
+    "chance": 0.5381149730015021,
+    "edge": -0.0582987972473713
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 1.5,
+    "odds": 2.15,
+    "model": 0.4474349952164329,
+    "league": 0.35641716143678637,
+    "bookmaker": 0.43271767810026385,
+    "chance": 0.43713287323511457,
+    "edge": -0.06016432254450366
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 3.5,
+    "odds": 1.02,
+    "model": 0.9323645588589943,
+    "league": 0.9614561688761061,
+    "bookmaker": 0.9151414309484193,
+    "chance": 0.9203083693215918,
+    "edge": -0.06128546329197637
+   },
+   {
+    "market": "total_cards",
+    "selection": "over",
+    "line": 3.5,
+    "odds": 1.4,
+    "model": 0.7153682564543936,
+    "league": 0.6483131950637466,
+    "bookmaker": 0.6446700507614214,
+    "chance": 0.6694144227539617,
+    "edge": -0.06281980814445376
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 0.5,
+    "odds": 1.23,
+    "model": 0.7803585813927023,
+    "league": 0.714336599071158,
+    "bookmaker": 0.7530120481927711,
+    "chance": 0.7612160081527505,
+    "edge": -0.06370430997211696
+   },
+   {
+    "market": "1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 2.85,
+    "model": 0.3140847836920904,
+    "league": 0.44013379743415737,
+    "bookmaker": 0.3337944307451735,
+    "chance": 0.32788153662924857,
+    "edge": -0.06553762060664159
+   },
+   {
+    "market": "total_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 1.74,
+    "model": 0.5228477218969827,
+    "league": 0.5291425490840761,
+    "bookmaker": 0.5408970976253298,
+    "chance": 0.536384753693243,
+    "edge": -0.06669052857375712
+   },
+   {
+    "market": "btts",
+    "selection": "yes",
+    "line": null,
+    "odds": 1.62,
+    "model": 0.5572494054252299,
+    "league": 0.5613762817383819,
+    "bookmaker": 0.5813953488372093,
+    "chance": 0.5753588629842145,
+    "edge": -0.06791864196557251
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.16,
+    "model": 0.8048810636928342,
+    "league": 0.8678088391988636,
+    "bookmaker": 0.7950530035335689,
+    "chance": 0.7980014215813485,
+    "edge": -0.07431835096563588
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 1.5,
+    "odds": 1.64,
+    "model": 0.5525650047835671,
+    "league": 0.6435828385632132,
+    "bookmaker": 0.5672823218997362,
+    "chance": 0.5628671267648855,
+    "edge": -0.07689791210558783
+   },
+   {
+    "market": "home_cards",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.55,
+    "model": 0.6078920968319068,
+    "league": 0.6578077342742736,
+    "bookmaker": 0.5866666666666667,
+    "chance": 0.5940955672245007,
+    "edge": -0.0791518708020238
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 0.5,
+    "odds": 1.26,
+    "model": 0.714094031529338,
+    "league": 0.7858708100191583,
+    "bookmaker": 0.7352941176470589,
+    "chance": 0.7289340918117426,
+    "edge": -0.08154304431720427
+   },
+   {
+    "market": "total_cards",
+    "selection": "over",
+    "line": 5.5,
+    "odds": 2.4,
+    "model": 0.3932602162003479,
+    "league": 0.3199085467734787,
+    "bookmaker": 0.3766233766233766,
+    "chance": 0.38244627047531654,
+    "edge": -0.08212895085924032
+   },
+   {
+    "market": "1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 3.33,
+    "model": 0.25197623152494997,
+    "league": 0.2501385879225701,
+    "bookmaker": 0.2856799182053287,
+    "chance": 0.27556881220121504,
+    "edge": -0.08235585536995393
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 1.66,
+    "model": 0.6016986544902075,
+    "league": 0.5393912915647158,
+    "bookmaker": 0.5184545117886681,
+    "chance": 0.5517521688692839,
+    "edge": -0.08409139967698875
+   },
+   {
+    "market": "total_corners",
+    "selection": "over",
+    "line": 10.5,
+    "odds": 2,
+    "model": 0.46326251945013,
+    "league": 0.41715166060042996,
+    "bookmaker": 0.453551912568306,
+    "chance": 0.4554940339446708,
+    "edge": -0.08901193211065839
+   },
+   {
+    "market": "penalty",
+    "selection": "no",
+    "line": null,
+    "odds": 1.35,
+    "model": 0.8094372270975206,
+    "league": 0.8094372270975206,
+    "bookmaker": 0.6582278481012658,
+    "chance": 0.6733487860008913,
+    "edge": -0.09097913889879661
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 4.5,
+    "model": 0.19511893630716562,
+    "league": 0.1321911608011356,
+    "bookmaker": 0.20494699646643108,
+    "chance": 0.20199857841865143,
+    "edge": -0.09100639711606862
+   },
+   {
+    "market": "double_chance",
+    "selection": "home_draw",
+    "line": null,
+    "odds": 1.48,
+    "model": 0.5660610152170403,
+    "league": 0.690272385356727,
+    "bookmaker": 0.6307442049613664,
+    "chance": 0.6113392480380686,
+    "edge": -0.09521791290365844
+   },
+   {
+    "market": "total_corners",
+    "selection": "under",
+    "line": 10.5,
+    "odds": 1.66,
+    "model": 0.53673748054987,
+    "league": 0.58284833939957,
+    "bookmaker": 0.546448087431694,
+    "chance": 0.5445059660553292,
+    "edge": -0.09612009634815355
+   },
+   {
+    "market": "total_cards",
+    "selection": "under",
+    "line": 5.5,
+    "odds": 1.45,
+    "model": 0.6067397837996521,
+    "league": 0.6800914532265213,
+    "bookmaker": 0.6233766233766234,
+    "chance": 0.6175537295246835,
+    "edge": -0.10454709218920899
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 0.5,
+    "odds": 3.75,
+    "model": 0.2196414186072978,
+    "league": 0.2856634009288415,
+    "bookmaker": 0.24698795180722893,
+    "chance": 0.2387839918472496,
+    "edge": -0.10456003057281393
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 1.5,
+    "odds": 2.3,
+    "model": 0.35611334171464565,
+    "league": 0.4558599407545682,
+    "bookmaker": 0.4025974025974026,
+    "chance": 0.38865218433257553,
+    "edge": -0.10609997603507637
+   },
+   {
+    "market": "home_cards",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 2.2,
+    "model": 0.3921079031680932,
+    "league": 0.34219226572572636,
+    "bookmaker": 0.41333333333333333,
+    "chance": 0.40590443277549926,
+    "edge": -0.10701024789390157
+   },
+   {
+    "market": "total_shots_on_target",
+    "selection": "over",
+    "line": 9.5,
+    "odds": 1.92,
+    "model": 0.41702239682232944,
+    "league": 0.4052260141891446,
+    "bookmaker": 0.4768392370572208,
+    "chance": 0.461885026998498,
+    "edge": -0.11318074816288393
+   },
+   {
+    "market": "total_shots",
+    "selection": "over",
+    "line": 27.5,
+    "odds": 1.77,
+    "model": 0.46656230343581984,
+    "league": 0.4656963407826502,
+    "bookmaker": 0.5150684931506849,
+    "chance": 0.4980913267504821,
+    "edge": -0.11837835165164667
+   },
+   {
+    "market": "total_cards",
+    "selection": "under",
+    "line": 4.5,
+    "odds": 1.83,
+    "model": 0.44779288691374797,
+    "league": 0.5246954170843352,
+    "bookmaker": 0.5,
+    "chance": 0.48172751041981177,
+    "edge": -0.11843865593174441
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 3.5,
+    "odds": 11,
+    "model": 0.0676354411410055,
+    "league": 0.0385438311238933,
+    "bookmaker": 0.0848585690515807,
+    "chance": 0.07969163067840815,
+    "edge": -0.12339206253751034
+   },
+   {
+    "market": "home_corners",
+    "selection": "under",
+    "line": 5.5,
+    "odds": 1.75,
+    "model": 0.4648478327905188,
+    "league": 0.5530397568114863,
+    "bookmaker": 0.5205479452054794,
+    "chance": 0.4982679002394952,
+    "edge": -0.12803117458088342
+   },
+   {
+    "market": "away_corners",
+    "selection": "over",
+    "line": 4.5,
+    "odds": 1.75,
+    "model": 0.4594440685656491,
+    "league": 0.45896014830166876,
+    "bookmaker": 0.5205479452054794,
+    "chance": 0.4961063945495473,
+    "edge": -0.13181380953829225
+   },
+   {
+    "market": "away_cards",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.66,
+    "model": 0.46969953824552113,
+    "league": 0.5374880680675036,
+    "bookmaker": 0.546448087431694,
+    "chance": 0.5195860952165335,
+    "edge": -0.13748708194055437
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 5.25,
+    "model": 0.13200089144700955,
+    "league": 0.2015574473800893,
+    "bookmaker": 0.17711598746081503,
+    "chance": 0.1635814586566734,
+    "edge": -0.1411973420524647
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 2.45,
+    "model": 0.31837238370796395,
+    "league": 0.32453634106455576,
+    "bookmaker": 0.3606199403493822,
+    "chance": 0.34794567335695675,
+    "edge": -0.14753310027545585
+   },
+   {
+    "market": "penalty",
+    "selection": "yes",
+    "line": null,
+    "odds": 2.6,
+    "model": 0.19056277290247936,
+    "league": 0.19056277290247936,
+    "bookmaker": 0.34177215189873417,
+    "chance": 0.3266512139991087,
+    "edge": -0.15070684360231745
+   },
+   {
+    "market": "total_cards",
+    "selection": "under",
+    "line": 3.5,
+    "odds": 2.54,
+    "model": 0.2846317435456064,
+    "league": 0.35168680493625337,
+    "bookmaker": 0.3553299492385787,
+    "chance": 0.3305855772460384,
+    "edge": -0.16031263379506255
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 3.66,
+    "model": 0.1767651580943554,
+    "league": 0.18728458100106066,
+    "bookmaker": 0.2413985939497231,
+    "chance": 0.2220085631931128,
+    "edge": -0.18744865871320715
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 2.4,
+    "model": 0.2995685155274651,
+    "league": 0.35369944519061736,
+    "bookmaker": 0.35859770398716206,
+    "chance": 0.3349860286032833,
+    "edge": -0.1960335313521201
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 7,
+    "model": 0.09873282998232738,
+    "league": 0.10690926324466685,
+    "bookmaker": 0.12294778422416983,
+    "chance": 0.11326180252743284,
+    "edge": -0.20716738230797005
+   }
+  ],
+  "teams": [
+   {
+    "club": "Tottenham Hotspur",
+    "formation": "4-2-3-1",
+    "official": false,
+    "starters": [
+     "Antonín Kinsky",
+     "Pedro Porro",
+     "Jan Paul van Hecke",
+     "Micky van de Ven",
+     "Destiny Udogie",
+     "Sandro Tonali",
+     "Mateus Fernandes",
+     "Mohammed Kudus",
+     "James Maddison",
+     "Luca Williams-Barnett",
+     "Dominic Solanke"
+    ],
+    "unavailable": [
+     "Tosin",
+     "Sávio",
+     "Xavi",
+     "Odobert",
+     "Mudryk"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "The main formation of his career in the data is 4-2-3-1: 98 matches, 76%. At Tottenham the share is even higher, 21 of 26, because the team is used to building attacks through two holding midfielders. The data and the published reports agree here; only at Marseille did he switch to three centre-backs because of …"
+    },
+    "morale": {
+     "updated": "2026-12-27",
+     "conclusion": "The mood is good but fragile. It is held up by trust in De Zerbi, Maddison's return and the performances of Kudus and van de Ven. The shortage of goals weighs on them: Solanke lacks confidence, and Marmoush dropped out of the squad because of his physical condition. The sale of Richarlison ended a long-running saga, …"
+    },
+    "news": [
+     {
+      "date": "2026-12-26",
+      "title": "Maddison's goal brings a 1:0 win over Bournemouth",
+      "url": "https://www.nbcsports.com/soccer/news/roberto-de-zerbi-reaction-what-did-tottenham-hotspur-manager-say-after-crucial-win-against-bournemouth"
+     },
+     {
+      "date": "2026-11-26",
+      "title": "Sávio injures his hip again and is out for a long time",
+      "url": "https://www.goal.com/en/news/tottenham-savio-injury-hamstring-blow/blta080ebf1ecd4b744"
+     },
+     {
+      "date": "2026-11-13",
+      "title": "De Zerbi named Premier League manager of the month for October",
+      "url": "https://www.premierleague.com/en/news/4763468/de-zerbi-wins-barclays-manager-of-the-month-award"
+     }
+    ]
+   },
+   {
+    "club": "Brighton",
+    "formation": "4-2-3-1",
+    "official": false,
+    "starters": [
+     "Bart Verbruggen",
+     "Ferdi Kadıoğlu",
+     "Luka Vuskovic",
+     "Pascal Struijk",
+     "Olivier Boscagli",
+     "Pascal Groß",
+     "Chema Andrés",
+     "Diego Gómez",
+     "Jack Hinshelwood",
+     "Maxim De Cuyper",
+     "Charalampos Kostoulas"
+    ],
+    "unavailable": [
+     "Dunk",
+     "Mitoma",
+     "Yohanna",
+     "Tzimas",
+     "Ferguson",
+     "Yalcouyé"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "At St. Pauli Hürzeler played mainly 3-4-3, and at Brighton he switched to a back four: 4-2-3-1 in 83 of 107 matches where the formation is known. This season it has been the basis in all 17 Premier League rounds. The goal difference in his Premier League matches is 0.32 per game better than expected from a club of …"
+    },
+    "morale": {
+     "updated": "2026-12-27",
+     "conclusion": "The mood is good: the team won the last three Premier League rounds with goals 10:1 and sits third. It is sustained by Hürzeler's long contract, captain Dunk's new contract and the young players, above all Hinshelwood and Kostoulas. In early December it was different: four rounds without a goal and two defeats. It is …"
+    },
+    "news": [
+     {
+      "date": "2026-12-26",
+      "title": "Hinshelwood scored twice in the first away Premier League win over Fulham",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026"
+     },
+     {
+      "date": "2026-12-23",
+      "title": "Captain Dunk extended his contract until the summer of 2028",
+      "url": "https://www.brightonandhovealbion.com/media-article/lewis-dunk-signs-new-contract-until-june-2028-december-2026"
+     },
+     {
+      "date": "2026-12-05",
+      "title": "Four Premier League rounds without a goal or a win, two defeats",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/hurzeler-unconcerned-by-brightons-goal-drought-2026-12-05"
+     }
+    ]
+   }
+  ]
+ },
+ "report": "# Tottenham Hotspur – Brighton\n\nPremier League, 29.12.2026 21:30 Kyiv. Fixture 2645374. Referee: Jarred Gillett. Forecast from 2026-12-27T23:50:08+00:00.\n\n## Forecast\n\n- **Result: winner Brighton.**\n- **Score: 1:2.**\n- **Total: 3 goals, over 2.5.**\n- Both teams to score: yes.\n- Confidence: low.\n\n## Match character\n\n**Open.** Both teams attack and leave space. Goals run at about 1.08 and shots at about 1.22 of the usual rate.\n\nTwo teams that want the ball and press high. Brighton should set the tempo: they win the ball high up more often than anyone in the league, and seven of their nine away league matches this season were open, including all four against sides now in the top nine. Tottenham play short from the goalkeeper to draw the press, so there should be space behind it when they get through and Brighton chances when they do not. Confidence is low because the signs conflict: Tottenham's home matches against Arsenal and Newcastle were only balanced, and so was the 2:2 between these coaches in April. No comments from either coach about this match were found when the note was written. An early Tottenham lead could slow the game: against Bournemouth they scored after 12 minutes and later dropped into a compact 4-4-2. The same could happen if they give up the ball as they did against Arsenal, or if Brighton pin them back as they did Fulham, who had only four shots. Three days of rest and managed minutes for Maddison and Udogie also point to a slower match. An early Brighton goal would open it further. Analyst's call, confidence low: [source 1](https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026) [source 2](https://www.goal.com/en-us/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01) [source 3](https://www.tottenhamhotspur.com/news/1272248/spurs-1-0-bournemouth-every-word-of-robertos-post-match-press-conference) [source 4](https://www.tottenhamhotspur.com/news/1272252/spurs-1-0-bournemouth-robertos-verdict) [source 5](https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html)\n\nTempo by statistics: cautious 32%, balanced 34%, open 34%. Used in the forecast: cautious 27%, balanced 29%, open 44%. Expected goals 1.23 : 1.49 became 1.25 : 1.52.\n\n## Best bet\n\n**Match result: Brighton at 2.50.** Only if you want to bet on this match. The price is about right, so there is no clear advantage. Break-even price 2.52.\n\n| Selection | Price | This match | League norm | Bookmaker | Blended chance | Expected return |\n| --- | --- | --- | --- | --- | --- | --- |\n| Match result: Brighton | 2.50 | 43% | 31% | 38% | 40% | -0.9% |\n| Brighton cards: over 2.5 | 2.00 | 53% | 46% | 45% | 48% | -3.9% |\n| Brighton corners: under 4.5 | 1.90 | 54% | 54% | 48% | 50% | -4.3% |\n| Both teams to score: no | 2.25 | 44% | 44% | 42% | 42% | -4.5% |\n| Most cards: Brighton | 2.22 | 50% | 49% | 40% | 43% | -4.5% |\n| Tottenham Hotspur corners: over 5.5 | 1.90 | 54% | 45% | 48% | 50% | -4.7% |\n\n52 selections priced from [BetKing](https://betkings.com.ua/sports-book/?page=event&eventId=17666515&categoryIds=497&championshipIds=2936&sportId=66), read 2026-12-27 23:49 UTC.\n\n## Where this match differs from the norm\n\n| Selection | This match | League norm | Difference | Fair price |\n| --- | --- | --- | --- | --- |\n| Tottenham Hotspur corners: over 5.5 | 54% | 45% | +9 pts | 1.87 |\n| Total cards: over 4.5 | 55% | 48% | +8 pts | 1.81 |\n| Brighton cards: over 2.5 | 53% | 46% | +7 pts | 1.89 |\n| Tottenham Hotspur cards: over 2.5 | 39% | 34% | +5 pts | 2.55 |\n\n## Expected counts\n\n| Expected | Tottenham Hotspur | Brighton | Match | League average |\n| --- | --- | --- | --- | --- |\n| Card points | 2.3 | 2.8 | 5.1 | 4.6 |\n| Corners taken | 6.1 | 4.6 | 10.4 | 10.0 |\n| Shots | 13.7 | 13.5 | 27.3 | 27.2 |\n| Shots on target | 4.5 | 4.4 | 9.0 | 8.9 |\n| Set-piece goals | 0.4 | 0.3 | 0.7 | 0.7 |\n| Penalties awarded | 0.1 | 0.1 | 0.2 | 0.2 |\n\n## Teams\n\n### Tottenham Hotspur\n\nExpected lineup 4-2-3-1: Antonín Kinsky, Pedro Porro, Jan Paul van Hecke, Micky van de Ven, Destiny Udogie, Sandro Tonali, Mateus Fernandes, Mohammed Kudus, James Maddison, Luca Williams-Barnett, Dominic Solanke. Out or doubtful: Tosin, Sávio, Xavi, Odobert, Mudryk.\n\nCoach (2026-12-27): The main formation of his career in the data is 4-2-3-1: 98 matches, 76%. At Tottenham the share is even higher, 21 of 26, because the team is used to building attacks through two holding midfielders. The data and the published reports agree here; only at Marseille did he switch to three centre-backs because of …\n\nMorale (2026-12-27): The mood is good but fragile. It is held up by trust in De Zerbi, Maddison's return and the performances of Kudus and van de Ven. The shortage of goals weighs on them: Solanke lacks confidence, and Marmoush dropped out of the squad because of his physical condition. The sale of Richarlison ended a long-running saga, …\n\n- 2026-12-26: [Maddison's goal brings a 1:0 win over Bournemouth](https://www.nbcsports.com/soccer/news/roberto-de-zerbi-reaction-what-did-tottenham-hotspur-manager-say-after-crucial-win-against-bournemouth)\n- 2026-11-26: [Sávio injures his hip again and is out for a long time](https://www.goal.com/en/news/tottenham-savio-injury-hamstring-blow/blta080ebf1ecd4b744)\n- 2026-11-13: [De Zerbi named Premier League manager of the month for October](https://www.premierleague.com/en/news/4763468/de-zerbi-wins-barclays-manager-of-the-month-award)\n\n### Brighton\n\nExpected lineup 4-2-3-1: Bart Verbruggen, Ferdi Kadıoğlu, Luka Vuskovic, Pascal Struijk, Olivier Boscagli, Pascal Groß, Chema Andrés, Diego Gómez, Jack Hinshelwood, Maxim De Cuyper, Charalampos Kostoulas. Out or doubtful: Dunk, Mitoma, Yohanna, Tzimas, Ferguson, Yalcouyé.\n\nCoach (2026-12-27): At St. Pauli Hürzeler played mainly 3-4-3, and at Brighton he switched to a back four: 4-2-3-1 in 83 of 107 matches where the formation is known. This season it has been the basis in all 17 Premier League rounds. The goal difference in his Premier League matches is 0.32 per game better than expected from a club of …\n\nMorale (2026-12-27): The mood is good: the team won the last three Premier League rounds with goals 10:1 and sits third. It is sustained by Hürzeler's long contract, captain Dunk's new contract and the young players, above all Hinshelwood and Kostoulas. In early December it was different: four rounds without a goal and two defeats. It is …\n\n- 2026-12-26: [Hinshelwood scored twice in the first away Premier League win over Fulham](https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026)\n- 2026-12-23: [Captain Dunk extended his contract until the summer of 2028](https://www.brightonandhovealbion.com/media-article/lewis-dunk-signs-new-contract-until-june-2028-december-2026)\n- 2026-12-05: [Four Premier League rounds without a goal or a win, two defeats](https://www.beinsports.com/en-us/soccer/premier-league/articles/hurzeler-unconcerned-by-brightons-goal-drought-2026-12-05)\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.21 : 1.46 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.23 : 1.49 | Tottenham Hotspur: expected lineup creates 0.08 xG+xA more than usual; Brighton: expected lineup creates 0.12 xG+xA more than usual |\n| Formations | 1.23 : 1.49 | 4-2-3-1 vs 4-2-3-1: same formations, no effect |"
+}

@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 
 from services.forecast.local import upcoming
 from services.forecast.prediction import lineup_key, view_teams
-from services.match_data import store
 from services.match_data.analysis import record, result_letter
 from services.match_data.clubs import find_club
 from services.match_data.markdown import MISSING, day, number, table
@@ -148,11 +147,10 @@ def main(arguments):
     parser.add_argument('--without', action='append', default=[], metavar='PLAYER')
     options = parser.parse_args(arguments)
     clubs = find_club(options.home), find_club(options.away)
-    db = store.connection()
     cutoff = datetime.now(timezone.utc)
-    fixture = upcoming(db, clubs, cutoff, options.fixture_id)
+    fixture = upcoming(clubs, cutoff, options.fixture_id)
     teams = view_teams(fixture, *clubs, options.without, include_stats=False)
-    print(report(fixture, teams, load_games(db, cutoff)))
+    print(report(fixture, teams, load_games(cutoff)))
 
 
 if __name__ == '__main__':

@@ -2,30 +2,26 @@
 from collections import Counter, defaultdict
 from statistics import mean
 
-from services.match_data import store
 from services.match_data.analysis import record
 from services.match_data.markdown import mean as average, number, table
 from services.match_data.matches import CURRENT_SEASON, all_match_stats, league_history, season_name, team_matches
+from services.match_data.source import ROOT
 from services.match_data.squads import all_match_formations, team_lineups
 from services.model.formations import FORMATION_SEASONS
 from services.model.styles import METRICS, TRAITS, league_styles
 
 UNKNOWN = 'unknown'
-
-
-@store.remembered
-def described():
-    """Return slugs of formations and styles that have a description."""
-    return {row['slug'] for row in store.rows('SELECT slug FROM tactics')}
+TACTICS = 'docs/tactics'
 
 
 def scheme_link(formation):
     """Link a formation to its description when there is one."""
-    return f'[{formation}](tactics:{formation})' if formation in described() else formation or UNKNOWN
+    page = f'{TACTICS}/{formation}.md'
+    return f'[{formation}]({page})' if (ROOT / page).is_file() else formation or UNKNOWN
 
 
 def trait_link(trait):
-    return f'[{trait.title.lower()}](tactics:{trait.slug})'
+    return f'[{trait.title.lower()}]({TACTICS}/{trait.slug}.md)'
 
 
 def group_row(title, matches, team_id, stats):
@@ -79,7 +75,7 @@ def render(club):
         rival[shapes[1 - mine]].append(match)
     traits = [trait for trait in TRAITS if styles[club.id].has(trait)]
     main = max(own, key=lambda formation: len(own[formation]))
-    return f'''Main formation — {scheme_link(main)}, {len(own[main])} of {len(matches)} matches. Top-six Premier League styles for this team: {', '.join(trait_link(trait) for trait in traits) or 'none'}. Comparing styles — in [style comparison](tactics:styles) and [formation comparison](tactics:formations).
+    return f'''Main formation — {scheme_link(main)}, {len(own[main])} of {len(matches)} matches. Top-six Premier League styles for this team: {', '.join(trait_link(trait) for trait in traits) or 'none'}. Comparing styles — in [style comparison]({TACTICS}/styles.md) and [formation comparison]({TACTICS}/formations.md).
 
 ## Team formations
 

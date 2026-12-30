@@ -1,11 +1,11 @@
 """Measure what tempo and deep defending change, and how far they can be foreseen: python3 -m services.model.character_checks."""
-from argparse import ArgumentParser
-from contextlib import closing
 from datetime import datetime, timezone
 from itertools import groupby
 from statistics import mean, pstdev
 
-from services.database import DEFAULT_DB, chances, connect, history
+from services.match_data.history import league_chances
+from services.match_data.matches import league_history
+from services.match_data.source import SourceError
 from services.model.character import PROFILE, TEMPOS, StyleModel, depth, tempo_index
 from services.model.event_checks import SEASONS, week
 from services.model.events import EventModel, load_games
@@ -47,11 +47,7 @@ def correlation(first, second):
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--db', default=DEFAULT_DB)
-    with closing(connect(parser.parse_args().db)) as db:
-        games = load_games(db, datetime.now(timezone.utc))
-        rows = list(observe(games, history(db), chances(db)))
+    rows = list(observe(load_games(datetime.now(timezone.utc)), league_history(), league_chances()))
     foresight = correlation([row[2] for row in rows], [row[3] for row in rows])
     print(f'Matches {len(rows)}. Correlation of expected and real tempo {foresight:.2f} ± {len(rows) ** -0.5:.2f}.\n')
     metrics = ('goals', *COUNTS)
@@ -66,4 +62,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except SourceError as error:
+        raise SystemExit(f'Source unavailable, validation skipped: {error}')

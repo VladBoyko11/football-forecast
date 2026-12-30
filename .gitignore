@@ -10,5 +10,4 @@ __pycache__/
 _bmad/render/
 _bmad/custom/*.user.toml
 
-data/*
-!data/context.json
+/data/

@@ -1,11 +1,10 @@
-"""Regression tests for two-year restart attribution and missing data."""
-from contextlib import closing
+"""Regression tests for restart attribution and missing data."""
 from dataclasses import replace
 from datetime import datetime, timezone
-import sqlite3
 from unittest import TestCase, mock
 
 from services.match_data.matches import Match
+from services.match_data.memory import forget
 from services.match_data import restarts as r
 
 
@@ -79,38 +78,27 @@ class Classifications(TestCase):
         self.assertTrue(all(value is None for row in rows for value in row[2:-1]))
 
 
-class TwoYearHistory(TestCase):
+class MatchCounts(TestCase):
+    def setUp(self):
+        self.addCleanup(forget)
+        forget()
+
     def test_leap_day(self):
         start, _ = r.window(datetime(2024, 2, 29))
         self.assertEqual(start.isoformat(), '2022-02-28T00:00:00+00:00')
 
-    def test_idempotent_transaction_venue_coverage_and_cutoff(self):
-        with closing(sqlite3.connect(':memory:')) as db, db:
-            db.execute('PRAGMA foreign_keys=ON')
-            db.execute('CREATE TABLE teams (id TEXT PRIMARY KEY)')
-            db.executemany('INSERT INTO teams VALUES (?)', [('3',), ('14',)])
-            db.execute('CREATE TABLE matches (id TEXT PRIMARY KEY,kickoff,competition,is_league,'
-                       'is_neutral,home_id,finished)')
-            games = [GAME, replace(GAME, id='old', kickoff=NOW.replace(year=2024))]
-            for game in games:
-                db.execute('INSERT INTO matches VALUES (?,?,?,?,?,?,?)',
-                           (game.id, game.kickoff.isoformat(), game.competition, 1, 0, game.home_id, 1))
-            stats = [{'teamId': '3', 'stats': {'wonCorners': 5}},
-                     {'teamId': '14', 'stats': {'wonCorners': 4}}]
-            page = {'data': [GOAL, CORNER, PENALTY], 'pagination': {}}
-            with mock.patch.object(r, 'feed', side_effect=[stats, {}, page] * 4):
-                r.populate(db, games)
-                r.populate(db, games)
-            self.assertTrue(db.in_transaction)
-            self.assertEqual(db.execute('SELECT count(*) FROM restarts').fetchone()[0], 4)
-            self.assertEqual(r.summary(db, '3', NOW)[0], 1)
-            end = NOW.replace(day=2)
-            total, metrics = r.summary(db, '3', end)
-            self.assertEqual(total, 1)
-            self.assertEqual(metrics['Yellow cards'], (None, 0))
-            self.assertEqual(metrics['Corner goals for'], (1, 1))
-            self.assertEqual(metrics['Penalty goals against'], (1, 1))
-            self.assertEqual(metrics['Both teams, corners won'], (9, 1))
-            self.assertIn('1/1', r.markdown(db, '3', end))
-            self.assertEqual(db.execute("SELECT venue FROM restart_sides WHERE team_id='14'").fetchone()[0],
-                             'away')
+    def test_counts_of_both_sides_from_one_match(self):
+        stats = [{'teamId': '3', 'stats': {'wonCorners': 5}}, {'teamId': '14', 'stats': {'wonCorners': 4}}]
+        page = {'data': [GOAL, CORNER, PENALTY], 'pagination': {}}
+        with mock.patch.object(r, 'feed', side_effect=[stats, {}, page]) as feed:
+            counts = r.match_counts(GAME)
+            self.assertEqual(r.match_counts(GAME), counts)
+        self.assertEqual(feed.call_count, 3)
+        self.assertEqual((counts['3']['corners'], counts['14']['corners']), (5, 4))
+        self.assertEqual((counts['3']['corner_goals'], counts['14']['penalty_goals']), (1, 1))
+        self.assertIsNone(counts['3']['yellow_events'])
+
+    def test_unfinished_match_and_two_clubs_outside_the_league_give_nothing(self):
+        with mock.patch.object(r, 'feed', side_effect=AssertionError('read')):
+            self.assertEqual(r.match_counts(replace(GAME, id='later', finished=False)), {})
+            self.assertEqual(r.match_counts(replace(GAME, home_id='900', away_id='901')), {})

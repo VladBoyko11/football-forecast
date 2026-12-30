@@ -1,0 +1,60 @@
+{
+ "updated": "2026-12-27",
+ "coach": "Fabian Hürzeler",
+ "coach_id": "53902",
+ "career": [
+  {
+   "club": "Pipinsried",
+   "team_id": null,
+   "from": "2016-07-01",
+   "to": "2020-06-30",
+   "role": "player-coach",
+   "formation": "not stated",
+   "summary": "In his first season he took the club to the fourth tier for the first time in its history, was relegated two years later, then moved to the St. Pauli coaching staff.",
+   "url": "https://en.wikipedia.org/wiki/FC_Pipinsried"
+  },
+  {
+   "club": "St. Pauli",
+   "team_id": null,
+   "from": "2022-12-06",
+   "to": "2024-06-15",
+   "role": "head coach, interim for the first two weeks",
+   "formation": "3-4-3, 4-3-3",
+   "summary": "He won his first ten matches in the Second Bundesliga, finished first in it in 2023/24 and took the club to the Bundesliga, after which he left for Brighton.",
+   "url": "https://learning.coachesvoice.com/cv/fabian-hurzeler-tactics-style-of-play/"
+  },
+  {
+   "club": "Brighton",
+   "team_id": "36",
+   "from": "2024-06-15",
+   "to": null,
+   "role": "head coach",
+   "formation": "4-2-3-1",
+   "summary": "Eighth place twice in a row, qualification for the 2026/27 Conference League and a new contract until the summer of 2029.",
+   "url": "https://totalfootballanalysis.com/match-analysis/brighton-manchester-city-premier-league-2025-2026-tactical-analysis-tactics"
+  }
+ ],
+ "style": [
+  {
+   "text": "He presses high and as a unit. In October 2026 opponents made the fewest passes per defensive action in the league against Brighton, and the team won the ball high up most often.",
+   "url": "https://www.skysports.com/football/news/13598114/fabian-hurzelers-brighton-are-the-best-team-in-the-premier-league-right-now-a-collective-effort-with-10-different-scorers"
+  },
+  {
+   "text": "When the opponent presses man for man, Verbruggen can go long to Gómez, who is good in the air. The whole team then fights for the second ball and tries to keep it.",
+   "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026"
+  },
+  {
+   "text": "The full-backs push high and stretch the opponent, while central players run into the box. He changes the build-up according to the opponent's press: sometimes two holding midfielders, sometimes one.",
+   "url": "https://totalfootballanalysis.com/head-coach-analysis/fabian-hurzeler-brighton-202425-tactical-analysis-tactics"
+  },
+  {
+   "text": "He puts many players on the last line of attack and holds the defence high. The weak point, which the coach himself named in the autumn of 2024, is defending against counter-attacks.",
+   "url": "https://www.skysports.com/football/news/12040/13218530/fabian-hurzeler-brighton-manager-discusses-key-tactical-elements-including-emptying-midfield-and-counter-pressing"
+  },
+  {
+   "text": "When losing, he is not afraid to change several players at once. In August 2025, at 0:1 against Manchester City, he made four substitutions after an hour of play and won 2:1. He explained it by energy, not tactics.",
+   "url": "https://www.skysports.com/football/news/13420476/brighton-2-1-man-city-super-subs-james-milner-and-brajan-gruda-inflict-second-defeat-on-pep-guardiolas-side"
+  }
+ ],
+ "conclusion": "At St. Pauli Hürzeler played [mainly 3-4-3](https://learning.coachesvoice.com/cv/fabian-hurzeler-tactics-style-of-play/), and at Brighton he switched to a back four: [4-2-3-1 in 83 of 107 matches](team:brighton/coach#formations) where the formation is known. This season it has been the basis in [all 17 Premier League rounds](team:brighton/tactics#team-formations). The goal difference in his Premier League matches is [0.32 per game better than expected from a club of this strength](team:brighton/coach#current-coach), but with a standard error of 0.19 this could still be chance. A comfortable opponent is [Manchester City](team:brighton/coach#against-premier-league-clubs), 3-3-0, while at Liverpool he has lost all four away matches. Expect a high press, long spells of possession and many players near the opposition goal, but also space for counter-attacks."
+}

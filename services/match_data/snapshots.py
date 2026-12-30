@@ -1,124 +1,76 @@
-"""Read source snapshots for the local import. Offline mode never contacts a provider."""
-import json
-from dataclasses import replace
+"""Addresses of every source response the project uses and their saved copies in .cache. Nothing here goes online."""
 from datetime import datetime, timezone
+import json
 
-from services.match_data import matches as fixtures
-from services.match_data.source import FANTASY, PREMIER_LEAGUE, SourceError, cache_file, fetch
+from services.match_data.source import FANTASY, FANTASY_HISTORY, PREMIER_LEAGUE, SourceError, cache_file
+
+LEAGUE = '8'
+NO_DATA = 'no saved response for {url}. Download the data first: python3 -m services.teams --refresh <team>'
 
 
 def cached(url, required=False):
-    path = cache_file(url)
-    if path.exists():
-        return json.loads(path.read_bytes())
+    """Return a saved response. Without one return None, or name the command that downloads it."""
+    file = cache_file(url)
+    if file.exists():
+        return json.loads(file.read_bytes())
     if required:
-        raise SourceError(f'Missing snapshot for {url}. Run the live migration.')
+        raise SourceError(NO_DATA.format(url=url))
     return None
 
 
-def schedule(query, season, live):
-    if live:
-        return fixtures.fetch_matches(query, season)
-    result, cursor = [], ''
+def saved(url):
+    """Return a response that a complete download always leaves."""
+    return cached(url, required=True)
+
+
+def all_pages(url, read):
+    """Read every page of a list with the given function."""
+    found, cursor = [], ''
     while True:
-        url = f'{PREMIER_LEAGUE}/v2/matches?{query}&season={season}&_limit=100{cursor}'
-        page = cached(url, required=True)
-        result.extend(fixtures.parse_match(item) for item in page['data'])
-        token = page['pagination'].get('_next')
-        if not token:
-            return result
-        cursor = f'&_next={token}'
+        page = read(url + cursor)
+        found += page['data']
+        following = page['pagination'].get('_next')
+        if not following:
+            return found
+        cursor = f'&_next={following}'
 
 
-def refresh_schedules(clubs):
-    """Fetch the current schedules before a post-match import, including the league's authoritative results."""
-    for query in (f'competition={fixtures.LEAGUE}', *(f'team={club.id}' for club in clubs)):
-        fixtures.fetch_raw_matches(query, fixtures.CURRENT_SEASON, max_age=0)
+def schedule_url(query, season):
+    return f'{PREMIER_LEAGUE}/v2/matches?{query}&season={season}&_limit=100'
 
 
-def calendar(clubs, seasons, live, with_league=False):
-    """Yield the league and club matches of the seasons. The league status takes precedence over an older club schedule.
-
-    With the league every club of that season counts, also those relegated since: model checks need their cups.
-    """
-    for season in seasons:
-        league = schedule(f'competition={fixtures.LEAGUE}', season, live)
-        grounds, games = fixtures.home_grounds(league), {}
-        teams = sorted({club.id for club in clubs} | (set(grounds) if with_league else set()), key=int)
-        for team_id in teams:
-            games.update((match.id, match) for match in club_schedule(team_id, season, live, grounds))
-        games.update((match.id, match) for match in league)
-        yield from games.values()
+def standings_url(season):
+    return f'{PREMIER_LEAGUE}/v5/competitions/{LEAGUE}/seasons/{season}/standings?live=false'
 
 
-def club_schedule(team_id, season, live, grounds=None):
-    """Return official matches of any club in the season, with neutral grounds marked."""
-    return [replace(match, is_neutral=fixtures.is_neutral(match, grounds or {}))
-            for match in schedule(f'team={team_id}', season, live) if not match.is_friendly]
+def totals_url(team_id, season):
+    return f'{PREMIER_LEAGUE}/v2/competitions/{LEAGUE}/seasons/{season}/teams/{team_id}/stats'
 
 
-def saved_schedule(team_id, season, grounds=None):
-    """Return the saved schedule of any club, empty when it was never downloaded."""
-    if cached(f'{PREMIER_LEAGUE}/v2/matches?team={team_id}&season={season}&_limit=100') is None:
-        return []
-    return club_schedule(team_id, season, False, grounds)
+def managers_url(season):
+    return f'{PREMIER_LEAGUE}/v1/competitions/{LEAGUE}/seasons/{season}/managers?_limit=100'
+
+
+def fantasy_url():
+    return f'{FANTASY}/bootstrap-static/'
+
+
+def player_url(fantasy_id):
+    return f'{FANTASY}/element-summary/{fantasy_id}/'
+
+
+def archive_url(season, name):
+    """Return the address of a table in the Fantasy archive, whose folders look like 2025-26."""
+    return f'{FANTASY_HISTORY}/{season}-{(season + 1) % 100:02d}/{name}.csv'
+
+
+def match_resources(match_id):
+    """Return addresses of match statistics, line-ups, events and officials."""
+    newer, older = f'{PREMIER_LEAGUE}/v3/matches/{match_id}', f'{PREMIER_LEAGUE}/v1/matches/{match_id}'
+    return f'{newer}/stats', f'{newer}/lineups', f'{older}/events', f'{older}/officials'
 
 
 def schedule_moment(team_id, season):
-    """Return when the schedule of the club was downloaded."""
-    file = cache_file(f'{PREMIER_LEAGUE}/v2/matches?team={team_id}&season={season}&_limit=100')
-    return datetime.fromtimestamp(file.stat().st_mtime, timezone.utc)
-
-
-def resource(url, live, **age):
-    """Return a source response: fresh in live mode, saved or None otherwise."""
-    return fetch(url, **age) if live else cached(url)
-
-
-def standings(season, live):
-    """Return the raw league table."""
-    data = resource(f'{PREMIER_LEAGUE}/v5/competitions/{fixtures.LEAGUE}/seasons/{season}/standings?live=false', live,
-                    settled=fixtures.season_settled(season))
-    return data['tables'][0]['entries'] if data else []
-
-
-def season_totals(team_id, season, live):
-    """Return season statistics of a league team, None without data."""
-    data = resource(f'{PREMIER_LEAGUE}/v2/competitions/{fixtures.LEAGUE}/seasons/{season}/teams/{team_id}/stats', live,
-                    settled=fixtures.season_settled(season))
-    return data['stats'] if data else None
-
-
-def saved_managers(season):
-    """Return the saved list of managers of the season."""
-    found, cursor = [], ''
-    while True:
-        page = cached(f'{PREMIER_LEAGUE}/v1/competitions/{fixtures.LEAGUE}/seasons/{season}/managers?_limit=100{cursor}', required=True)
-        found += page['data']
-        token = page['pagination'].get('_next')
-        if not token:
-            return found
-        cursor = f'&_next={token}'
-
-
-def recent_appearances(fantasy_id, live):
-    """Return raw league matches of a Fantasy player this season where he played, None without data."""
-    data = resource(f'{FANTASY}/element-summary/{fantasy_id}/', live)
-    return None if data is None else [row for row in data['history'] if row['team_h_score'] is not None and row['minutes']]
-
-
-def match_resources(match):
-    prefix = f'{PREMIER_LEAGUE}/v3/matches/{match.id}'
-    older = f'{PREMIER_LEAGUE}/v1/matches/{match.id}'
-    return f'{prefix}/stats', f'{prefix}/lineups', f'{older}/events', f'{older}/officials'
-
-
-def refresh_sheet(match):
-    """Refresh only the line-ups of a finished match."""
-    fetch(match_resources(match)[1], settled=fixtures.match_settled(match))
-
-
-def refresh_match(match):
-    """Refresh everything stored about one finished match."""
-    for url in match_resources(match):
-        fetch(url, settled=fixtures.match_settled(match))
+    """Return when the schedule of the club was downloaded, None when it was not."""
+    file = cache_file(schedule_url(f'team={team_id}', season))
+    return datetime.fromtimestamp(file.stat().st_mtime, timezone.utc) if file.exists() else None

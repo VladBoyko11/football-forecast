@@ -18,6 +18,10 @@
 
 {The most likely BetKing selection with its price, blended chance, grade and the time the price was read. Chance in this match against the league norm. If the price is overpriced, say that skipping is better.}
 
+## Cards and corners
+
+{What the card and the corner analyst found: summary, confidence, risks and sources. Every rejected selection with its reason. If there is no note, say that it was not checked.}
+
 ## Why
 
 {First, what changed the numbers: team strength, lineups, formations, match character. Then what only explains: form, ratings, defensive line, style, coaches, morale, European competitions, head to head. Each reason with a reference to a page and section, such as `team:arsenal/form#summary`.}

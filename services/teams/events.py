@@ -1,10 +1,10 @@
-"""Cards, corners and set-piece goals over two years: events.md. The numbers come from the local database."""
+"""Cards, corners and set-piece goals over two years: events.md."""
 from datetime import datetime, timezone
 
-from services.match_data import store
 from services.match_data.clubs import CLUBS
 from services.match_data.markdown import MISSING, day, number, table
-from services.match_data.restarts import window
+from services.match_data.matches import SEASONS, team_matches
+from services.match_data.restarts import match_counts, window
 
 ROWS = (
     ('Yellow cards', 'yellow_events'), ('Red cards', 'red'), ('Card points', 'card_points'), ('Corners taken', 'corners_taken'),
@@ -16,21 +16,15 @@ RECENT = 10
 VENUES = (('Home', 'home'), ('Away', 'away'))
 
 
-def read(db, start, end):
-    """Return {team id: matches}, each with the counts of the team and its opponent."""
-    rows = db.execute('''SELECT r.*,m.kickoff,m.competition,m.is_league,m.is_neutral,m.home_id,m.home,m.away,m.home_goals,m.away_goals
-        FROM restarts r JOIN matches m ON m.id=r.match_id
-        WHERE m.finished AND m.kickoff>=? AND m.kickoff<? ORDER BY m.kickoff,m.id''', (start.isoformat(), end.isoformat())).fetchall()
-    sides = {(row['match_id'], row['team_id']): counts(row) for row in rows}
-    pairs, found = {}, {}
-    for (match_id, team_id), values in sides.items():
-        pairs.setdefault(match_id, {})[team_id] = values
-    for row in rows:
-        own, others = row['team_id'], pairs[row['match_id']]
-        rival = next((values for team_id, values in others.items() if team_id != own), None)
-        if rival:
-            found.setdefault(own, []).append(dict(row=row, own=others[own], rival=rival))
-    return found
+def read(start, end):
+    """Return {team id: matches of the current clubs}, each with the counts of the team and its opponent."""
+    return {club.id: [counted(match, club.id) for season in SEASONS for match in team_matches(club.id, season)
+                      if match.finished and start <= match.kickoff < end] for club in CLUBS}
+
+
+def counted(match, team_id):
+    sides = match_counts(match)
+    return dict(match=match, own=counts(sides[team_id]), rival=counts(sides[match.opponent_id(team_id)]))
 
 
 def counts(row):
@@ -49,14 +43,14 @@ def average(matches, key):
 
 
 def summary_table(teams, team_id):
-    matches, rows = teams.get(team_id, []), []
+    matches, rows = teams[team_id], []
     for title, key in ROWS:
         pairs = known(matches, key)
         if not pairs:
             rows.append((title, *[MISSING] * 6, f'0 of {len(matches)}'))
             continue
         own, rival = (sum(pair[side] for pair in pairs) for side in (0, 1))
-        rates = {club.id: average(teams.get(club.id, []), key) for club in CLUBS}
+        rates = {club.id: average(teams[club.id], key) for club in CLUBS}
         place = 1 + sum(rate is not None and rate > rates[team_id] for rate in rates.values())
         rows.append((title, own, rival, number(own / len(pairs)), number(rival / len(pairs)), number((own + rival) / len(pairs)),
                      place, f'{len(pairs)} of {len(matches)}'))
@@ -67,7 +61,7 @@ def summary_table(teams, team_id):
 def venue_table(matches, team_id):
     rows = []
     for title, venue in VENUES:
-        part = [item for item in matches if not item['row']['is_neutral'] and (item['row']['home_id'] == team_id) == (venue == 'home')]
+        part = [item for item in matches if item['match'].venue(team_id) == venue]
         cells = []
         for key in ('card_points', 'corners_taken', 'set_pieces'):
             pairs = known(part, key)
@@ -83,17 +77,17 @@ def pair_text(item, key):
 def matches_table(matches, team_id):
     rows = []
     for item in matches[-RECENT:][::-1]:
-        row, is_home = item['row'], item['row']['home_id'] == team_id
-        rows.append((day(datetime.fromisoformat(row['kickoff'])), row['competition'], 'home' if is_home else 'away',
-                     row['away'] if is_home else row['home'], f"{row['home_goals']}:{row['away_goals']}",
+        match = item['match']
+        rows.append((day(match.kickoff), match.competition, match.side(team_id), match.opponent(team_id),
+                     f'{match.home_goals}:{match.away_goals}',
                      *(pair_text(item, key) for key in ('yellow_events', 'red', 'corners_taken', 'set_pieces'))))
     return table(['Date', 'Competition', 'Venue', 'Opponent', 'Score', 'Yellow cards', 'Red cards', 'Corners', 'Set-piece goals'], rows)
 
 
-def render(club, db=None, moment=None):
+def render(club, moment=None):
     start, end = window(moment or datetime.now(timezone.utc))
-    teams = read(db or store.connection(), start, end)
-    matches = teams.get(club.id, [])
+    teams = read(start, end)
+    matches = teams[club.id]
     return f'''Official matches from {day(start)} to {day(end)}. Card points follow BetKing rules: a yellow is one, a red is two. A row uses only matches where the source gives both teams, so rows can cover different matches. The source has almost no Championship data, so recently promoted clubs have fewer matches. How this affects bets — in [betting rules](docs/rules/betting.md).
 
 ## Two-year totals

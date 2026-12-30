@@ -15,12 +15,69 @@ Each selection gets four numbers, all visible in the report:
 
 ## Choice
 
-The bet is the selection with the highest blended chance, not the one with the best price. Two conditions apply:
+The bet is the selection with the highest blended chance, not the one with the best price. Three conditions apply:
 
 - Its price is between 1.30 and 5.00 and its chance at least 30%. Below 1.30 there are almost certain outcomes that pay next to nothing, such as a team scoring under 3.5 goals at 1.02.
 - It wins at the forecast score, so the bet and the forecast do not contradict each other. If every priced selection contradicts the score, the most likely one is named and the report says so. Cards, corners and shots never contradict it.
+- The card or the corner analyst has not [rejected](#cards-and-corners-check) it. Then the next selection by chance is named, and the report says what was passed over and why.
 
 Always tell the user the blended chance next to the price. The agent does not replace the pick with another selection because its price looks better.
+
+## Cards and corners check
+
+Before the bet is chosen, the [card analyst](../../services/forecast/agents/card-analyst.md) and the [corner analyst](../../services/forecast/agents/corner-analyst.md) check both teams. They start from the same report as the model:
+
+```sh
+python3 -m services.forecast.counts cards <home> <away> --fixture-id <id>
+python3 -m services.forecast.counts corners <home> <away> --fixture-id <id>
+```
+
+An analyst never changes a chance or a price. The only lever is to reject a selection of their own markets, for a concrete reason:
+
+- the referee or the lineup changed after the numbers were calculated;
+- data is missing, so the chance rests on too little;
+- the last matches [clearly point the other way](#when-the-last-matches-point-the-other-way), with the number of matches stated.
+
+A better price elsewhere, a feeling or a disagreement with the bookmaker is not a reason. If nothing speaks against a selection, reject nothing: an empty list is a normal result.
+
+### When the last matches point the other way
+
+Compare the chance of a selection with how often it landed, both are in the table of chances by line. This guide is a judgement and has not been tested.
+
+- Look only at selections with a chance of at least 30%, since the [choice](#choice) leaves out less likely ones.
+- In the last ten overall matches of both teams the selection landed at least three matches fewer than its chance suggests. For a chance of 65% that is at most 3 of 10 for each team.
+- In the last ten matches at this venue it is also below the chance for both teams.
+- With fewer than ten matches with data for any of these numbers the guide does not apply.
+
+An unlikely selection that rarely landed is no reason: a 40% chance fails in about six matches of ten anyway.
+
+### The note
+
+The note is `data/notes/<fixture id>-cards.json` or `data/notes/<fixture id>-corners.json`, not stored in git. The forecast run keeps its own copy.
+
+```json
+{
+  "fixture_id": "2645374",
+  "observed_at": "2026-12-29T17:30:00+00:00",
+  "confidence": "medium",
+  "summary": "What to expect from both teams and the referee, with numbers and sample sizes.",
+  "risks": "What could turn it, for example a late change of the referee.",
+  "rejected": [
+    {"market": "total_cards", "selection": "over", "line": 4.5, "why": "One concrete reason."}
+  ],
+  "sources": ["https://www.premierleague.com/en/match/2645374"]
+}
+```
+
+- `confidence` is `low`, `medium` or `high`.
+- `summary`, `risks` and every `why` have at most 700 characters.
+- `market` for cards: `total_cards`, `home_cards`, `away_cards`, `cards_1x2`. For corners: `total_corners`, `home_corners`, `away_corners`, `corners_1x2`.
+- `selection` is `over` or `under`, for `cards_1x2` and `corners_1x2` it is `home`, `draw` or `away`.
+- `line` is a half line, or `null` to reject every line of the selection. It is always `null` for `cards_1x2` and `corners_1x2`.
+
+Check the note before handing it over: `python3 -m services.forecast.notes cards <fixture id>` or `corners`. It works offline and prints that the note is valid or which field to fix.
+
+The forecast refuses a note for another match, from the future, with an unknown market or an outlet outside the [sources](sources.md), names the field and saves nothing. Without a note a cards or corners bet is still named, marked “not checked by the analyst”.
 
 ## Price grade
 
@@ -53,7 +110,7 @@ Counts are modelled like goals: how many the team makes, how many the opponent a
 - A gain above two errors is a real signal. Team corners and shots have it, cards almost.
 - The match total of corners hardly differs from the league average.
 - Set-piece goals and penalties of a team do not repeat from season to season. The model keeps them at the league average, however many a team scored before. The history is still on the team's `events` page.
-- Trust shares are a judgement: past BetKing prices are not available, so they cannot be tested. [The review](../../services/forecast/run.md#6-after-the-match) collects results of named bets for that.
+- Trust shares are a judgement: past BetKing prices are not available, so they cannot be tested. [The review](../../services/forecast/run.md#7-after-the-match) collects results of named bets for that.
 
 To repeat: `python3 -m services.model.event_checks`.
 

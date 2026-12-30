@@ -1,4 +1,4 @@
-"""Read, refresh and save team data in the local database.
+"""Read team pages, refresh their data and save texts of agents.
 
 python3 -m services.teams                                     teams and pages
 python3 -m services.teams arsenal form#summary tactics        pages or single sections
@@ -7,18 +7,20 @@ python3 -m services.teams --refresh arsenal chelsea           new data from the 
 python3 -m services.teams --refresh arsenal chelsea --fresh-schedule   check results again after a match
 python3 -m services.teams --save arsenal morale draft.json    a checked text: profile, coach or morale
 """
-from contextlib import closing
 from pathlib import Path
 import json
 import re
-import sqlite3
 import sys
 
-from services.database import connect, sync
-from services.database.texts import KINDS, export, save_text
-from services.match_data import snapshots, store
+from services.context.files import links_from
+from services.context.texts import KINDS, links_in, save_text, stored_links, team_text, text_file
 from services.match_data.clubs import CLUBS, find_club
-from services.match_data.source import SourceError
+from services.match_data.download import refresh
+from services.match_data.matches import CURRENT_SEASON
+from services.match_data.memory import forget
+from services.match_data.robots import is_listed_as_blocked
+from services.match_data.snapshots import schedule_moment
+from services.match_data.source import ROOT, SourceError, unfinished_refresh
 from services.model import coach as coach_model, morale as morale_model
 from services.model.coach import CoachError
 from services.model.morale import MoraleError
@@ -44,19 +46,35 @@ LINK = re.compile(r'team:([a-z-]+)/([a-z-]+(?:#[\w-]+)?)')
 
 
 def data_moment(club):
-    moment = store.refreshed(club.id)
-    return f'{moment[:16].replace("T", " ")} UTC' if moment else 'an unknown date'
+    """Say how old the data of the team is, by the age of its saved schedule."""
+    moment = schedule_moment(club.id, CURRENT_SEASON)
+    return f'{moment:%Y-%m-%d %H:%M} UTC' if moment else 'nowhere yet, download it with --refresh'
+
+
+def refresh_warning():
+    """Return a sentence while the last refresh is not finished, otherwise nothing."""
+    teams = unfinished_refresh()
+    if teams is None:
+        return ''
+    return ('The last refresh did not finish, so new and old numbers may be mixed. '
+            f'Repeat it: `python3 -m services.teams --refresh {" ".join(teams) or "<team>"}`.')
+
+
+def data_line(*clubs):
+    """Return the line about the age of the data that every page and report starts with."""
+    dates = '. '.join(f'{club.name}: data from {data_moment(club)}' for club in clubs) if len(clubs) > 1 else f'Data from {data_moment(*clubs)}'
+    return f'{dates}. {refresh_warning()}'.strip()
 
 
 def page(club, name):
     """Return a page of the team as Markdown."""
     if name == PROFILE:
-        text = store.team_text(club.id, PROFILE)
+        text = team_text(club, PROFILE)
         return text or f'# {club.name}\n\nNo profile yet. It is written by [team analyst](services/forecast/agents/team-analyst.md).\n'
     if name not in PAGES:
         raise SystemExit(f'No page {name}. Pages: {", ".join((PROFILE, *PAGES))}')
     title, module = PAGES[name]
-    return f'# {club.name}: {title}\n\nData from {data_moment(club)}.\n\n{module.render(club)}'
+    return f'# {club.name}: {title}\n\n{data_line(club)}\n\n{module.render(club)}'
 
 
 def read(club, target):
@@ -70,15 +88,7 @@ def index():
     teams = '\n'.join(f'- {club.slug}: {club.name}, data from {data_moment(club)}' for club in CLUBS)
     pages = '\n'.join(f'- {name}: {title}' for name, title in ((PROFILE, 'who they are and what to expect'),
                                                                *((name, title) for name, (title, _) in PAGES.items())))
-    return f'Teams\n\n{teams}\n\nPages\n\n{pages}'
-
-
-def refresh(clubs, *, fresh_schedule=False):
-    """Load new data of the teams. A failed source leaves the stored data untouched."""
-    with closing(connect()) as db:
-        if fresh_schedule:
-            snapshots.refresh_schedules(clubs)
-        sync(db, live=True, clubs=clubs)
+    return '\n\n'.join(part for part in (refresh_warning(), 'Teams', teams, 'Pages', pages) if part)
 
 
 def draft(kind, path):
@@ -91,11 +101,21 @@ def draft(kind, path):
         raise SystemExit(f'{path} is not valid JSON: {error}')
 
 
+def refused_links(club, text):
+    """Name new links to sites that refuse robots. A link the club already has stays valid."""
+    refused = {url for url in links_in(text) if is_listed_as_blocked(url)}
+    return [f'site refuses robots — {url}' for url in sorted(refused - stored_links(club))] if refused else []
+
+
 def broken_references(club, kind, content):
-    """Check references to stored pages. A profile may point to its own new sections."""
-    from services.checks.links import reference_problems
-    text = content if kind == PROFILE else json.dumps(content, ensure_ascii=False)
-    return reference_problems(text, {f'team:{club.slug}/{PROFILE}': text} if kind == PROFILE else {})
+    """Check links of a draft from the place where it will be stored. A profile may point to its own new sections."""
+    from services.checks.links import text_problems
+    if kind != PROFILE:
+        text = json.dumps(content, ensure_ascii=False)
+        return text_problems(text, ROOT) + refused_links(club, text)
+    folder = text_file(club, kind).parent
+    text = links_from(folder, content)
+    return text_problems(text, folder, {f'team:{club.slug}/{PROFILE}': text}) + refused_links(club, text)
 
 
 def check(club, kind, content):
@@ -120,17 +140,14 @@ def check(club, kind, content):
 
 
 def save(club, kind, path):
-    """Check and store an agent's text, then update the tracked copy."""
+    """Check an agent's text and write its file in docs/teams."""
     if kind not in KINDS:
         raise SystemExit(f'Unknown text {kind}. Texts: {", ".join(KINDS)}')
     content = draft(kind, path)
     check(club, kind, content)
-    with closing(connect()) as db:
-        with db:
-            save_text(db, club, kind, content)
-        export(db)
-    store.forget()
-    print(f'{club.name}: {kind} saved')
+    save_text(club, kind, content)
+    forget()
+    print(f'{club.name}: {kind} saved in {text_file(club, kind)}')
     if kind == 'coach':
         try:
             refresh([club])
@@ -164,6 +181,6 @@ if __name__ == '__main__':
     try:
         main(sys.argv[1:])
     except SourceError as error:
-        raise SystemExit(f'Source unavailable, stored data unchanged: {error}')
-    except (CoachError, MoraleError, ValueError, sqlite3.Error) as error:
+        raise SystemExit(f'Source unavailable: {error}')
+    except (CoachError, MoraleError, ValueError) as error:
         raise SystemExit(str(error))

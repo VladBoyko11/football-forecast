@@ -17,6 +17,8 @@ Use `python3 -m services.forecast.tempo <home> <away> --fixture-id <id>` with th
 
 Compare the proposed starters with those matches by shared players and shared roles. Check which players have started in their proposed positions and who carries out the press, build-up or counterattack. A pending formation leaves roles unknown. A dash marks missing evidence and fewer than three matches is a small sample. State the limits and explain what the other side can do to disrupt that plan. Use this evidence for the call within the [measured limits](#how-the-call-is-used).
 
+Then compare the formations and styles themselves: [who has the advantage](../tactics/README.md#who-has-the-advantage) gives the measured matchup and the text that explains it.
+
 ## What tempo changes
 
 Matches of 2025/26 and 2026/27 split into thirds by real tempo, against what the model expected before kickoff:
@@ -65,5 +67,7 @@ To repeat the measurements: `python3 -m services.model.character_checks`. The co
   "sources": ["https://www.premierleague.com/en/news/…"]
 }
 ```
+
+Check the file before handing it over: `python3 -m services.forecast.notes character <fixture id>`. It works offline and prints that the note is valid or which field to fix.
 
 `tempo` is `cautious`, `balanced` or `open`. `confidence` is `low`, `medium` or `high`. `deep_side` is `home`, `away` or `null`. With `null` the report still names a side that statistics show as deep, but no number moves because of it.

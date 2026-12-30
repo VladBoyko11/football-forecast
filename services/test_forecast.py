@@ -102,11 +102,19 @@ class Brief(TestCase):
         self.assertEqual([player.position for player in chosen.starters], [player.position for player in past[0].starters])
         team = mock.Mock(club=find_club('arsenal'), lineup=chosen, league_lineups=past, statuses={})
         self.assertIn('formation pending', brief.lineup_text(team))
-        db = mock.Mock()
-        db.execute.return_value.fetchone.return_value = None
-        with mock.patch.object(local, 'find_news', return_value=[]):
-            summary = local.team_summary(db, team, datetime.now(timezone.utc))
+        with mock.patch.object(local, 'find_news', return_value=[]), mock.patch.object(local, 'stored_text', return_value=None):
+            summary = local.team_summary(team, datetime.now(timezone.utc))
         self.assertIn('formation pending (forecast uses 4-2-3-1)', local.team_text(summary))
+
+    def test_review_saved_after_midnight_in_kyiv_is_shown(self):
+        past = [lineup(REGULARS)] * 6
+        team = mock.Mock(club=find_club('arsenal'), statuses={}, lineup=prediction.choose_lineup(lineup([]), past, past, {}, set()))
+        cutoff = datetime(2026, 12, 29, 22, 30, tzinfo=timezone.utc)
+        for updated, is_shown in (('2026-12-30', True), ('2026-12-31', False)):
+            with mock.patch.object(local, 'find_news', return_value=[]) as news, \
+                    mock.patch.object(local, 'stored_text', return_value=dict(updated=updated, conclusion='Good')):
+                self.assertEqual('morale' in local.team_summary(team, cutoff), is_shown, updated)
+            self.assertEqual(news.call_args.kwargs['until'], '2026-12-30')
 
     def test_broken_morale_file_does_not_stop_the_forecast(self):
         with mock.patch.object(brief, 'load', side_effect=MoraleError('broken')):
@@ -165,7 +173,7 @@ class TacticalFit(TestCase):
 
     def test_tempo_cli_passes_same_absences_and_fixture_to_forecast_selection(self):
         teams = [self.team(self.home), self.team(self.away)]
-        with mock.patch.object(tempo.store, 'connection'), mock.patch.object(tempo, 'upcoming', return_value=self.fixture) as upcoming, \
+        with mock.patch.object(tempo, 'upcoming', return_value=self.fixture) as upcoming, \
                 mock.patch.object(tempo, 'view_teams', return_value=teams) as select, mock.patch.object(tempo, 'load_games'), \
                 mock.patch.object(tempo, 'report'), mock.patch('builtins.print'):
             tempo.main([self.home.slug, self.away.slug, '--fixture-id', '3', '--without', 'p0', '--without', 'p2'])
@@ -192,10 +200,10 @@ class TacticalFit(TestCase):
                 changed[1].lineup.starters.pop()
             if change == 'absence':
                 changed[1].statuses['p1'] = status('p1', 'i')
-            with mock.patch.object(local, 'sync'), mock.patch.object(local, 'upcoming', return_value=self.fixture), \
+            with mock.patch.object(local, 'refresh'), mock.patch.object(local, 'upcoming', return_value=self.fixture), \
                     mock.patch.object(local, 'refresh_lineups'), mock.patch.object(local, 'view_teams', return_value=changed), \
                     mock.patch.object(local, 'record') as record, self.assertRaisesRegex(ValueError, 'changed'):
-                local.run(None, [self.home, self.away], expected_key=key)
+                local.run([self.home, self.away], expected_key=key)
             record.assert_not_called()
 
     def test_updater_selects_only_finished_meetings_in_the_requested_direction(self):

@@ -1,0 +1,80 @@
+{
+ "updated": "2026-12-27",
+ "coach": "Andoni Iraola",
+ "coach_id": "50428",
+ "career": [
+  {
+   "club": "AEK Larnaca",
+   "team_id": "3014",
+   "from": "2018-06-18",
+   "to": "2019-01-14",
+   "role": "head coach",
+   "formation": "not stated",
+   "summary": "Won the Cypriot Super Cup and took the club into the Europa League group stage, but was sacked after a winless run.",
+   "url": "https://en.wikipedia.org/wiki/Andoni_Iraola"
+  },
+  {
+   "club": "Mirandés",
+   "team_id": null,
+   "from": "2019-07-10",
+   "to": "2020-07-21",
+   "role": "head coach",
+   "formation": "4-2-3-1",
+   "summary": "Reached the Copa del Rey semi-final with a second-division club and left when the contract ended.",
+   "url": "https://totalfootballanalysis.com/competitions/copa-del-rey/copa-del-rey-2019-20-mirandes-vs-villarreal-tactical-analysis-tactics"
+  },
+  {
+   "club": "Rayo Vallecano",
+   "team_id": "184",
+   "from": "2020-08-06",
+   "to": "2023-06-19",
+   "role": "head coach",
+   "formation": "4-2-3-1",
+   "summary": "Took the team back to La Liga in the first season, then finished 12th and 11th and reached the Copa del Rey semi-final, leaving when the contract ended.",
+   "url": "https://learning.coachesvoice.com/cv/andoni-iraola-tactics-bournemouth-vallecano/"
+  },
+  {
+   "club": "Bournemouth",
+   "team_id": "91",
+   "from": "2023-06-19",
+   "to": "2026-05-24",
+   "role": "head coach",
+   "formation": "4-2-3-1",
+   "summary": "Lifted the team from 12th place to ninth and sixth, took them into European competitions for the first time in the club's history and left when the contract ended.",
+   "url": "https://www.si.com/soccer/how-liverpool-could-line-up-andoni-iraola"
+  },
+  {
+   "club": "Liverpool",
+   "team_id": "14",
+   "from": "2026-06-04",
+   "to": null,
+   "role": "head coach",
+   "formation": "4-2-3-1",
+   "summary": "Replaced the sacked Arne Slot, sits fourth after 17 Premier League rounds and has reached the EFL Cup semi-final.",
+   "url": "https://www.fourfourtwo.com/tactic/how-liverpool-boss-andoni-iraola-fixed-florian-wirtz-by-doing-what-arne-slot-wouldnt-dare"
+  }
+ ],
+ "style": [
+  {
+   "text": "Without the ball, their Bournemouth marked man to man all over the pitch and pushed forward in large groups to win it back. It is a deliberate risk for the sake of a quick regain.",
+   "url": "https://www.premierleague.com/en/news/4231036"
+  },
+  {
+   "text": "Starts attacks short from the goalkeeper but does not force risks. Under a high press the goalkeeper and centre-back can go straight in behind the opposition full-backs.",
+   "url": "https://learning.coachesvoice.com/cv/andoni-iraola-tactics-bournemouth-vallecano/"
+  },
+  {
+   "text": "The full-backs provide the width. They overlap to the byline when the wingers move inside. The price is fast counter-attacks into the vacated areas.",
+   "url": "https://learning.coachesvoice.com/cv/andoni-iraola-tactics-bournemouth-vallecano/"
+  },
+  {
+   "text": "At Liverpool the attack is built around Wirtz in the centre. The quick wingers Muñoz, Barcola and Ngumoha break in behind the defence for Wirtz's passes.",
+   "url": "https://www.fourfourtwo.com/tactic/how-liverpool-boss-andoni-iraola-fixed-florian-wirtz-by-doing-what-arne-slot-wouldnt-dare"
+  },
+  {
+   "text": "When losing, they may move players around even before making substitutions. In the 0:3 defeat to Chelsea they swapped the wingers over, but admitted that after a bad start it is hard to fix things during the game.",
+   "url": "https://www.liverpoolfc.com/news/andoni-iraola-post-chelsea-premier-league-press-conference"
+  }
+ ],
+ "conclusion": "Their main formation is 4-2-3-1, [149 of 159 matches](team:liverpool/coach#formations) in which the source gave a line-up shape. At Liverpool they tore nothing up and came in with it [in 24 matches out of 26](team:liverpool/tactics#team-formations), only making Wirtz the centre of the attack. [Wikipedia](https://en.wikipedia.org/wiki/Andoni_Iraola) also mentions 4-3-3, but there are only four such matches in the data. They are [comfortable](team:liverpool/coach#against-premier-league-clubs) against Newcastle and Manchester United, unbeaten in 8 and 7 matches, and uncomfortable against Manchester City (one win in 8), Chelsea (none in 8) and Aston Villa (none in 6). Expect a high regain and quick breaks, but for now Liverpool are playing [at the level of their strength](team:liverpool/coach#current-coach), with no noticeable addition from the coach."
+}

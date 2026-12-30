@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-27",
+ "coach": "Mikel Arteta",
+ "coach_id": "51018",
+ "career": [
+  {
+   "club": "Arsenal",
+   "team_id": "3",
+   "from": "2019-12-22",
+   "to": null,
+   "role": "head coach",
+   "formation": "4-3-3, 4-2-3-1",
+   "summary": "At his first club as head coach he went from chasing European places to challenging for the title.",
+   "url": "https://learning.coachesvoice.com/cv/arsenal-tactics-mikel-arteta-2025/"
+  }
+ ],
+ "style": [
+  {
+   "text": "While the team is building up, Rice may start alongside the second holding midfielder. He then pushes forward on the left between the lines, and the shape of the midfield changes without any substitutions.",
+   "url": "https://learning.coachesvoice.com/cv/arsenal-tactics-mikel-arteta-2025/"
+  },
+  {
+   "text": "When a winger comes inside, the full-back gets free for a pass down the touchline. The high position of the centre-backs helps win the ball back quickly if it is lost.",
+   "url": "https://learning.coachesvoice.com/cv/arsenal-tactics-mikel-arteta-2025/"
+  },
+  {
+   "text": "At corners Gabriel makes a run to attack the six-yard box. Team-mates crowd the area in front of the goalkeeper and get ready for the second ball after the first duel.",
+   "url": "https://learning.coachesvoice.com/cv/arsenal-tactics-mikel-arteta-2025/"
+  },
+  {
+   "text": "Without the ball a full-back may follow an opponent far up the pitch. A central midfielder then shifts across to his flank and covers the space behind.",
+   "url": "https://learning.coachesvoice.com/cv/arsenal-tactics-mikel-arteta-2025/"
+  }
+ ],
+ "conclusion": "Over his [career at Arsenal](team:arsenal/coach#formations) he has most often chosen 4-3-3. This season [24 of 25 starts](team:arsenal/tactics#team-formations) have been in a 4-2-3-1, but Rice's forward runs allow a switch to a midfield three with one holding midfielder. Against [Crystal Palace](team:arsenal/coach#against-premier-league-clubs) he has 9 wins in 15 matches, against Manchester City only 4 in 19. Watch whether the opponent can get out of defence before Arsenal make a second tackle."
+}

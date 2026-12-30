@@ -1,15 +1,14 @@
 """Coaches: who leads a club now and every match of a coach the source knows, whatever club it was with.
 
-Only season_managers and find_teams go online: the first for the database refresh, the second to look up a club id.
+Only find_teams goes online, to look up a club id.
 """
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from services.match_data import store
 from services.match_data.clubs import CLUBS
 from services.match_data.matches import CURRENT_SEASON, SEASONS, fetch_raw_matches, league_history, team_matches
-from services.match_data.source import PREMIER_LEAGUE, fetch
-from services.match_data.squads import sheets
+from services.match_data.snapshots import all_pages, managers_url, saved
+from services.match_data.squads import match_sheets
 
 SEARCHED_COMPETITIONS = ('8', '10', '1', '2', '5', '6', '1125', '335')
 DATE_SLACK = timedelta(days=7)
@@ -39,22 +38,6 @@ class CoachMatch:
     is_dated: bool = False
 
 
-def full_name(raw):
-    return raw.get('knownName') or f"{raw.get('firstName', '')} {raw.get('lastName', '')}".strip()
-
-
-def season_managers(season):
-    """Return everyone who managed a Premier League club in the season."""
-    found, cursor = [], ''
-    while True:
-        page = fetch(f'{PREMIER_LEAGUE}/v1/competitions/8/seasons/{season}/managers?_limit=100{cursor}')
-        found += page['data']
-        following = page['pagination'].get('_next')
-        if not following:
-            return found
-        cursor = f'&_next={following}'
-
-
 def coach_in_charge(managers, team_id):
     """Pick the coach in charge from the source list, None when the post is empty."""
     active = [raw for raw in managers if raw.get('activelyManaging') == team_id]
@@ -67,24 +50,13 @@ def coach_in_charge(managers, team_id):
 
 def current_coach(club):
     """Return the coach in charge now, None when the post is empty."""
-    found = store.rows('SELECT coach_id,name,joined,born FROM coaches WHERE team_id=?', (club.id,))
-    return Coach(*found[0]) if found else None
-
-
-def head_of(team):
-    """Return (coach id, coach name) from a raw team sheet, empty strings when it names no head coach."""
-    head = next((raw for raw in team.get('managers') or [] if raw.get('type') == 'Manager'), {})
-    return head.get('id', ''), full_name(head) if head else ''
+    return coach_in_charge(all_pages(managers_url(CURRENT_SEASON), saved), club.id)
 
 
 def match_sides(matches):
     """Return {side: (coach id, coach name, formation)} for each match, empty strings for what the source does not know."""
-    known, found = sheets(tuple(match.id for match in matches)), []
-    for match in matches:
-        pair = {side: known.get((match.id, team)) for side, team in (('home', match.home_id), ('away', match.away_id))}
-        found.append({side: (sheet['coach_id'] or '', sheet['coach'] or '', (sheet['formation'] or '').replace(' diamond', ', diamond'))
-                      if sheet else ('', '', '') for side, sheet in pair.items()})
-    return found
+    return [{side: (sheet.coach_id, sheet.coach, sheet.formation.replace(' diamond', ', diamond'))
+             for side, sheet in match_sheets(match.id).items()} for match in matches]
 
 
 def season_of(day):

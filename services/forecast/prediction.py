@@ -134,20 +134,17 @@ def formation_reason(pair, effect, value):
     return f'{title}: games with this pairing — {effect.matches}, goal difference {value:+.2f} for the home team'
 
 
-def predict(fixture, home, away, *, history=None, chances=None, career=None, formations=None):
-    if history is None:
-        history = league_history()
-    if chances is None:
-        chances = league_chances()
+def predict(fixture, home, away, *, before=None):
+    """Expect goals step by step. With a moment only the league matches that kicked off before it count."""
+    history = [match for match in league_history() if before is None or match.kickoff < before]
+    chances, career = league_chances(), career_lines()
     means = fit(history, fixture.kickoff, chances).expected_goals(fixture.home_id, fixture.away_id)
     steps = [('Team strength, home and away', means, 'goals and xG in Premier League matches since 2021/22, recent matches carry more weight')]
-    if career is None:
-        career = career_lines()
     changes = [lineup_factor(team.lineup.starters, team.league_lineups, career) for team in (home, away)]
     means = means[0] * changes[0][0], means[1] * changes[1][0]
     steps.append(('Lineups', means, '; '.join(lineup_reason(team, change) for team, (_, change) in zip((home, away), changes))))
     pair = home.lineup.formation, away.lineup.formation
-    matches = formation_matches(history, fixture.kickoff, formations, chances) if all(pair) else []
+    matches = formation_matches(history, fixture.kickoff, chances=chances) if all(pair) else []
     effect = pair_effects(matches).get(pair)
     value = effect.shrunk if effect else 0.0
     means = shift(means, value)

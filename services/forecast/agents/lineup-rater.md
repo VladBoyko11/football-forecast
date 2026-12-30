@@ -9,7 +9,7 @@ Absences and news before publication are the job of the [lineup analyst](lineup-
 **Procedure:**
 
 1. Read the [lineup quality](../../../docs/rules/lineups.md#lineup-quality) rule.
-2. Run `python3 -m services.model.lineup_quality <home> <away>`. It reads the database, where a published lineup arrives when the main agent runs the forecast. If there is no lineup yet, return that in one line with the time to try again. Do not rate an expected lineup. If the match has already been played, add `--last`.
+2. Run `python3 -m services.model.lineup_quality <home> <away>`. It reads saved responses, where a published lineup arrives when the main agent runs the forecast. If there is no lineup yet, return that in one line with the time to try again. Do not rate an expected lineup. If the match has already been played, add `--last`.
 3. For both teams run `python3 -m services.teams <team> lineups#regular-lineup lineups#key-players lineups#defensive-line`. For a match already played, the page may already include it.
 4. For every regular or key player who is not starting, find the reason: status from the command, then the coach's words in the [sources](../../../docs/rules/sources.md#news-sources). Coaches rarely explain why a player is on the bench. In that case write “looks like the coach's decision” and the sign: has not started for a while, was substituted after a defeat, is returning from injury. If there is no sign either, write “reason unknown”.
 5. Look at the “Replacing regulars” line and at everyone not in their main position, even a familiar one: whether this is forced by injuries or looks deliberate, who they will play against and what risk it brings.

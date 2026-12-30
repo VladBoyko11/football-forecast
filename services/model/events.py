@@ -5,9 +5,10 @@ from functools import lru_cache
 from math import exp, lgamma, log
 from statistics import mean
 from typing import Optional
-import json
 
-from services.match_data.matches import SEASONS
+from services.match_data.matches import league_history, match_stats, referee
+from services.match_data.memory import remembered
+from services.match_data.restarts import match_counts
 from services.model.goals import fit
 
 HALF_LIFE_DAYS = 365
@@ -69,34 +70,33 @@ class Game:
         return None if values is None else sum(values)
 
 
-def side_counts(row, side):
-    stats = json.loads(row[f'{side}_stats'] or '{}')
+def side_counts(stats, restarts):
+    """Join statistics of one side with its cards, corners and set-piece goals."""
     found = {}
     for name, key in STATS.items():
         value = stats.get(key)
         found[name] = 0 if value is None and key in ZERO_WHEN_ABSENT and 'totalPass' in stats else value
-    set_pieces = [row[f'{side}_{key}'] for key in ('corner_goals', 'free_kick_goals', 'penalty_goals')]
-    return {**found, 'card_points': row[f'{side}_card_points'], 'corners_taken': row[f'{side}_corners_taken'],
+    set_pieces = [restarts.get(key) for key in ('corner_goals', 'free_kick_goals', 'penalty_goals')]
+    return {**found, 'card_points': restarts.get('card_points'), 'corners_taken': restarts.get('corners_taken'),
             'set_piece_goals': None if None in set_pieces else sum(set_pieces)}
 
 
-def load_games(db, before):
-    """Read every finished Premier League match that kicked off before the moment."""
-    fields = ', '.join(f'{side}.{key} AS {side}_{key}' for side in SIDES
-                       for key in ('card_points', 'corners_taken', 'corner_goals', 'free_kick_goals', 'penalty_goals'))
-    rows = db.execute(f'''
-        SELECT m.id,m.kickoff,m.season,m.home_id,m.away_id,m.home_goals,m.away_goals,o.referee,
-               hs.stats AS home_stats,aws.stats AS away_stats,{fields}
-          FROM matches m
-          LEFT JOIN officials o ON o.match_id=m.id
-          LEFT JOIN match_stats hs ON hs.match_id=m.id AND hs.team_id=m.home_id
-          LEFT JOIN match_stats aws ON aws.match_id=m.id AND aws.team_id=m.away_id
-          LEFT JOIN restarts home ON home.match_id=m.id AND home.team_id=m.home_id
-          LEFT JOIN restarts away ON away.match_id=m.id AND away.team_id=m.away_id
-         WHERE m.finished AND m.is_league AND m.season>={SEASONS[0]} AND m.kickoff < ? ORDER BY m.kickoff,m.id''', (before.isoformat(),))
-    return [Game(row['id'], datetime.fromisoformat(row['kickoff']), row['season'], row['home_id'], row['away_id'],
-                 row['home_goals'], row['away_goals'], row['referee'], tuple(side_counts(row, side) for side in SIDES))
-            for row in rows]
+@remembered
+def finished_games():
+    """Read every finished Premier League match of the covered seasons, the oldest first."""
+    games = []
+    for match in league_history():
+        if match.finished:
+            stats, restarts = match_stats(match.id), match_counts(match)
+            sides = tuple(side_counts(stats.get(team, {}), restarts.get(team, {})) for team in (match.home_id, match.away_id))
+            games.append(Game(match.id, match.kickoff, match.season, match.home_id, match.away_id, match.home_goals, match.away_goals,
+                              referee(match.id), sides))
+    return games
+
+
+def load_games(before):
+    """Return finished Premier League matches that kicked off before the moment."""
+    return [game for game in finished_games() if game.kickoff < before]
 
 
 @dataclass(frozen=True)

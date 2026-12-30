@@ -15,6 +15,7 @@ BLOCKED_SITES = (
     'reuters.com', 'apnews.com', 'aljazeera.com', 'theathletic.com', 'talksport.com', 'manchestereveningnews.co.uk',
     'chroniclelive.co.uk', 'nytimes.com', 'nottinghamforest.co.uk', 'nottinghampost.com', 'ccfc.co.uk',
     'avfc.co.uk', 'safc.com', 'afcb.co.uk', 'evertonfc.com', 'fulhamfc.com', 'wearehullcity.co.uk',
+    'itfc.co.uk',
 )
 BLOCKED_NAMES = ('transfermarkt',)
 SOURCES = ROOT / 'docs' / 'rules' / 'sources.md'
@@ -42,12 +43,15 @@ def listed_sites(*, morale=False):
     return {site(url) for url in re.findall(r'\]\((https://[^)]+)\)', allowed)}
 
 
-def link_errors(title, url, *, morale=False):
-    """Check a link an agent cites. The list of outlets has one owner, docs/rules/sources.md."""
+def link_errors(title, url, *, morale=False, known=()):
+    """Check a link an agent cites. The list of outlets has one owner, docs/rules/sources.md.
+
+    Known links are already stored for the club. They stay valid when their site starts to refuse robots.
+    """
     if not isinstance(url, str) or not url.startswith('https://'):
         return [f'{title}: requires a link https']
     if is_listed_as_blocked(url):
-        return [f'{title}: site blocks crawlers from Anthropic']
+        return [] if url in known else [f'{title}: site blocks crawlers from Anthropic']
     host = site(url)
     if morale and (host == 'fantasy.premierleague.com' or host.endswith('.fantasy.premierleague.com')):
         return [f'{title}: Fantasy is a statistics source, use a news outlet']
@@ -56,9 +60,9 @@ def link_errors(title, url, *, morale=False):
     return []
 
 
-def morale_link_errors(title, url):
+def morale_link_errors(title, url, *, known=()):
     """Check an article against the news sources approved for morale."""
-    return link_errors(title, url, morale=True)
+    return link_errors(title, url, morale=True, known=known)
 
 
 def rule_groups(rules):

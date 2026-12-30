@@ -1,14 +1,12 @@
 """Test event counts on past matches, each from earlier ones only: python3 -m services.model.event_checks."""
-from argparse import ArgumentParser
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import closing
 from datetime import datetime, timezone
 from itertools import groupby
 from math import log
 from statistics import mean, pstdev
 
-from services.database import DEFAULT_DB, connect
+from services.match_data.source import SourceError
 from services.model.events import METRICS, EventModel, chance_over, load_games
 
 SEASONS = (2025, 2026)
@@ -64,10 +62,7 @@ def slope(pairs):
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--db', default=DEFAULT_DB)
-    with closing(connect(parser.parse_args().db)) as db:
-        games = load_games(db, datetime.now(timezone.utc))
+    games = load_games(datetime.now(timezone.utc))
     print('Gain is the drop in logloss against the league rate. A gain above two errors is a real signal.\n')
     print('| Metric | Side | Matches | Gain | Slope |\n|---|---|---|---|---|')
     with ProcessPoolExecutor(WORKERS) as pool:
@@ -79,4 +74,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except SourceError as error:
+        raise SystemExit(f'Source unavailable, validation skipped: {error}')

@@ -1,6 +1,6 @@
 # model
 
-All the project's calculations. It takes data from [match_data](../match_data/AGENTS.md), which reads the database. How the numbers affect the forecast is in the [forecast rule](../../docs/rules/forecast.md#calculation).
+All the project's calculations. It takes data from [match_data](../match_data/AGENTS.md), which reads saved responses, and team texts from [context](../context/AGENTS.md). How the numbers affect the forecast is in the [forecast rule](../../docs/rules/forecast.md#calculation).
 
 | File | What it does |
 |---|---|
@@ -13,7 +13,7 @@ All the project's calculations. It takes data from [match_data](../match_data/AG
 | `morale.py` | [Morale](../../docs/rules/morale.md): signals from the data, check of the morale text, summary |
 | `events.py` | `expectations` — cards, corners, shots, penalties and set-piece goals of one match, `chance_over` — chance of a line |
 | `character.py` | `foresee` — [match character](../../docs/rules/character.md) and what it changes |
-| `markets.py` | `price` — every [BetKing selection](../../docs/rules/betting.md) with its chance and expected return, `pick_of` — the most likely one, `is_won` — settlement |
+| `markets.py` | `price` — every [BetKing selection](../../docs/rules/betting.md) with its chance and expected return, `pick_of` — the most likely one that no [analyst](../../docs/rules/betting.md#cards-and-corners-check) rejected, `is_won` — settlement |
 | `event_checks.py`, `character_checks.py` | Whether counts and tempo can be foreseen on past matches |
 | `verdict.py` | `choose` — one result, score and total goals |
 | `backtest.py` | Accuracy of team strength, parameter tuning, accuracy of the expected lineup |

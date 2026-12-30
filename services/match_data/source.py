@@ -21,6 +21,7 @@ WORKERS = 4
 ATTEMPTS = 4
 BUSY = 429
 BUSY_PAUSE = 10
+UNFINISHED = 'unfinished-refresh'
 
 
 class SourceError(RuntimeError):
@@ -29,6 +30,22 @@ class SourceError(RuntimeError):
 
 def cache_file(url):
     return CACHE / f'{hashlib.sha256(url.encode()).hexdigest()[:24]}.json'
+
+
+def unfinished_refresh():
+    """Return the teams whose refresh is running or broke off, None when there is nothing to repeat."""
+    file = CACHE / UNFINISHED
+    return file.read_text(encoding='utf-8').split() if file.is_file() else None
+
+
+def mark_unfinished(teams):
+    """Remember the teams whose refresh has not finished. Without teams drop the marker."""
+    file = CACHE / UNFINISHED
+    if teams:
+        CACHE.mkdir(exist_ok=True)
+        file.write_text(' '.join(teams), encoding='utf-8')
+    else:
+        file.unlink(missing_ok=True)
 
 
 def is_fresh(file, max_age, settled):

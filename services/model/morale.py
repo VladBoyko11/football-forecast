@@ -6,7 +6,8 @@ from urllib.parse import urlsplit
 import json
 import sys
 
-from services.match_data import store
+from services.context.news import saved_news
+from services.context.texts import stored_links, team_text
 from services.match_data.analysis import player_seasons, record
 from services.match_data.clubs import find_club
 from services.match_data.markdown import MISSING, now, number, table
@@ -145,7 +146,7 @@ def parse_day(value):
         return None
 
 
-def news_errors(index, item, updated, *, legacy=False):
+def news_errors(index, item, updated, *, legacy=False, known=()):
     title = f'story {index}'
     if not isinstance(item, dict):
         return [f'{title}: must be an object']
@@ -155,7 +156,7 @@ def news_errors(index, item, updated, *, legacy=False):
     errors = mark_errors(title, item['impact'])
     try:
         check_link = link_errors if legacy else morale_link_errors
-        errors += check_link(title, item['url'])
+        errors += check_link(title, item['url'], known=known)
     except ValueError:
         errors.append(f'{title}: invalid URL')
     day = parse_day(item['date'])
@@ -187,14 +188,14 @@ def archive_rank(item):
     return abs(item['impact']), item['outlets'], item['date']
 
 
-def select_archive(recent, saved, updated):
+def select_archive(recent, saved, updated, known=()):
     """Rank distinct saved events outside the recent window, excluding repeat coverage."""
     seen = {key for item in recent for key in event_keys(item)}
     candidates = []
     for item in saved:
         # Earlier reviews predate event names. Their headline is the only available identifier.
         item = {'event': item.get('title'), **item}
-        if news_errors('saved', item, updated):
+        if news_errors('saved', item, updated, known=known):
             continue
         if (updated - parse_day(item['date'])).days > RECENT_NEWS_DAYS:
             candidates.append(item)
@@ -238,17 +239,17 @@ def choice_errors(news, updated, archive=None):
     return errors
 
 
-def evidence_errors(data, updated):
+def evidence_errors(data, updated, known=()):
     if 'archive' not in data:
         return ['archive: a list is required for a new review']
     if not isinstance(data['archive'], list):
         return ['archive: must be a list']
     stories = data['news'] + data['archive']
-    errors = [error for index, item in enumerate(stories, 1) for error in news_errors(index, item, updated)]
+    errors = [error for index, item in enumerate(stories, 1) for error in news_errors(index, item, updated, known=known)]
     return errors or choice_errors(data['news'], updated, data['archive'])
 
 
-def entry_errors(name, entry, keys, needs_link, *, legacy=False):
+def entry_errors(name, entry, keys, needs_link, *, legacy=False, known=()):
     if not isinstance(entry, dict):
         return [f'{name}: must be an object']
     errors = [error for key in keys for error in mark_errors(name if key == 'mark' else f'{name}, {key}', entry.get(key))]
@@ -257,14 +258,14 @@ def entry_errors(name, entry, keys, needs_link, *, legacy=False):
     if entry.get('url') or needs_link:
         try:
             check_link = link_errors if legacy else morale_link_errors
-            errors += check_link(name, entry.get('url'))
+            errors += check_link(name, entry.get('url'), known=known)
         except ValueError:
             errors.append(f'{name}: invalid URL')
     return errors
 
 
-def problems(data, today=None, *, legacy=False):
-    """List everything wrong with the agent's file."""
+def problems(data, today=None, *, legacy=False, known=()):
+    """List everything wrong with the agent's file. Known links are already stored for the club."""
     if not isinstance(data, dict):
         return ['file must contain an object JSON']
     updated, today = parse_day(data.get('updated')), today or now().date()
@@ -277,10 +278,10 @@ def problems(data, today=None, *, legacy=False):
         return wrong
     errors = ['updated: date in the future'] if updated > today else []
     if legacy:
-        news = [error for index, item in enumerate(data['news'], 1) for error in news_errors(index, item, updated, legacy=True)]
+        news = [error for index, item in enumerate(data['news'], 1) for error in news_errors(index, item, updated, legacy=True, known=known)]
         news = news or choice_errors(data['news'], updated)
     else:
-        news = evidence_errors(data, updated)
+        news = evidence_errors(data, updated, known)
         if not news:
             archive = data['archive']
             if len(archive) > ARCHIVE_COUNT or archive != sorted(archive, key=archive_rank, reverse=True):
@@ -290,9 +291,9 @@ def problems(data, today=None, *, legacy=False):
     for name, entry in data['players'].items():
         criteria = ('news',) if legacy else AGENT_PLAYER
         has_opinion = isinstance(entry, dict) and any(entry.get(key) not in (0, None) for key in criteria)
-        errors += entry_errors(name, entry, AGENT_PLAYER, needs_link=has_opinion and name not in in_news and not news, legacy=legacy)
+        errors += entry_errors(name, entry, AGENT_PLAYER, needs_link=has_opinion and name not in in_news and not news, legacy=legacy, known=known)
     for key in AGENT_TEAM:
-        errors += entry_errors(key, data['team'].get(key), ('mark',), needs_link=True, legacy=legacy)
+        errors += entry_errors(key, data['team'].get(key), ('mark',), needs_link=True, legacy=legacy, known=known)
     conclusion = data.get('conclusion')
     if not conclusion or (not legacy and (not isinstance(conclusion, str) or not conclusion.strip())):
         errors.append('conclusion: missing conclusion')
@@ -301,7 +302,7 @@ def problems(data, today=None, *, legacy=False):
 
 def checked(club, data, *, legacy=False):
     """Return a valid assessment or list what to fix."""
-    found = problems(data, legacy=legacy)
+    found = problems(data, legacy=legacy, known=stored_links(club))
     if found:
         raise MoraleError(f'{club.name}: correct the morale assessment:\n- ' + '\n- '.join(found))
     return data
@@ -309,7 +310,7 @@ def checked(club, data, *, legacy=False):
 
 def load(club):
     """Return the stored assessment, None when the team was not assessed yet."""
-    data = store.team_text(club.id, 'morale')
+    data = team_text(club, 'morale')
     return None if data is None else checked(club, data, legacy=True)
 
 
@@ -372,10 +373,10 @@ def check_players(club, data):
 
 def ranked_archive(club, data):
     updated = parse_day(data['updated'])
-    saved = store.saved_news(club.id, updated - timedelta(days=NEWS_DAYS), updated, updated)
-    known_events = {}
+    saved = saved_news(club, updated - timedelta(days=NEWS_DAYS), updated)
+    known, known_events = {item['url'] for item in saved}, {}
     for item in saved:
-        if item.get('event') and not news_errors('saved', item, updated):
+        if item.get('event') and not news_errors('saved', item, updated, known=known):
             for key in event_keys(item):
                 if key[0] != 'event':
                     known_events.setdefault(key, item['event'])
@@ -385,7 +386,7 @@ def ranked_archive(club, data):
             event = known_events.get(key)
             if event and ('event', ' '.join(event.casefold().split())) not in keys:
                 raise MoraleError(f'{item["title"]}: use the saved event name {event}')
-    archive = select_archive(data['news'], saved, updated)
+    archive = select_archive(data['news'], saved, updated, known)
     mentioned = {name for item in archive for name in item['about']} - {TEAM}
     if mentioned:
         known = {signal.name for signal in key_players(club, mentioned)}
@@ -406,7 +407,7 @@ def main(arguments):
         if not updated or updated.isoformat() != data['updated'] or updated > now().date() or not isinstance(data.get('news'), list):
             raise MoraleError('Supply a review date and a list of recent stories')
         data['archive'] = []
-        errors = evidence_errors(data, updated)
+        errors = evidence_errors(data, updated, stored_links(club))
         if errors:
             raise MoraleError('\n'.join(errors))
         data['archive'] = ranked_archive(club, data)

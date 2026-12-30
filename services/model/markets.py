@@ -22,6 +22,7 @@ COUNT_MARKETS = {
     'total_shots': ('shots', 'total'), 'total_shots_on_target': ('shots_on_target', 'total'),
 }
 MORE_MARKETS = {'corners_1x2': 'corners_taken', 'cards_1x2': 'card_points'}
+ANALYSTS = {'card_points': 'cards', 'corners_taken': 'corners'}
 TRUST = {
     '1x2': 0.3, 'double_chance': 0.3, 'btts': 0.25, 'total_goals': 0.25, 'home_goals': 0.3, 'away_goals': 0.3,
     'total_corners': 0.2, 'home_corners': 0.4, 'away_corners': 0.4, 'corners_1x2': 0.4,
@@ -164,9 +165,24 @@ def agrees(item, score):
     return item.market not in GOAL_MARKETS or is_won(item.market, item.selection, item.line, score, {})
 
 
-def pick_of(ranked, score):
-    """Name the most likely eligible selection that wins at the forecast score, or the most likely one if none does."""
-    eligible = [item for item in ranked if item.is_eligible]
+def analyst_of(market):
+    """Name who checks the market before the bet: cards, corners, or None for every other market."""
+    metric = COUNT_MARKETS[market][0] if market in COUNT_MARKETS else MORE_MARKETS.get(market)
+    return ANALYSTS.get(metric)
+
+
+def rejection_of(item, rejected):
+    """Return the analyst's rejection of the selection, or None. A rejection without a line holds every line."""
+    return next((one for one in rejected if (one['market'], one['selection']) == (item.market, item.selection)
+                 and one['line'] in (None, item.line)), None)
+
+
+def pick_of(ranked, score, rejected=()):
+    """Name the most likely eligible selection that wins at the forecast score, or the most likely one if none does.
+
+    A selection rejected by an analyst is passed over. Its chance and price stay as they are.
+    """
+    eligible = [item for item in ranked if item.is_eligible and rejection_of(item, rejected) is None]
     return next((item for item in eligible if agrees(item, score)), eligible[0] if eligible else None)
 
 

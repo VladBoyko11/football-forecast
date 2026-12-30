@@ -5,15 +5,18 @@ import json
 from unittest import TestCase, main, mock
 import gzip
 
+from services.context.news import save_news
+from services.context.texts import save_text
 from services.match_data import robots
 from services.match_data.clubs import find_club
 from services.match_data.lines import DEFENCE, HOLDING, centre_backs, formation_rows, line_players, line_uses
 from services.match_data.squads import Lineup
-from services.model import morale
+from services.model import coach, morale
 from services.teams import europe, morale as page
-from services.teams.__main__ import check
+from services.teams.__main__ import broken_references, check
 from services.teams.structure import TEMPLATES, page_problems, sections
 from services.test_match_data import REGULARS, lineup, raw_match
+from services.test_readers import SmallCache
 
 TODAY = date(2026, 12, 27)
 
@@ -100,7 +103,7 @@ class Review(TestCase):
         data = review(news=[news(index) for index in range(10)])
         del data['archive']
         club = find_club('hull-city')
-        with mock.patch.object(morale.store, 'team_text', return_value=data):
+        with mock.patch.object(morale, 'team_text', return_value=data):
             self.assertEqual(morale.load(club), data)
         with self.assertRaisesRegex(morale.MoraleError, 'archive'):
             check(club, 'morale', data)
@@ -111,9 +114,8 @@ class Review(TestCase):
         for item in data['news']:
             del item['event']
         data['news'][0]['url'] = 'https://en.wikipedia.org/wiki/Football'
-        data['news'][0]['date'] = TODAY.strftime('%Y%m%d')
         data['players']['another'] = {'news': 0, 'health': -1, 'why': 'Reason'}
-        with mock.patch.object(morale.store, 'team_text', return_value=data):
+        with mock.patch.object(morale, 'team_text', return_value=data):
             self.assertEqual(morale.load(find_club('hull-city')), data)
         data['news'][0]['url'] = 'https://www.bbc.co.uk/football'
         self.assertTrue(morale.problems(data, TODAY, legacy=True))
@@ -133,7 +135,7 @@ class Review(TestCase):
         del legacy['event']
         selected = morale.select_archive(review()['news'], [older, legacy], TODAY)
         self.assertEqual(selected, [{**legacy, 'event': legacy['title']}])
-        with mock.patch.object(morale.store, 'saved_news', return_value=[news(91, event='Known event', url='https://skysports.com/0/#news')]):
+        with mock.patch.object(morale, 'saved_news', return_value=[news(91, event='Known event', url='https://skysports.com/0/#news')]):
             with self.assertRaisesRegex(morale.MoraleError, 'saved event name'):
                 morale.ranked_archive(find_club('hull-city'), review())
 
@@ -180,10 +182,10 @@ class Review(TestCase):
             self.assertIn(reason, '\n'.join(morale.problems(review(archive=[item]), TODAY)))
         self.assertIn('ranked', '\n'.join(morale.problems(review(archive=[news(91), news(100, impact=-2)]), TODAY)))
 
-    def test_selection_uses_database_and_lists_players_after_research(self):
+    def test_selection_uses_saved_news_and_lists_players_after_research(self):
         club = find_club('hull-city')
         saved = [news(91, about=['departed']), news(92, about=['new'])]
-        with TemporaryDirectory() as folder, mock.patch.object(morale.store, 'saved_news', return_value=saved), \
+        with TemporaryDirectory() as folder, mock.patch.object(morale, 'saved_news', return_value=saved), \
                 mock.patch.object(morale, 'key_players', return_value=[signal(), signal(name='new')]) as players, \
                 mock.patch.object(morale, 'results_signal', return_value=(1.5, 1.5, 0)), mock.patch('builtins.print'):
             path = Path(folder) / 'draft.json'
@@ -244,10 +246,42 @@ class Review(TestCase):
             self.assertIn(expected, found)
 
     def test_wrong_file_stops_before_anything_is_written(self):
-        with mock.patch.object(morale.store, 'team_text', side_effect=[review(news=[]), None]):
+        with mock.patch.object(morale, 'team_text', side_effect=[review(news=[]), None]):
             with self.assertRaisesRegex(morale.MoraleError, 'stories 0'):
                 morale.load(find_club('hull-city'))
             self.assertIsNone(morale.load(find_club('hull-city')))
+
+
+class SiteThatStartedToRefuse(SmallCache):
+    """Ipswich Town's site refuses robots, but texts and news stored before that cite it."""
+    CLUB, URL = find_club('ipswich-town'), 'https://www.itfc.co.uk/news/2026/december/26/town-0-brentford-0/'
+
+    def cited(self):
+        data = review()
+        data['news'][0]['url'] = self.URL
+        return data
+
+    def test_stored_texts_and_news_stay_valid_when_read(self):
+        spell = {'club': 'Ipswich Town', 'team_id': self.CLUB.id, 'from': '2025-07-01', 'to': None, 'role': 'head coach', 'formation': '4-3-3', 'summary': 'x', 'url': self.URL}
+        described = dict(updated=TODAY.isoformat(), coach='A Coach', coach_id='77', career=[spell], style=[{'text': 'x', 'url': self.URL}], conclusion='x')
+        save_text(self.CLUB, 'morale', self.cited())
+        save_text(self.CLUB, 'coach', described)
+        self.assertEqual(morale.load(self.CLUB), self.cited())
+        self.assertEqual(coach.load(self.CLUB), described)
+
+    def test_saved_story_can_still_enter_the_archive(self):
+        save_news(self.CLUB, [news(100, url=self.URL)])
+        self.assertEqual([item['url'] for item in morale.ranked_archive(self.CLUB, review())], [self.URL])
+
+    def test_draft_may_repeat_a_stored_link_but_not_add_one(self):
+        profile = f'# Ipswich Town\n\n[Draw]({self.URL})'
+        with self.assertRaisesRegex(morale.MoraleError, 'story 1: site blocks'):
+            check(self.CLUB, 'morale', self.cited())
+        self.assertEqual(broken_references(self.CLUB, 'profile', profile), [f'site refuses robots — {self.URL}'])
+        save_news(self.CLUB, [news(100, url=self.URL)])
+        self.assertEqual(morale.checked(self.CLUB, self.cited()), self.cited())
+        self.assertEqual(broken_references(self.CLUB, 'profile', profile), [])
+        self.assertTrue(broken_references(find_club('hull-city'), 'profile', profile))
 
 
 class Page(TestCase):
@@ -308,7 +342,7 @@ class Robots(TestCase):
         for closed in ('https://sports.yahoo.com/a', 'https://www.nytimes.com/athletic/1', 'https://www.transfermarkt.de/a',
                        'https://www.ccfc.co.uk/news/', 'https://www.avfc.co.uk/news/', 'https://www.safc.com/news',
                        'https://www.afcb.co.uk/news', 'https://www.evertonfc.com/news', 'https://www.fulhamfc.com/news',
-                       'https://www.wearehullcity.co.uk/news'):
+                       'https://www.wearehullcity.co.uk/news', 'https://www.itfc.co.uk/news'):
             self.assertTrue(robots.is_listed_as_blocked(closed), closed)
         self.assertFalse(robots.is_listed_as_blocked('https://www.notespn.com/a'))
 

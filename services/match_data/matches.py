@@ -1,18 +1,18 @@
-"""Matches, tables and team statistics in one shape for every competition, read from the local database.
+"""Matches, tables and team statistics in one shape for every competition, read from saved responses.
 
-Only fetch_raw_matches and fetch_matches go online, for the database refresh.
+Only fetch_raw_matches goes online, for the refresh and the search of a club.
 """
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from zoneinfo import ZoneInfo
-import json
 
-from services.match_data.clubs import club_name
-from services.match_data import store
-from services.match_data.source import HOUR, PREMIER_LEAGUE, fetch
+from services.match_data.clubs import CLUBS, club_name
+from services.match_data.memory import remembered
+from services.match_data.snapshots import (
+    LEAGUE, all_pages, cached, match_resources, saved, schedule_url, standings_url, totals_url)
+from services.match_data.source import HOUR, fetch
 
-LEAGUE = '8'
 CURRENT_SEASON = 2026
 PAST_SEASONS = (2021, 2022, 2023, 2024, 2025)
 SEASONS = PAST_SEASONS + (CURRENT_SEASON,)
@@ -35,6 +35,9 @@ COMPETITIONS = {
 }
 UEFA_COMPETITIONS = frozenset(title for name, title in COMPETITIONS.items() if name.startswith('UEFA ') and not name.endswith('Qualifying'))
 WARM_UP_MARKS = ('friendl', 'summer series')
+STANDING_PARTS = ('overall', 'home', 'away')
+STANDING_FIELDS = {'position': 'position', 'played': 'played', 'won': 'won', 'drawn': 'drawn', 'lost': 'lost',
+                   'goals_for': 'goalsFor', 'goals_against': 'goalsAgainst', 'points': 'points'}
 
 
 @dataclass(frozen=True)
@@ -134,35 +137,38 @@ def match_settled(match):
 
 
 def fetch_raw_matches(query, season, *, max_age=HOUR):
-    found, cursor = [], ''
-    while True:
-        page = fetch(f'{PREMIER_LEAGUE}/v2/matches?{query}&season={season}&_limit=100{cursor}',
-                     max_age=max_age, settled=season_settled(season))
-        found += page['data']
-        following = page['pagination'].get('_next')
-        if not following:
-            return found
-        cursor = f'&_next={following}'
+    """Download a schedule of a team or a competition."""
+    return all_pages(schedule_url(query, season), lambda url: fetch(url, max_age=max_age, settled=season_settled(season)))
 
 
-def fetch_matches(query, season):
-    return sorted((parse_match(raw) for raw in fetch_raw_matches(query, season)), key=lambda match: match.kickoff)
+def schedule(query, season):
+    """Return a saved schedule in the order of kickoffs."""
+    return in_order(parse_match(raw) for raw in all_pages(schedule_url(query, season), saved))
 
 
-def stored_match(row):
-    """Build a match from a database row."""
-    fields = {key: row[key] for key in Match.__dataclass_fields__}
-    fields['kickoff'] = datetime.fromisoformat(fields['kickoff'])
-    for name in ('is_league', 'is_friendly', 'finished', 'is_neutral'):
-        fields[name] = bool(fields[name])
-    return Match(**fields)
+def in_order(matches):
+    return sorted(matches, key=lambda match: (match.kickoff, match.id))
 
 
-@store.remembered
+def is_downloaded(team_id, season):
+    """Tell whether to read the schedule of a team. A current club must have one, others only when a coach worked there."""
+    is_covered = season in SEASONS and any(club.id == team_id for club in CLUBS)
+    return is_covered or cached(schedule_url(f'team={team_id}', season)) is not None
+
+
+@remembered
 def team_matches(team_id, season):
-    """Return official matches of the team in every competition, friendlies excluded."""
-    return [stored_match(row) for row in store.rows(
-        'SELECT * FROM matches WHERE season=? AND ? IN (home_id,away_id) AND NOT is_friendly ORDER BY kickoff', (season, team_id))]
+    """Return official matches of the team in every competition, friendlies excluded.
+
+    The league schedule wins for its own matches: the saved schedule of a club can be older.
+    """
+    if not is_downloaded(team_id, season):
+        return []
+    league = league_matches(season)
+    grounds = home_grounds(league)
+    found = {match.id: match.at_neutral(is_neutral(match, grounds)) for match in schedule(f'team={team_id}', season) if not match.is_friendly}
+    found.update((match.id, match) for match in league if team_id in (match.home_id, match.away_id))
+    return in_order(found.values())
 
 
 def home_grounds(matches):
@@ -185,12 +191,10 @@ def is_neutral(match, grounds):
     return bool(match.ground) and match.home_id in grounds and match.ground not in grounds[match.home_id]
 
 
-@store.remembered
+@remembered
 def league_matches(season):
-    """Return the Premier League season. Seasons before the covered ones are stored only in part."""
-    if season not in SEASONS:
-        return []
-    return [stored_match(row) for row in store.rows('SELECT * FROM matches WHERE season=? AND is_league ORDER BY kickoff', (season,))]
+    """Return the Premier League season. Seasons before the covered ones are known only from the careers of coaches."""
+    return schedule(f'competition={LEAGUE}', season) if season in SEASONS else []
 
 
 def upcoming(matches):
@@ -199,33 +203,49 @@ def upcoming(matches):
     return [match for match in matches if not match.finished and match.kickoff > now]
 
 
+@remembered
+def standings(season):
+    """Return {team id: {'overall', 'home', 'away'} rows} of the league table."""
+    return {entry['team']['id']: {part: {name: entry[part][key] for name, key in STANDING_FIELDS.items()} for part in STANDING_PARTS}
+            for entry in saved(standings_url(season))['tables'][0]['entries']}
+
+
 def standing(team_id, season):
-    """Return {'overall', 'home', 'away'} rows of the league table, None outside the league."""
-    found = store.rows('SELECT * FROM standings WHERE team_id=? AND season=?', (team_id, season))
-    return {row['part']: dict(row) for row in found} or None
+    """Return the rows of the team in the league table, None outside the league."""
+    return standings(season).get(team_id)
 
 
 def league_history():
     """Return league matches of every covered season, the oldest first."""
-    return sorted((match for season in SEASONS for match in league_matches(season)), key=lambda match: match.kickoff)
+    return in_order(match for season in SEASONS for match in league_matches(season))
 
 
 def season_stats(team_id, season):
     """Return season totals of the team, empty when the source has none."""
-    found = store.rows('SELECT stats FROM season_stats WHERE team_id=? AND season=?', (team_id, season))
-    return json.loads(found[0]['stats']) if found else {}
+    found = cached(totals_url(team_id, season))
+    return found['stats'] if found else {}
 
 
-@store.remembered
-def stored_stats(match_ids):
-    return {(row['match_id'], row['team_id']): json.loads(row['stats'])
-            for row in store.rows_for('SELECT * FROM match_stats WHERE match_id IN ({keys})', match_ids)}
+@remembered
+def match_stats(match_id):
+    """Return {team id: statistics} of a match. A team without data is left out."""
+    return {str(row['teamId']): row['stats'] for row in cached(match_resources(match_id)[0]) or []}
 
 
 def all_match_stats(matches):
-    """Return {match id: {'home': statistics, 'away': statistics}}. A side without data is left out."""
-    known, found = stored_stats(tuple(match.id for match in matches)), {}
+    """Return {match id: {'home': statistics, 'away': statistics}}. A side without data is left out, never zero."""
+    found = {}
     for match in matches:
-        sides = (('home', match.home_id), ('away', match.away_id))
-        found[match.id] = {side: known[match.id, team] for side, team in sides if (match.id, team) in known}
+        known = match_stats(match.id)
+        found[match.id] = {side: known[team] for side, team in (('home', match.home_id), ('away', match.away_id)) if team in known}
     return found
+
+
+def referee_in(officials):
+    """Return the referee named in a response about match officials, None before the appointment."""
+    return next((row['official']['name'] for row in (officials or {}).get('matchOfficials', []) if row['type'] == 'Referee'), None)
+
+
+@remembered
+def referee(match_id):
+    return referee_in(cached(match_resources(match_id)[3]))

@@ -16,7 +16,7 @@ What drove the numbers:
 
 - **Team strength.** On goals and xG in Premier League matches, United are stronger at home: 1.87 expected goals against 1.48. At home they create [2.27 xG per match](team:manchester-united/form#summary), and their league position is worse than their play: in the Premier League [1.31 goals from 1.88 xG](team:manchester-united/seasons#premier-league-style-of-play).
 - **Lineup.** United's expected lineup creates slightly more than usual, which added 0.03 of a goal. Forest create the same as always.
-- **Formations.** [4-2-3-1 against 3-4-2-1](tactics:formations#formation-matchups) gives the home side +0.03 of a goal, which is next to nothing.
+- **Formations.** [4-2-3-1 against 3-4-2-1](../docs/tactics/formations.md#formation-matchups) gives the home side +0.03 of a goal, which is next to nothing.
 
 What explains the result but does not change the numbers:
 
@@ -24,7 +24,7 @@ What explains the result but does not change the numbers:
 - **Form.** Forest have the better results: [2-3-0 in their last five](team:nottingham-forest/form#summary) against [1-1-3](team:manchester-united/form#summary). But away they have won one match in eight, and none of the last five.
 - **Ratings.** United's edge is only in midfield: [their midfield is third in the Premier League](team:manchester-united/ratings#strength-by-position) against [sixteenth](team:nottingham-forest/ratings#strength-by-position), and Fernandes's 7.5 is the highest rating on the pitch. United's defence ranks seventeenth and their goalkeepers last.
 - **Defensive line.** United's expected back four [have started together once](team:manchester-united/lineups#defensive-line). Forest's back three [five times](team:nottingham-forest/lineups#defensive-line), conceding 1.00 per match, but with no wins.
-- **Style.** United's [possession control](tactics:possession) against Forest's [counter-attack](tactics:counter-attack) and [direct play](tactics:direct-play). The [style pairings](tactics:styles#style-matchups) differ within the range of chance.
+- **Style.** United's [possession control](../docs/tactics/possession.md) against Forest's [counter-attack](../docs/tactics/counter-attack.md) and [direct play](../docs/tactics/direct-play.md). The [style pairings](../docs/tactics/styles.md#style-matchups) differ within the range of chance.
 - **Coaches.** Pochettino against Forest is [2-0-1](team:manchester-united/coach#against-premier-league-clubs), Glasner against United [2-1-2, 8:4](team:nottingham-forest/coach#against-premier-league-clubs), and they have not yet faced each other. Both have been at their clubs for less than half a year, so past seasons do not describe their football.
 - **Morale.** Forest's is better: [5.0](team:nottingham-forest/morale#team-assessment) against [2.2 out of 10](team:manchester-united/morale#team-assessment).
 - **European competitions.** United [are in the Champions League](team:manchester-united/europe#results-by-season), 2-2-2; Forest [are not this season](team:nottingham-forest/europe#results-by-season). There is no freshness edge: both teams had 7 days' rest and play their next match in three.

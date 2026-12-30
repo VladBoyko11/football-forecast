@@ -5,7 +5,7 @@ from datetime import date
 from statistics import mean, pstdev
 import sys
 
-from services.match_data import store
+from services.context.texts import stored_links, team_text
 from services.match_data.analysis import record
 from services.match_data.clubs import club_name, find_club
 from services.match_data.coaches import current_coach, find_teams, league_jobs, spell_matches
@@ -66,7 +66,7 @@ def parse_day(value):
         return None
 
 
-def spell_errors(index, item, today):
+def spell_errors(index, item, today, known=()):
     title = f'spell {index}'
     if not isinstance(item, dict):
         return [f'{title}: must be an object']
@@ -74,7 +74,7 @@ def spell_errors(index, item, today):
     if missing:
         return [f'{title}: missing fields {", ".join(missing)}']
     start, end = parse_day(item['from']), parse_day(item['to']) if item.get('to') else None
-    errors = link_errors(title, item['url'])
+    errors = link_errors(title, item['url'], known=known)
     if start is None or item.get('to') and end is None:
         errors.append(f'{title}: dates must be YYYY-MM-DD')
     elif end and end < start:
@@ -86,8 +86,8 @@ def spell_errors(index, item, today):
     return errors
 
 
-def problems(data, today=None, team_id=None):
-    """List everything wrong with the agent's file."""
+def problems(data, today=None, team_id=None, known=()):
+    """List everything wrong with the agent's file. Known links are already stored for the club."""
     if not isinstance(data, dict):
         return ['file must contain an object JSON']
     errors, updated, today = [], parse_day(data.get('updated')), today or now().date()
@@ -102,7 +102,7 @@ def problems(data, today=None, team_id=None):
     career = data.get('career')
     if not isinstance(career, list) or not career:
         return errors + ['career: must be a nonempty list']
-    found = [error for index, item in enumerate(career, 1) for error in spell_errors(index, item, today)]
+    found = [error for index, item in enumerate(career, 1) for error in spell_errors(index, item, today, known)]
     if not found:
         starts = [item['from'] for item in career]
         if starts != sorted(starts):
@@ -118,14 +118,14 @@ def problems(data, today=None, team_id=None):
         found.append('style: must be a nonempty list')
     else:
         found += [error for index, item in enumerate(style, 1) for error in (
-            link_errors(f'style {index}', item.get('url')) if isinstance(item, dict) and item.get('text')
+            link_errors(f'style {index}', item.get('url'), known=known) if isinstance(item, dict) and item.get('text')
             else [f'style {index}: requires text and url'])]
     return errors + found + ([] if data.get('conclusion') else ['conclusion: missing conclusion'])
 
 
 def checked(club, data):
     """Return a valid description of the club's coach or list what to fix."""
-    found = problems(data, team_id=club.id)
+    found = problems(data, team_id=club.id, known=stored_links(club))
     if found:
         raise CoachError(f'{club.name}: correct the coach description:\n- ' + '\n- '.join(found))
     return data
@@ -133,7 +133,7 @@ def checked(club, data):
 
 def load(club):
     """Return the stored description, None when the coach was not described yet."""
-    data = store.team_text(club.id, 'coach')
+    data = team_text(club, 'coach')
     return None if data is None else checked(club, data)
 
 

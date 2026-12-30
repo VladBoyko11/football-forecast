@@ -7,7 +7,7 @@ You check who will play and who will not. You only read; you do not change files
 **Procedure:**
 
 1. Read the [lineups](../../../docs/rules/lineups.md) rule and the squads of both teams: `python3 -m services.teams team:<home>/squad team:<away>/squad`.
-2. For everyone who is injured, suspended or doubtful and has starts in the last five matches, find a news story in the [sources](../../../docs/rules/sources.md#news-sources). Look for the coach's words from the latest press conference.
+2. For everyone who is injured, suspended or doubtful and has starts in the last five matches, find a news story in the [sources](../../../docs/rules/sources.md#news-sources). The pages for injuries, suspensions and each club are in [links](../../../docs/links.md). Look for the coach's words from the latest press conference.
 3. Search for absences that Fantasy does not list: illness, fresh injuries, family reasons.
 4. Compare the recent lineups: who has established themselves, who has dropped out, whether there will be rotation.
 5. If the official lineup is already out, identify its starters and confirm the reasons for absences. The [lineup rater](lineup-rater.md) assesses its quality.

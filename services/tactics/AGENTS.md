@@ -1,7 +1,6 @@
 # tactics
 
-`python3 -m services.tactics` lists what there is, `python3 -m services.tactics low-block 4-2-3-1` prints descriptions, `python3 -m services.tactics formations styles` prints the comparisons.
+`python3 -m services.tactics` calculates the comparisons from saved matches and writes [formations.md](../../docs/tactics/formations.md) and [styles.md](../../docs/tactics/styles.md) with their date. Run it about every five rounds, after a refresh.
 
-- The comparisons are calculated from the stored matches on every request, so there is nothing to refresh.
-- The descriptions are written by the agent and stored in the [database](../database/AGENTS.md). To add or correct one: `python3 -m services.tactics --save <draft>.json` with the fields `slug`, `kind` (`formation` or `style`), `title`, `recognised_by`, `summary`, `strengths`, `weaknesses`, `matchups`, `advice`. It updates `data/context.json`.
+- The descriptions of formations and styles next to these files are written by hand. How to use both together is in the [guide](../../docs/tactics/README.md#who-has-the-advantage).
 - The thresholds for the tables, meaning how many matches are enough, are constants at the top of `__main__.py`.

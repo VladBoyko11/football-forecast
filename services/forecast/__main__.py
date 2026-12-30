@@ -1,23 +1,18 @@
 """Generate a live pre-match report or display a saved report without network access."""
 from argparse import ArgumentParser
-from contextlib import closing
-import json
 from pathlib import Path
-import sqlite3
 
-from services.database import DEFAULT_DB, connect
-from services.forecast.local import replay, run
-from services.database.texts import export
-from services.match_data import store
+from services.context.runs import load_run, run_file
+from services.forecast.local import run
+from services.forecast.notes import read_json
 from services.match_data.clubs import find_club
-from services.match_data.source import SourceError
+from services.match_data.source import ROOT, SourceError
 
 
 def main(args=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('home', nargs='?', help='Home club slug')
     parser.add_argument('away', nargs='?', help='Away club slug')
-    parser.add_argument('--db', default=DEFAULT_DB, type=Path)
     parser.add_argument('--fixture-id', help='Only forecast this exact match')
     parser.add_argument('--lineup-key', help='Require the same selections as the tempo report after refresh')
     parser.add_argument('--replay', type=int, metavar='ID', help='Display a frozen forecast run')
@@ -25,34 +20,26 @@ def main(args=None):
                         help='Confirmed absence by Fantasy name, repeat as needed')
     parser.add_argument('--line', type=Path, help='Prices saved by read_line.js from a BetKing match page')
     parser.add_argument('--character', type=Path, help='Match character written by match-analyst')
+    parser.add_argument('--cards', type=Path, help='Note written by card-analyst')
+    parser.add_argument('--corners', type=Path, help='Note written by corner-analyst')
     parser.add_argument('--detail', action='store_true', help='Append the full club comparison')
     options = parser.parse_args(args)
-    if options.replay is not None:
-        if any((options.home, options.away, options.fixture_id, options.line, options.character,
-                options.without, options.detail, options.lineup_key)):
-            parser.error('Only --db may accompany --replay')
-        if not options.db.is_file():
-            parser.error('Forecast database not found')
-    elif not options.home or not options.away:
+    others = {name: value for name, value in vars(options).items() if name != 'replay'}
+    if options.replay is not None and any(others.values()):
+        parser.error('Use --replay ID alone')
+    if options.replay is None and not (options.home and options.away):
         parser.error('Specify both home and away clubs, or --replay ID')
-    store.use(options.db)
     try:
-        with closing(connect(options.db)) as db:
-            run_id = options.replay
-            if run_id is not None:
-                text = replay(db, run_id)
-            else:
-                clubs = find_club(options.home), find_club(options.away)
-                line, note = (json.loads(path.read_text(encoding='utf-8')) if path else None
-                              for path in (options.line, options.character))
-                run_id, text = run(db, clubs, without=options.without, line=line, note=note,
-                                   detail=options.detail, fixture_id=options.fixture_id, expected_key=options.lineup_key)
-                if options.db == DEFAULT_DB:
-                    export(db)
-            print(f'{text}\n\nSaved forecast run {run_id}.')
+        if options.replay is not None:
+            return print(load_run(options.replay)['report'])
+        clubs = find_club(options.home), find_club(options.away)
+        run_id, text = run(clubs, without=options.without, line=read_json(options.line), note=read_json(options.character),
+                           cards=read_json(options.cards), corners=read_json(options.corners), detail=options.detail,
+                           fixture_id=options.fixture_id, expected_key=options.lineup_key)
+        print(f'{text}\n\nSaved forecast run {run_id}: {run_file(run_id).relative_to(ROOT)}')
     except SourceError as error:
         raise SystemExit(f'Source unavailable, no forecast: {error}') from error
-    except (ValueError, OSError, sqlite3.Error) as error:
+    except (ValueError, OSError) as error:
         raise SystemExit(str(error)) from error
 
 

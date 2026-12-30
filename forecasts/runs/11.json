@@ -1,0 +1,968 @@
+{
+ "id": 11,
+ "match_id": "2645372",
+ "observed_at": "2026-12-29T22:31:22+00:00",
+ "kickoff": "2026-12-30T19:30:00+00:00",
+ "evidence": {
+  "fixture": "2645372",
+  "observed_at": "2026-12-29T22:31:22+00:00",
+  "referee": "Stuart Attwell",
+  "base_means": [
+   1.989805039864739,
+   1.1681081133343272
+  ],
+  "means": [
+   2.017896032559257,
+   1.184598832686567
+  ],
+  "steps": [
+   [
+    "Team strength, home and away",
+    [
+     1.8717621108164362,
+     1.1920119242127927
+    ],
+    "goals and xG in Premier League matches since 2021/22, recent matches carry more weight"
+   ],
+   [
+    "Lineups",
+    [
+     1.9630506298736001,
+     1.194862523325466
+    ],
+    "Manchester United: expected lineup creates 0.24 xG+xA more than usual; Sunderland: expected lineup creates as much as usual"
+   ],
+   [
+    "Formations",
+    [
+     1.989805039864739,
+     1.1681081133343272
+    ],
+    "4-2-3-1 vs 5-3-2: games with this pairing — 12, goal difference +0.05 for the home team"
+   ]
+  ],
+  "verdict": {
+   "result": "home",
+   "home_goals": 2,
+   "away_goals": 1,
+   "confidence": "medium"
+  },
+  "analyst": {
+   "fixture_id": "2645372",
+   "observed_at": "2026-12-29T22:30:52+00:00",
+   "tempo": "open",
+   "confidence": "low",
+   "deep_side": "away",
+   "summary": "United should have the ball and set the tempo, Sunderland should wait with five at the back and break or go long to Isidor. Open here means pressure on one goal, not end-to-end play. United average 21 shots at home in the league, and four of eight home games were open. Sunderland had 37% of the ball or less in their last four away league games and allowed 18 to 27 shots in each. Confidence is low because recent signs are calmer: none of Sunderland's three league games with three centre-backs was open, and United's 2:0 over Forest had an average tempo and a very quiet first half. Sunderland sitting deep is surer than the tempo.",
+   "alternate": "A goalless first hour would suit Sunderland and pull the game towards balanced, as in United's quiet first half against Forest. An early United goal could also slow it: Pochettino said his side went a little deeper once ahead of Forest. A Sunderland goal first, most likely from a set piece or a Danso long throw, would bring a siege and more space for their breaks. If Mount misses out, United lose a player who moves inside from the left. If Sunderland start with four at the back or Le Fée returns, they may keep the ball longer.",
+   "sources": [
+    "https://www.manutd.com/en/news/pochettino-says-playing-for-united-is-a-privilege-dec-2026",
+    "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026",
+    "https://www.skysports.com/football/everton-vs-sunderland/report/559607",
+    "https://www.skysports.com/football/news/13626810/man-utd-2-0-nottingham-forest-marcus-rashford-comes-to-mauricio-pochettinos-aid-as-united-move-out-of-relegation-zone",
+    "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/preview/man-utd-vs-sunderland-prediction-team-news-lineups_611977.html",
+    "https://www.premierleague.com/en/match/2645362",
+    "https://www.premierleague.com/en/match/2645358",
+    "https://www.premierleague.com/en/match/2645354",
+    "https://www.premierleague.com/en/match/2645344",
+    "https://www.premierleague.com/en/match/2645332",
+    "https://www.premierleague.com/en/match/2645321",
+    "https://www.premierleague.com/en/match/2645296"
+   ]
+  },
+  "counts": {
+   "cards": {
+    "fixture_id": "2645372",
+    "observed_at": "2026-12-29T22:26:44+00:00",
+    "confidence": "medium",
+    "summary": "About 4.9 card points expected against a league norm of 4.6: United 2.2, Sunderland 2.8. Stuart Attwell is confirmed as referee. His 10 league matches this season average 5.30 card points against 4.65 for the league, but over 83 matches since 2021/22 the gap is small, 4.70 against 4.46. Season totals of both teams are just above the league: 4.71 in United's 17 matches, 4.88 in Sunderland's 17. The strongest recent number is Sunderland's: 7 of their last 10 matches passed 4.5, but only 4 of United's last 10 did. United's opponents have been calm lately, 1.60 card points in the last 10, so Sunderland's 2.8 looks more likely too high than too low.",
+    "risks": "Lineups are not official. Nilson Angulo, Sunderland's most booked player with 5 yellows, is suspended, and his likely replacements Isidor, Tutierov and Fofana have none, which points to fewer Sunderland cards. The other way: Fernandes, booked for dissent at Newcastle, and Hume are one booking from a ban, Maguire has 6 yellows, and both teams are near the relegation places. By venue the teams disagree: 4.75 in 8 United home matches, 4.33 in 9 Sunderland away matches. Attwell's matches this season ranged from 1 to 9 card points. A red card counts two and can turn any line: Sunderland had one in 4 of 17 matches. A change of referee would need a new check.",
+    "rejected": [],
+    "sources": [
+     "https://www.premierleague.com/en/match/2645372",
+     "https://www.premierleague.com/en/news/4425344",
+     "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-utd-vs-sunderland-injury-suspension-list-predicted-xis_612030.html",
+     "https://www.sportsmole.co.uk/football/man-utd/news/sunderland-suspension-hands-man-utd-early-boost_611841.html",
+     "https://www.skysports.com/football/news/13620070/bruno-fernandes-mauricio-pochettino-tells-man-utd-captain-to-improve-his-manners-with-referees"
+    ]
+   },
+   "corners": {
+    "fixture_id": "2645372",
+    "observed_at": "2026-12-29T22:26:03+00:00",
+    "confidence": "low",
+    "summary": "Expect about six corners for United and three or four for Sunderland (5.9 and 3.6, total 9.7). The sides fit: United take 5.88 at home (8 matches) and Sunderland allow 7.33 away (9), Sunderland take 3.11 away and United allow 4.00 at home. Strongest number: Sunderland had four corners or fewer in 9 of their last 10 league matches and 8 of the last 10 away. The total is unclear: United's league matches average 10.35 this season, Sunderland's 8.94 (17 each), the norm is 9.97. That sets confidence to low, the team lines are firmer. No match analyst's call yet on who sits deep. Sunderland's 42.6% possession and 2.8 high recoveries point to them.",
+    "risks": "The score: Sunderland won at Newcastle and Everton but allowed 16 and 11 corners. If United lead early, they may ease off and Sunderland push up. Single matches bend the averages: without the 16 Sunderland allow 6.25 away, and United's 15 allowed at Liverpool followed a red card in the 8th minute. The last meeting at Old Trafford, in October 2025, had only 2:3 in corners. Lineups are not official: Mount and Dorgu are doubtful, and Sunderland have started three centre-backs in only three league matches, allowing 2, 2 and 11.",
+    "rejected": [],
+    "sources": [
+     "https://www.premierleague.com/en/match/2645358",
+     "https://www.premierleague.com/en/match/2645332",
+     "https://www.premierleague.com/en/match/2645321",
+     "https://www.premierleague.com/en/match/2645296",
+     "https://www.premierleague.com/en/match/2645354",
+     "https://www.premierleague.com/en/match/2645344",
+     "https://www.premierleague.com/en/match/2645362",
+     "https://www.premierleague.com/en/match/2645331",
+     "https://www.premierleague.com/en/match/2645301",
+     "https://www.premierleague.com/en/match/2561962"
+    ]
+   }
+  },
+  "without": [],
+  "character": {
+   "tempo": "open",
+   "deep_side": "away",
+   "statistical": {
+    "cautious": 0.28411148255503405,
+    "balanced": 0.337750816289484,
+    "open": 0.37813770115548195
+   },
+   "expected": {
+    "cautious": 0.24149476017177893,
+    "balanced": 0.2870881938460614,
+    "open": 0.4714170459821596
+   }
+  },
+  "events": {
+   "card_points": {
+    "metric": "card_points",
+    "home": 2.150518567497022,
+    "away": 2.79647074511987,
+    "total": 4.946989312616893,
+    "league_home": 2.0810015437189686,
+    "league_away": 2.531827659319445,
+    "spread": 1.2177105768235015,
+    "side_spread": 1.0125289597967901,
+    "referee_factor": 1.039817745669735,
+    "matches": 1456
+   },
+   "corners_taken": {
+    "metric": "corners_taken",
+    "home": 6.169549204190275,
+    "away": 3.5609163157525976,
+    "total": 9.96462039726233,
+    "league_home": 5.420482823461263,
+    "league_away": 4.549689231349824,
+    "spread": 1.092490818344843,
+    "side_spread": 1.4444045709451248,
+    "referee_factor": 1,
+    "matches": 1459
+   },
+   "shots": {
+    "metric": "shots",
+    "home": 19.890918075252618,
+    "away": 10.371251452285007,
+    "total": 30.262169527537623,
+    "league_home": 14.91835261356615,
+    "league_away": 12.257438014503103,
+    "spread": 1.2178144082770122,
+    "side_spread": 1.682106796579241,
+    "referee_factor": 1,
+    "matches": 1520
+   },
+   "shots_on_target": {
+    "metric": "shots_on_target",
+    "home": 5.700640922182941,
+    "away": 3.5817201482325434,
+    "total": 9.20631640464186,
+    "league_home": 4.826519575195305,
+    "league_away": 4.104675393800603,
+    "spread": 1.0504076854585138,
+    "side_spread": 1.1398770884146197,
+    "referee_factor": 1,
+    "matches": 1520
+   },
+   "set_piece_goals": {
+    "metric": "set_piece_goals",
+    "home": 0.35900071242444387,
+    "away": 0.32217023513049536,
+    "total": 0.6754679846306655,
+    "league_home": 0.36037996087341684,
+    "league_away": 0.31508802375724865,
+    "spread": 1.0,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 754
+   },
+   "penalties": {
+    "metric": "penalties",
+    "home": 0.1256632610152274,
+    "away": 0.1061394774245899,
+    "total": 0.22246225021617708,
+    "league_home": 0.12441424000370614,
+    "league_away": 0.09804801021247093,
+    "spread": 1.0557781707644724,
+    "side_spread": 1.0136589699674257,
+    "referee_factor": 1,
+    "matches": 1520
+   }
+  },
+  "pick": {
+   "market": "away_goals",
+   "selection": "under",
+   "line": 1.5,
+   "odds": 1.3,
+   "model": 0.6682007899575456,
+   "league": 0.6363270494980051,
+   "bookmaker": 0.7291666666666667,
+   "chance": 0.7108769036539304,
+   "edge": -0.07586002524989044,
+   "grade": "overpriced"
+  },
+  "bet_problem": null,
+  "prices": [
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 4.5,
+    "odds": 1.03,
+    "model": 0.9457264193651491,
+    "league": 0.9800231667782808,
+    "bookmaker": 0.9265858873841768,
+    "chance": 0.9323280469784685,
+    "edge": -0.039702111612177404
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.06,
+    "model": 0.8828097709835362,
+    "league": 0.8632264846149819,
+    "bookmaker": 0.8946322067594434,
+    "chance": 0.8910854760266713,
+    "edge": -0.05544939541172833
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 0.5,
+    "odds": 1.13,
+    "model": 0.86706393968742,
+    "league": 0.7832626665843031,
+    "bookmaker": 0.8415147265077139,
+    "chance": 0.8491794904616257,
+    "edge": -0.04042717577836308
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 3.5,
+    "odds": 1.13,
+    "model": 0.8538875120312222,
+    "league": 0.9306567403403474,
+    "bookmaker": 0.8415147265077139,
+    "chance": 0.8452265621647663,
+    "edge": -0.04489398475381412
+   },
+   {
+    "market": "double_chance",
+    "selection": "home_draw",
+    "line": null,
+    "odds": 1.2,
+    "model": 0.7803641717598434,
+    "league": 0.6830100675590519,
+    "bookmaker": 0.797148412184057,
+    "chance": 0.7921131400567929,
+    "edge": -0.04946423193184857
+   },
+   {
+    "market": "double_chance",
+    "selection": "home_away",
+    "line": null,
+    "odds": 1.23,
+    "model": 0.7860910887080476,
+    "league": 0.7496511323642095,
+    "bookmaker": 0.7777057679844458,
+    "chance": 0.7802213642015263,
+    "edge": -0.04032772203212265
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 1.2,
+    "model": 0.7156304699881103,
+    "league": 0.5375469759693343,
+    "bookmaker": 0.7240204429301532,
+    "chance": 0.7206644537533361,
+    "edge": -0.13520265549599675
+   },
+   {
+    "market": "away_corners",
+    "selection": "under",
+    "line": 4.5,
+    "odds": 1.25,
+    "model": 0.702226467360733,
+    "league": 0.5421938564943584,
+    "bookmaker": 0.7222222222222222,
+    "chance": 0.7142239202776265,
+    "edge": -0.10722009965296686
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 1.5,
+    "odds": 1.3,
+    "model": 0.6682007899575456,
+    "league": 0.6363270494980051,
+    "bookmaker": 0.7291666666666667,
+    "chance": 0.7108769036539304,
+    "edge": -0.07586002524989044
+   },
+   {
+    "market": "home_corners",
+    "selection": "under",
+    "line": 7.5,
+    "odds": 1.33,
+    "model": 0.7023182824561908,
+    "league": 0.7880217356330343,
+    "bookmaker": 0.6802884615384615,
+    "chance": 0.6891003899055532,
+    "edge": -0.08349648142561417
+   },
+   {
+    "market": "penalty",
+    "selection": "no",
+    "line": null,
+    "odds": 1.35,
+    "model": 0.8053490844987337,
+    "league": 0.8053490844987337,
+    "bookmaker": 0.6582278481012658,
+    "chance": 0.6729399717410126,
+    "edge": -0.09153103814963293
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.41,
+    "model": 0.671838673335703,
+    "league": 0.8015156704190615,
+    "bookmaker": 0.6728538283062646,
+    "chance": 0.6725492818150961,
+    "edge": -0.051705512640714546
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 0.5,
+    "odds": 1.5,
+    "model": 0.6941311237744239,
+    "league": 0.7200811956172452,
+    "bookmaker": 0.625,
+    "chance": 0.6457393371323271,
+    "edge": -0.03139099430150938
+   },
+   {
+    "market": "away_corners",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 1.4,
+    "model": 0.6383773146954637,
+    "league": 0.7775624221476822,
+    "bookmaker": 0.6446700507614214,
+    "chance": 0.6421529563350383,
+    "edge": -0.10098586113094643
+   },
+   {
+    "market": "home_cards",
+    "selection": "over",
+    "line": 1.5,
+    "odds": 1.45,
+    "model": 0.63141108876738,
+    "league": 0.6137270951808176,
+    "bookmaker": 0.6233766233766234,
+    "chance": 0.6261886862633882,
+    "edge": -0.09202640491808711
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 1.5,
+    "odds": 1.6,
+    "model": 0.5988127909986066,
+    "league": 0.45185616258239586,
+    "bookmaker": 0.5844155844155844,
+    "chance": 0.5887347463904911,
+    "edge": -0.05802440577521428
+   },
+   {
+    "market": "total_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 1.66,
+    "model": 0.6206132583343714,
+    "league": 0.5311001301567247,
+    "bookmaker": 0.5721649484536083,
+    "chance": 0.584277025923799,
+    "edge": -0.030100136966493607
+   },
+   {
+    "market": "1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 1.63,
+    "model": 0.5664552604678907,
+    "league": 0.43266119992326213,
+    "bookmaker": 0.5873910342151886,
+    "chance": 0.5811103020909992,
+    "edge": -0.0527902075916713
+   },
+   {
+    "market": "home_corners",
+    "selection": "over",
+    "line": 5.5,
+    "odds": 1.55,
+    "model": 0.5483280322298814,
+    "league": 0.44333637402593973,
+    "bookmaker": 0.5866666666666667,
+    "chance": 0.5713312128919525,
+    "edge": -0.11443662001747357
+   },
+   {
+    "market": "home_corners",
+    "selection": "under",
+    "line": 6.5,
+    "odds": 1.66,
+    "model": 0.5854276217339398,
+    "league": 0.6852083072991906,
+    "bookmaker": 0.546448087431694,
+    "chance": 0.5620399011525924,
+    "edge": -0.06701376408669668
+   },
+   {
+    "market": "btts",
+    "selection": "yes",
+    "line": null,
+    "odds": 1.72,
+    "model": 0.6018560668395081,
+    "league": 0.564012717436377,
+    "bookmaker": 0.5473684210526316,
+    "chance": 0.5609903324993507,
+    "edge": -0.0350966281011168
+   },
+   {
+    "market": "away_corners",
+    "selection": "under",
+    "line": 3.5,
+    "odds": 1.66,
+    "model": 0.546023458367364,
+    "league": 0.38087215257828555,
+    "bookmaker": 0.546448087431694,
+    "chance": 0.546278235805962,
+    "edge": -0.09317812856210306
+   },
+   {
+    "market": "total_shots_on_target",
+    "selection": "under",
+    "line": 9.5,
+    "odds": 1.75,
+    "model": 0.5609308063545363,
+    "league": 0.5962795158207614,
+    "bookmaker": 0.5231607629427794,
+    "chance": 0.5326032737957186,
+    "edge": -0.06794427085749244
+   },
+   {
+    "market": "total_cards",
+    "selection": "over",
+    "line": 4.5,
+    "odds": 1.8,
+    "model": 0.5337534911994831,
+    "league": 0.4778128840372069,
+    "bookmaker": 0.5068493150684932,
+    "chance": 0.5162657767143397,
+    "edge": -0.07072160191418853
+   },
+   {
+    "market": "away_cards",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 1.83,
+    "model": 0.5285217229235419,
+    "league": 0.4634805721990538,
+    "bookmaker": 0.5,
+    "chance": 0.5099826030232397,
+    "edge": -0.06673183646747127
+   },
+   {
+    "market": "total_corners",
+    "selection": "over",
+    "line": 9.5,
+    "odds": 1.83,
+    "model": 0.5323079005712581,
+    "league": 0.5329772555619383,
+    "bookmaker": 0.5,
+    "chance": 0.5064615801142516,
+    "edge": -0.07317530839091957
+   },
+   {
+    "market": "total_shots",
+    "selection": "over",
+    "line": 29.5,
+    "odds": 1.88,
+    "model": 0.5344671332196553,
+    "league": 0.3304128910871956,
+    "bookmaker": 0.484931506849315,
+    "chance": 0.5022689760789342,
+    "edge": -0.0557343249716038
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 1.81,
+    "model": 0.5224300706620445,
+    "league": 0.48688020526760617,
+    "bookmaker": 0.4882117211497387,
+    "chance": 0.4984772260034305,
+    "edge": -0.09775622093379077
+   },
+   {
+    "market": "total_shots",
+    "selection": "under",
+    "line": 29.5,
+    "odds": 1.77,
+    "model": 0.46553286678034467,
+    "league": 0.6695871089128044,
+    "bookmaker": 0.5150684931506849,
+    "chance": 0.49773102392106583,
+    "edge": -0.1190160876597135
+   },
+   {
+    "market": "total_corners",
+    "selection": "under",
+    "line": 9.5,
+    "odds": 1.83,
+    "model": 0.4676920994287419,
+    "league": 0.4670227444380617,
+    "bookmaker": 0.5,
+    "chance": 0.49353841988574837,
+    "edge": -0.09682469160908047
+   },
+   {
+    "market": "away_cards",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 1.83,
+    "model": 0.47147827707645806,
+    "league": 0.5365194278009462,
+    "bookmaker": 0.5,
+    "chance": 0.49001739697676033,
+    "edge": -0.10326816353252855
+   },
+   {
+    "market": "total_cards",
+    "selection": "under",
+    "line": 4.5,
+    "odds": 1.85,
+    "model": 0.4662465088005169,
+    "league": 0.5221871159627931,
+    "bookmaker": 0.49315068493150677,
+    "chance": 0.4837342232856603,
+    "edge": -0.10509168692152837
+   },
+   {
+    "market": "total_shots_on_target",
+    "selection": "over",
+    "line": 9.5,
+    "odds": 1.92,
+    "model": 0.4390691936454637,
+    "league": 0.40372048417923856,
+    "bookmaker": 0.4768392370572208,
+    "chance": 0.4673967262042815,
+    "edge": -0.10259828568777951
+   },
+   {
+    "market": "away_corners",
+    "selection": "over",
+    "line": 3.5,
+    "odds": 2,
+    "model": 0.453976541632636,
+    "league": 0.6191278474217145,
+    "bookmaker": 0.453551912568306,
+    "chance": 0.45372176419403804,
+    "edge": -0.09255647161192393
+   },
+   {
+    "market": "btts",
+    "selection": "no",
+    "line": null,
+    "odds": 2.08,
+    "model": 0.3981439331604919,
+    "league": 0.4359872825636223,
+    "bookmaker": 0.4526315789473684,
+    "chance": 0.4390096675006493,
+    "edge": -0.08685989159864949
+   },
+   {
+    "market": "home_corners",
+    "selection": "over",
+    "line": 6.5,
+    "odds": 2,
+    "model": 0.4145723782660602,
+    "league": 0.3147916927008094,
+    "bookmaker": 0.453551912568306,
+    "chance": 0.43796009884740766,
+    "edge": -0.12407980230518467
+   },
+   {
+    "market": "home_corners",
+    "selection": "under",
+    "line": 5.5,
+    "odds": 2.2,
+    "model": 0.45167196777011864,
+    "league": 0.5566636259740603,
+    "bookmaker": 0.41333333333333333,
+    "chance": 0.42866878710804746,
+    "edge": -0.05692866836229549
+   },
+   {
+    "market": "double_chance",
+    "selection": "draw_away",
+    "line": null,
+    "odds": 2.25,
+    "model": 0.4335447395321091,
+    "league": 0.567338800076737,
+    "bookmaker": 0.425145819831497,
+    "chance": 0.42766549574168067,
+    "edge": -0.03775263458121847
+   },
+   {
+    "market": "total_goals",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 2.22,
+    "model": 0.37938674166562836,
+    "league": 0.4688998698432745,
+    "bookmaker": 0.42783505154639173,
+    "chance": 0.4157229740762009,
+    "edge": -0.07709499755083393
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 1.5,
+    "odds": 2.25,
+    "model": 0.40118720900139326,
+    "league": 0.5481438374176034,
+    "bookmaker": 0.41558441558441556,
+    "chance": 0.4112652536095089,
+    "edge": -0.07465317937860505
+   },
+   {
+    "market": "home_cards",
+    "selection": "under",
+    "line": 1.5,
+    "odds": 2.4,
+    "model": 0.36858891123262005,
+    "league": 0.3862729048191824,
+    "bookmaker": 0.3766233766233766,
+    "chance": 0.3738113137366118,
+    "edge": -0.10285284703213171
+   },
+   {
+    "market": "away_corners",
+    "selection": "under",
+    "line": 2.5,
+    "odds": 2.54,
+    "model": 0.36162268530453634,
+    "league": 0.22243757785231777,
+    "bookmaker": 0.3553299492385787,
+    "chance": 0.35784704366496173,
+    "edge": -0.09106850909099717
+   },
+   {
+    "market": "away_goals",
+    "selection": "under",
+    "line": 0.5,
+    "odds": 2.5,
+    "model": 0.3058688762255762,
+    "league": 0.2799188043827543,
+    "bookmaker": 0.375,
+    "chance": 0.3542606628676729,
+    "edge": -0.11434834283081785
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 2.9,
+    "model": 0.328161326664297,
+    "league": 0.1984843295809379,
+    "bookmaker": 0.32714617169373555,
+    "chance": 0.327450718184904,
+    "edge": -0.05039291726377837
+   },
+   {
+    "market": "penalty",
+    "selection": "yes",
+    "line": null,
+    "odds": 2.6,
+    "model": 0.19465091550126634,
+    "league": 0.19465091550126634,
+    "bookmaker": 0.34177215189873417,
+    "chance": 0.3270600282589874,
+    "edge": -0.14964392652663272
+   },
+   {
+    "market": "home_corners",
+    "selection": "over",
+    "line": 7.5,
+    "odds": 2.83,
+    "model": 0.29768171754380923,
+    "league": 0.21197826436696565,
+    "bookmaker": 0.3197115384615385,
+    "chance": 0.3108996100944468,
+    "edge": -0.1201541034327156
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 1.5,
+    "odds": 3.5,
+    "model": 0.3317992100424542,
+    "league": 0.3636729505019937,
+    "bookmaker": 0.27083333333333337,
+    "chance": 0.28912309634606964,
+    "edge": 0.011930837211243661
+   },
+   {
+    "market": "away_corners",
+    "selection": "over",
+    "line": 4.5,
+    "odds": 3.25,
+    "model": 0.297773532639267,
+    "league": 0.45780614350564164,
+    "bookmaker": 0.2777777777777778,
+    "chance": 0.28577607972237346,
+    "edge": -0.07122774090228623
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "home",
+    "line": null,
+    "odds": 3.2,
+    "model": 0.3005330650354335,
+    "league": 0.32595401060397017,
+    "bookmaker": 0.2761447547753209,
+    "chance": 0.2834612478533547,
+    "edge": -0.09292400686926494
+   },
+   {
+    "market": "1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 4.33,
+    "model": 0.2139089112919523,
+    "league": 0.2503488676357898,
+    "bookmaker": 0.2211194886306599,
+    "chance": 0.21895631542904762,
+    "edge": -0.051919154192223815
+   },
+   {
+    "market": "cards_1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 3.75,
+    "model": 0.17703686430252205,
+    "league": 0.1871657841284236,
+    "bookmaker": 0.23564352407494052,
+    "chance": 0.21806152614321497,
+    "edge": -0.18226927696294382
+   },
+   {
+    "market": "1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 5,
+    "model": 0.21963582824015673,
+    "league": 0.31698993244094725,
+    "bookmaker": 0.1914894771541515,
+    "chance": 0.19993338247995307,
+    "edge": -0.00033308760023464945
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "away",
+    "line": null,
+    "odds": 5,
+    "model": 0.1965988455826574,
+    "league": 0.3552653397621943,
+    "bookmaker": 0.1737649063032368,
+    "chance": 0.18289848201500503,
+    "edge": -0.08550758992497487
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 3.5,
+    "odds": 6,
+    "model": 0.1461124879687779,
+    "league": 0.06934325965965199,
+    "bookmaker": 0.15848527349228608,
+    "chance": 0.15477343783523362,
+    "edge": -0.07135937298859829
+   },
+   {
+    "market": "home_goals",
+    "selection": "under",
+    "line": 0.5,
+    "odds": 6,
+    "model": 0.13293606031257998,
+    "league": 0.216737333415696,
+    "bookmaker": 0.15848527349228608,
+    "chance": 0.15082050953837425,
+    "edge": -0.09507694276975442
+   },
+   {
+    "market": "away_goals",
+    "selection": "over",
+    "line": 2.5,
+    "odds": 9,
+    "model": 0.11719022901646359,
+    "league": 0.13677351538501736,
+    "bookmaker": 0.10536779324055667,
+    "chance": 0.10891452397332875,
+    "edge": -0.019769284240041207
+   },
+   {
+    "market": "corners_1x2",
+    "selection": "draw",
+    "line": null,
+    "odds": 8.5,
+    "model": 0.08777068442923232,
+    "league": 0.10718768426847138,
+    "bookmaker": 0.10221465076660986,
+    "chance": 0.09643706423165885,
+    "edge": -0.18028495403089984
+   },
+   {
+    "market": "home_goals",
+    "selection": "over",
+    "line": 4.5,
+    "odds": 13,
+    "model": 0.054273580634850785,
+    "league": 0.01997683322171862,
+    "bookmaker": 0.07341411261582324,
+    "chance": 0.0676719530215315,
+    "edge": -0.12026461072009043
+   }
+  ],
+  "teams": [
+   {
+    "club": "Manchester United",
+    "formation": "4-2-3-1",
+    "official": false,
+    "is_formation_known": true,
+    "starters": [
+     "Senne Lammens",
+     "Noussair Mazraoui",
+     "Harry Maguire",
+     "Luke Shaw",
+     "Patrick Dorgu",
+     "Youri Tielemans",
+     "Kobbie Mainoo",
+     "Bryan Mbeumo",
+     "Bruno Fernandes",
+     "Mason Mount",
+     "Marcus Rashford"
+    ],
+    "unavailable": [
+     "Baleba",
+     "Dorgu",
+     "De Ligt",
+     "Martinez",
+     "Yoro",
+     "Cunha",
+     "Mount",
+     "Ugarte",
+     "Šeško",
+     "Zirkzee"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Their main formation over their career is 4-2-3-1: in the data it is 180 matches of 293 where a formation is given, and only in Paris was 4-3-3 more frequent. At United they changed nothing, because Carrick played the same way: 4-2-3-1 in all 8 matches, although at Arsenal after the break the team were already …"
+    },
+    "morale": {
+     "updated": "2026-12-30",
+     "conclusion": "Morale is low but improving: the 2:0 home win over Forest on 27 December brought the first league clean sheet of the season and took United from the bottom to 17th. It is held up by Fernandes, by the goalscorers Tielemans and Rashford, and by a coach who praised the team’s togetherness while warning that it is only …"
+    },
+    "news": [
+     {
+      "date": "2026-12-29",
+      "title": "Martínez returned to training a day before the Sunderland match",
+      "url": "https://www.manutd.com/en/news/martinez-back-in-training-before-sunderland-dec-2026"
+     },
+     {
+      "date": "2026-12-29",
+      "title": "United are reportedly ready to sell Amad Diallo for £50m",
+      "url": "https://www.teamtalk.com/manchester-united/man-utd-ready-accept-50m-bid-amad-diallo"
+     },
+     {
+      "date": "2026-12-27",
+      "title": "A 2:0 win over Forest lifted United out of the bottom three",
+      "url": "https://www.skysports.com/football/news/13626810/man-utd-2-0-nottingham-forest-marcus-rashford-comes-to-mauricio-pochettinos-aid-as-united-move-out-of-relegation-zone"
+     }
+    ]
+   },
+   {
+    "club": "Sunderland",
+    "formation": "5-3-2",
+    "official": false,
+    "is_formation_known": true,
+    "starters": [
+     "Robin Roefs",
+     "Trai Hume",
+     "Nordi Mukiele",
+     "Kevin Danso",
+     "Luke O'Nien",
+     "Reinildo Mandava",
+     "Habib Diarra",
+     "Jules Ahoka",
+     "Noah Sadiki",
+     "Tymur Tutierov",
+     "Wilson Isidor"
+    ],
+    "unavailable": [
+     "Alderete",
+     "Meunier",
+     "E.Le Fée",
+     "Xhaka",
+     "Mundle",
+     "Rigg",
+     "Talbi",
+     "N.Angulo",
+     "Brobbey",
+     "Browne"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "In his second season at Lorient, Le Bris played mainly 3-4-3, and at Sunderland he moved to a back four: 4-2-3-1 in 53 matches, 4-3-3 in 12. This season 4-2-3-1 is again the main one, 21 matches out of 26, but in the last three Premier League rounds he started with three centre-backs and did not lose. He has won all …"
+    },
+    "morale": {
+     "updated": "2026-12-30",
+     "conclusion": "The mood is subdued, mainly because results are well below last season's seventh place and the injury list stays long. December has lifted it: a derby win, a comeback from 0:2 against Crystal Palace and a 2:0 at Everton made four league matches unbeaten and a four-point cushion above the bottom three. Hume is in the …"
+    },
+    "news": [
+     {
+      "date": "2026-12-29",
+      "title": "Isidor ready to start, Le Fée may return at Old Trafford",
+      "url": "https://www.livescore.com/en/news/football/premier-league/sunderland-given-huge-boost-ahead-of-key-contest-with-man-united-the-independent/"
+     },
+     {
+      "date": "2026-12-26",
+      "title": "Angulo and Sadiki bring a win at Everton",
+      "url": "https://www.irishexaminer.com/sport/soccer/arid-41954521.html"
+     },
+     {
+      "date": "2026-12-26",
+      "title": "Fifth booking rules Angulo out of the Manchester United match",
+      "url": "https://www.premierleague.com/en/news/4425344"
+     }
+    ]
+   }
+  ]
+ },
+ "report": "# Manchester United – Sunderland\n\nPremier League, 30.12.2026 21:30 Kyiv. Fixture 2645372. Referee: Stuart Attwell. Forecast from 2026-12-29T22:31:22+00:00.\n\n## Forecast\n\n- **Result: winner Manchester United.**\n- **Score: 2:1.**\n- **Total: 3 goals, over 2.5.**\n- Both teams to score: yes.\n- Confidence: medium.\n\n## Match character\n\n**Open.** Both teams attack and leave space. Goals run at about 1.08 and shots at about 1.22 of the usual rate.\n\nSunderland should sit deep. That moves corners and shots to Manchester United, but does not lower the goal total by itself.\n\nUnited should have the ball and set the tempo, Sunderland should wait with five at the back and break or go long to Isidor. Open here means pressure on one goal, not end-to-end play. United average 21 shots at home in the league, and four of eight home games were open. Sunderland had 37% of the ball or less in their last four away league games and allowed 18 to 27 shots in each. Confidence is low because recent signs are calmer: none of Sunderland's three league games with three centre-backs was open, and United's 2:0 over Forest had an average tempo and a very quiet first half. Sunderland sitting deep is surer than the tempo. A goalless first hour would suit Sunderland and pull the game towards balanced, as in United's quiet first half against Forest. An early United goal could also slow it: Pochettino said his side went a little deeper once ahead of Forest. A Sunderland goal first, most likely from a set piece or a Danso long throw, would bring a siege and more space for their breaks. If Mount misses out, United lose a player who moves inside from the left. If Sunderland start with four at the back or Le Fée returns, they may keep the ball longer. Analyst's call, confidence low: [source 1](https://www.manutd.com/en/news/pochettino-says-playing-for-united-is-a-privilege-dec-2026) [source 2](https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026) [source 3](https://www.skysports.com/football/everton-vs-sunderland/report/559607) [source 4](https://www.skysports.com/football/news/13626810/man-utd-2-0-nottingham-forest-marcus-rashford-comes-to-mauricio-pochettinos-aid-as-united-move-out-of-relegation-zone) [source 5](https://www.sportsmole.co.uk/football/man-utd/relegation-battle/preview/man-utd-vs-sunderland-prediction-team-news-lineups_611977.html) [source 6](https://www.premierleague.com/en/match/2645362) [source 7](https://www.premierleague.com/en/match/2645358) [source 8](https://www.premierleague.com/en/match/2645354) [source 9](https://www.premierleague.com/en/match/2645344) [source 10](https://www.premierleague.com/en/match/2645332) [source 11](https://www.premierleague.com/en/match/2645321) [source 12](https://www.premierleague.com/en/match/2645296)\n\nTempo by statistics: cautious 28%, balanced 34%, open 38%. Used in the forecast: cautious 24%, balanced 29%, open 47%. Expected goals 1.99 : 1.17 became 2.02 : 1.18.\n\n## Best bet\n\n**Sunderland goals: under 1.5 at 1.30, chance 71%.** Better skip. The price is too low for this chance, so such bets lose money in the long run. Break-even price 1.41.\n\n| Selection | Price | This match | League norm | Bookmaker | Blended chance | Expected return |\n| --- | --- | --- | --- | --- | --- | --- |\n| Sunderland goals: under 1.5 | 1.30 | 67% | 64% | 73% | 71% | -7.6% |\n| Manchester United corners: under 7.5 | 1.33 | 70% | 79% | 68% | 69% | -8.3% |\n| Penalty awarded: no | 1.35 | 81% | 81% | 66% | 67% | -9.2% |\n| Manchester United goals: under 2.5 | 1.41 | 67% | 80% | 67% | 67% | -5.2% |\n| Sunderland goals: over 0.5 | 1.50 | 69% | 72% | 62% | 65% | -3.1% |\n| Sunderland corners: over 2.5 | 1.40 | 64% | 78% | 64% | 64% | -10.1% |\n\n58 selections priced from [BetKing](https://betkings.com.ua/sports-book/?page=event&eventId=17666517&categoryIds=497&championshipIds=2936&sportId=66), read 2026-12-29 22:27 UTC.\n\n## Cards and corners\n\n**Cards**, confidence medium. About 4.9 card points expected against a league norm of 4.6: United 2.2, Sunderland 2.8. Stuart Attwell is confirmed as referee. His 10 league matches this season average 5.30 card points against 4.65 for the league, but over 83 matches since 2021/22 the gap is small, 4.70 against 4.46. Season totals of both teams are just above the league: 4.71 in United's 17 matches, 4.88 in Sunderland's 17. The strongest recent number is Sunderland's: 7 of their last 10 matches passed 4.5, but only 4 of United's last 10 did. United's opponents have been calm lately, 1.60 card points in the last 10, so Sunderland's 2.8 looks more likely too high than too low. Risks: Lineups are not official. Nilson Angulo, Sunderland's most booked player with 5 yellows, is suspended, and his likely replacements Isidor, Tutierov and Fofana have none, which points to fewer Sunderland cards. The other way: Fernandes, booked for dissent at Newcastle, and Hume are one booking from a ban, Maguire has 6 yellows, and both teams are near the relegation places. By venue the teams disagree: 4.75 in 8 United home matches, 4.33 in 9 Sunderland away matches. Attwell's matches this season ranged from 1 to 9 card points. A red card counts two and can turn any line: Sunderland had one in 4 of 17 matches. A change of referee would need a new check. [source 1](https://www.premierleague.com/en/match/2645372) [source 2](https://www.premierleague.com/en/news/4425344) [source 3](https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-utd-vs-sunderland-injury-suspension-list-predicted-xis_612030.html) [source 4](https://www.sportsmole.co.uk/football/man-utd/news/sunderland-suspension-hands-man-utd-early-boost_611841.html) [source 5](https://www.skysports.com/football/news/13620070/bruno-fernandes-mauricio-pochettino-tells-man-utd-captain-to-improve-his-manners-with-referees)\n\n**Corners**, confidence low. Expect about six corners for United and three or four for Sunderland (5.9 and 3.6, total 9.7). The sides fit: United take 5.88 at home (8 matches) and Sunderland allow 7.33 away (9), Sunderland take 3.11 away and United allow 4.00 at home. Strongest number: Sunderland had four corners or fewer in 9 of their last 10 league matches and 8 of the last 10 away. The total is unclear: United's league matches average 10.35 this season, Sunderland's 8.94 (17 each), the norm is 9.97. That sets confidence to low, the team lines are firmer. No match analyst's call yet on who sits deep. Sunderland's 42.6% possession and 2.8 high recoveries point to them. Risks: The score: Sunderland won at Newcastle and Everton but allowed 16 and 11 corners. If United lead early, they may ease off and Sunderland push up. Single matches bend the averages: without the 16 Sunderland allow 6.25 away, and United's 15 allowed at Liverpool followed a red card in the 8th minute. The last meeting at Old Trafford, in October 2025, had only 2:3 in corners. Lineups are not official: Mount and Dorgu are doubtful, and Sunderland have started three centre-backs in only three league matches, allowing 2, 2 and 11. [source 1](https://www.premierleague.com/en/match/2645358) [source 2](https://www.premierleague.com/en/match/2645332) [source 3](https://www.premierleague.com/en/match/2645321) [source 4](https://www.premierleague.com/en/match/2645296) [source 5](https://www.premierleague.com/en/match/2645354) [source 6](https://www.premierleague.com/en/match/2645344) [source 7](https://www.premierleague.com/en/match/2645362) [source 8](https://www.premierleague.com/en/match/2645331) [source 9](https://www.premierleague.com/en/match/2645301) [source 10](https://www.premierleague.com/en/match/2561962)\n\n## Where this match differs from the norm\n\n| Selection | This match | League norm | Difference | Fair price |\n| --- | --- | --- | --- | --- |\n| Total shots: over 27.5 | 66% | 46% | +20 pts | 1.51 |\n| Sunderland corners: under 4.5 | 70% | 54% | +16 pts | 1.42 |\n| Manchester United corners: over 5.5 | 55% | 44% | +10 pts | 1.82 |\n| Total goals: over 2.5 | 62% | 53% | +9 pts | 1.61 |\n\n## Expected counts\n\n| Expected | Manchester United | Sunderland | Match | League average |\n| --- | --- | --- | --- | --- |\n| Card points | 2.2 | 2.8 | 4.9 | 4.6 |\n| Corners taken | 6.2 | 3.6 | 10.0 | 10.0 |\n| Shots | 19.9 | 10.4 | 30.3 | 27.2 |\n| Shots on target | 5.7 | 3.6 | 9.2 | 8.9 |\n| Set-piece goals | 0.4 | 0.3 | 0.7 | 0.7 |\n| Penalties awarded | 0.1 | 0.1 | 0.2 | 0.2 |\n\n## Teams\n\n### Manchester United\n\nExpected lineup 4-2-3-1: Senne Lammens, Noussair Mazraoui, Harry Maguire, Luke Shaw, Patrick Dorgu, Youri Tielemans, Kobbie Mainoo, Bryan Mbeumo, Bruno Fernandes, Mason Mount, Marcus Rashford. Out or doubtful: Baleba, Dorgu, De Ligt, Martinez, Yoro, Cunha, Mount, Ugarte, Šeško, Zirkzee.\n\nCoach (2026-12-27): Their main formation over their career is 4-2-3-1: in the data it is 180 matches of 293 where a formation is given, and only in Paris was 4-3-3 more frequent. At United they changed nothing, because Carrick played the same way: 4-2-3-1 in all 8 matches, although at Arsenal after the break the team were already …\n\nMorale (2026-12-30): Morale is low but improving: the 2:0 home win over Forest on 27 December brought the first league clean sheet of the season and took United from the bottom to 17th. It is held up by Fernandes, by the goalscorers Tielemans and Rashford, and by a coach who praised the team’s togetherness while warning that it is only …\n\n- 2026-12-29: [Martínez returned to training a day before the Sunderland match](https://www.manutd.com/en/news/martinez-back-in-training-before-sunderland-dec-2026)\n- 2026-12-29: [United are reportedly ready to sell Amad Diallo for £50m](https://www.teamtalk.com/manchester-united/man-utd-ready-accept-50m-bid-amad-diallo)\n- 2026-12-27: [A 2:0 win over Forest lifted United out of the bottom three](https://www.skysports.com/football/news/13626810/man-utd-2-0-nottingham-forest-marcus-rashford-comes-to-mauricio-pochettinos-aid-as-united-move-out-of-relegation-zone)\n\n### Sunderland\n\nExpected lineup 5-3-2: Robin Roefs, Trai Hume, Nordi Mukiele, Kevin Danso, Luke O'Nien, Reinildo Mandava, Habib Diarra, Jules Ahoka, Noah Sadiki, Tymur Tutierov, Wilson Isidor. Out or doubtful: Alderete, Meunier, E.Le Fée, Xhaka, Mundle, Rigg, Talbi, N.Angulo, Brobbey, Browne.\n\nCoach (2026-12-27): In his second season at Lorient, Le Bris played mainly 3-4-3, and at Sunderland he moved to a back four: 4-2-3-1 in 53 matches, 4-3-3 in 12. This season 4-2-3-1 is again the main one, 21 matches out of 26, but in the last three Premier League rounds he started with three centre-backs and did not lose. He has won all …\n\nMorale (2026-12-30): The mood is subdued, mainly because results are well below last season's seventh place and the injury list stays long. December has lifted it: a derby win, a comeback from 0:2 against Crystal Palace and a 2:0 at Everton made four league matches unbeaten and a four-point cushion above the bottom three. Hume is in the …\n\n- 2026-12-29: [Isidor ready to start, Le Fée may return at Old Trafford](https://www.livescore.com/en/news/football/premier-league/sunderland-given-huge-boost-ahead-of-key-contest-with-man-united-the-independent/)\n- 2026-12-26: [Angulo and Sadiki bring a win at Everton](https://www.irishexaminer.com/sport/soccer/arid-41954521.html)\n- 2026-12-26: [Fifth booking rules Angulo out of the Manchester United match](https://www.premierleague.com/en/news/4425344)\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.87 : 1.19 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.96 : 1.19 | Manchester United: expected lineup creates 0.24 xG+xA more than usual; Sunderland: expected lineup creates as much as usual |\n| Formations | 1.99 : 1.17 | 4-2-3-1 vs 5-3-2: games with this pairing — 12, goal difference +0.05 for the home team |"
+}

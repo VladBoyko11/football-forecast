@@ -1,0 +1,252 @@
+{
+ "id": 5,
+ "match_id": "2645370",
+ "observed_at": "2026-12-29T19:19:30+00:00",
+ "kickoff": "2026-12-29T19:30:00+00:00",
+ "evidence": {
+  "fixture": "2645370",
+  "observed_at": "2026-12-29T19:19:30+00:00",
+  "referee": "Thomas Bramall",
+  "base_means": [
+   1.2813239068635716,
+   1.2192554204876702
+  ],
+  "means": [
+   1.2813239068635716,
+   1.2192554204876702
+  ],
+  "steps": [
+   [
+    "Team strength, home and away",
+    [
+     1.1862694173641661,
+     1.2580049593817122
+    ],
+    "goals and xG in Premier League matches since 2021/22, recent matches carry more weight"
+   ],
+   [
+    "Lineups",
+    [
+     1.2605803860231526,
+     1.2399989413280892
+    ],
+    "Hull City: official lineup creates 0.30 xG+xA more than usual; Leeds United: official lineup creates 0.07 xG+xA less than usual"
+   ],
+   [
+    "Formations",
+    [
+     1.2813239068635716,
+     1.2192554204876702
+    ],
+    "4-2-3-1 vs 3-4-2-1: games with this pairing — 167, goal difference +0.04 for the home team"
+   ]
+  ],
+  "verdict": {
+   "result": "home",
+   "home_goals": 1,
+   "away_goals": 0,
+   "confidence": "low"
+  },
+  "analyst": null,
+  "without": [],
+  "character": {
+   "tempo": "cautious",
+   "deep_side": "home",
+   "statistical": {
+    "cautious": 0.4331139385638586,
+    "balanced": 0.32883765051588176,
+    "open": 0.23804841092025963
+   },
+   "expected": {
+    "cautious": 0.4331139385638586,
+    "balanced": 0.32883765051588176,
+    "open": 0.23804841092025963
+   }
+  },
+  "events": {
+   "card_points": {
+    "metric": "card_points",
+    "home": 2.4578666383414935,
+    "away": 2.0234225497097253,
+    "total": 4.481289188051219,
+    "league_home": 2.0699750667581602,
+    "league_away": 2.5279949225197607,
+    "spread": 1.219049320139632,
+    "side_spread": 1.013675404886479,
+    "referee_factor": 1.0408886018393688,
+    "matches": 1454
+   },
+   "corners_taken": {
+    "metric": "corners_taken",
+    "home": 4.736787566761928,
+    "away": 4.814988802204788,
+    "total": 9.777090305819339,
+    "league_home": 5.445526154107224,
+    "league_away": 4.556878088564735,
+    "spread": 1.0916830451075217,
+    "side_spread": 1.4439701541682628,
+    "referee_factor": 1,
+    "matches": 1457
+   },
+   "shots": {
+    "metric": "shots",
+    "home": 12.451670481566351,
+    "away": 13.847358884481393,
+    "total": 26.299029366047744,
+    "league_home": 14.975814051214437,
+    "league_away": 12.264518483103402,
+    "spread": 1.2169039630774698,
+    "side_spread": 1.681136978566216,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "shots_on_target": {
+    "metric": "shots_on_target",
+    "home": 4.34572418374097,
+    "away": 4.311525592966351,
+    "total": 8.79987474518962,
+    "league_home": 4.8400300184962814,
+    "league_away": 4.102469695175637,
+    "spread": 1.0513335734837002,
+    "side_spread": 1.1402461696634123,
+    "referee_factor": 1,
+    "matches": 1518
+   },
+   "set_piece_goals": {
+    "metric": "set_piece_goals",
+    "home": 0.3577415144077494,
+    "away": 0.30357839874992215,
+    "total": 0.6637671382863121,
+    "league_home": 0.35671002760696874,
+    "league_away": 0.3070571106793433,
+    "spread": 1.0,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 753
+   },
+   "penalties": {
+    "metric": "penalties",
+    "home": 0.12312923846566885,
+    "away": 0.09725914700327096,
+    "total": 0.21771860662556974,
+    "league_home": 0.12275893375529322,
+    "league_away": 0.09495967287027653,
+    "spread": 1.0593564453603144,
+    "side_spread": 1.0169250586123253,
+    "referee_factor": 1,
+    "matches": 1518
+   }
+  },
+  "pick": null,
+  "bet_problem": "no BetKing prices supplied",
+  "prices": [],
+  "teams": [
+   {
+    "club": "Hull City",
+    "formation": "4-2-3-1",
+    "official": true,
+    "is_formation_known": true,
+    "starters": [
+     "Konstantinos Tzolakis",
+     "John Egan",
+     "Semi Ajayi",
+     "Paddy McNair",
+     "Ryan Giles",
+     "Matt Crooks",
+     "Regan Slater",
+     "Joe Gelhardt",
+     "Mohamed Belloumi",
+     "Sorba Thomas",
+     "Ilyas Ansah"
+    ],
+    "unavailable": [
+     "Iroegbunam",
+     "Coyle",
+     "Matazo",
+     "McBurnie",
+     "Gyabi",
+     "Targett",
+     "Morita",
+     "Stroud",
+     "Mendy",
+     "Gourna-Douath",
+     "Norton-Cuffy"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "A main formation across his whole career cannot be named: the source gives it only for 23 matches of 84, and of his past clubs a publication confirms only 4-2-3-1 at Rijeka. This season the main one is 5-4-1, 12 matches out of 19, and Jakirović himself explains this by the need for stability. In the last three rounds …"
+    },
+    "morale": {
+     "updated": "2026-12-29",
+     "conclusion": "Hull’s mood is good after a comeback against Liverpool kept their unbeaten home run intact. Egan’s account of the response to the coach at half-time points to a close squad. McBurnie’s injury and the two suspensions put more responsibility on Ansah and the reshuffled defence. The return of Giles and a chance for …"
+    },
+    "news": [
+     {
+      "date": "2026-12-27",
+      "title": "Gourna-Douath and Norton-Cuffy suspended for Leeds",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html"
+     },
+     {
+      "date": "2026-12-26",
+      "title": "Egan equalises against Liverpool and praises squad unity",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/egan-lauds-hulls-band-of-brothers-after-liverpool-draw-2026-12-26"
+     },
+     {
+      "date": "2026-12-19",
+      "title": "Ansah scores late in defeat at Manchester City",
+      "url": "https://www.skysports.com/football/manchester-city-vs-hull-city/report/559601"
+     }
+    ]
+   },
+   {
+    "club": "Leeds United",
+    "formation": "3-4-2-1",
+    "official": true,
+    "is_formation_known": true,
+    "starters": [
+     "James Trafford",
+     "Joe Rodon",
+     "Nico Elvedi",
+     "Tarik Muharemovic",
+     "Jayden Bogle",
+     "Ethan Ampadu",
+     "Ao Tanaka",
+     "James Justin",
+     "Sean Longstaff",
+     "Noah Okafor",
+     "Dominic Calvert-Lewin"
+    ],
+    "unavailable": [
+     "Aaronson",
+     "Mateo Joseph"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Over their career Farke's main formation is 4-2-3-1, 65 matches in the data: with it they twice took Norwich into the Premier League. In autumn 2025 they switched to three centre-backs to save the season, and this season they have started with 3-4-2-1 in all 19 matches; outlets call last season's formation 3-5-2, and …"
+    },
+    "morale": {
+     "updated": "2026-12-27",
+     "conclusion": "The mood is high: last season the team were fighting relegation, and now they are sixth and still unbeaten at home. It is held up by new contracts for Calvert-Lewin and Tanaka, the 4:1 win over Chelsea and trust in Farke, November's best coach. It is weighed down by the defeat to Aston Villa with Gruev's own goal and …"
+    },
+    "news": [
+     {
+      "date": "2026-12-26",
+      "title": "Gruev's own goal and a 0:2 defeat to Aston Villa",
+      "url": "https://www.skysports.com/football/news/13626813/aston-villa-2-0-leeds-ilia-gruevs-own-goal-after-nicolas-jacksons-opener-helps-villa-leapfrog-opponents-into-fifth"
+     },
+     {
+      "date": "2026-12-11",
+      "title": "Farke named Premier League manager of the month for November",
+      "url": "https://www.leedsunited.com/en/news/daniel-farke-wins-premier-league-manager-of-the-month-for-november"
+     },
+     {
+      "date": "2026-12-11",
+      "title": "Aaronson broke a foot and is out for about three months",
+      "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-injury-update-ahead-of-liverpool-with-attackers-out-and-surgery-required"
+     }
+    ]
+   }
+  ]
+ },
+ "report": "# Hull City – Leeds United\n\nPremier League, 29.12.2026 21:30 Kyiv. Fixture 2645370. Referee: Thomas Bramall. Forecast from 2026-12-29T19:19:30+00:00.\n\n## Forecast\n\n- **Result: winner Hull City.**\n- **Score: 1:0.**\n- **Total: 1 goal, under 2.5.**\n- Both teams to score: no.\n- Confidence: low.\n\n## Match character\n\n**Cautious.** Few risks, few shots, long settled spells. Goals run at about 0.86 of the usual rate in such matches.\n\nHull City usually spends less time high up the pitch than an average home side.\n\nNo analyst call yet, so the numbers follow statistics only.\n\nTempo by statistics: cautious 43%, balanced 33%, open 24%. Used in the forecast: cautious 43%, balanced 33%, open 24%. Expected goals 1.28 : 1.22 became 1.28 : 1.22.\n\n## Best bet\n\n**No bet named:** no BetKing prices supplied.\n\n## Where this match differs from the norm\n\n| Selection | This match | League norm | Difference | Fair price |\n| --- | --- | --- | --- | --- |\n| Leeds United cards: under 2.5 | 67% | 54% | +13 pts | 1.49 |\n| Hull City corners: under 5.5 | 66% | 55% | +10 pts | 1.52 |\n| Hull City cards: over 2.5 | 44% | 34% | +10 pts | 2.25 |\n| Total goals: under 2.5 | 54% | 47% | +7 pts | 1.84 |\n\n## Expected counts\n\n| Expected | Hull City | Leeds United | Match | League average |\n| --- | --- | --- | --- | --- |\n| Card points | 2.5 | 2.0 | 4.5 | 4.6 |\n| Corners taken | 4.7 | 4.8 | 9.8 | 10.0 |\n| Shots | 12.5 | 13.8 | 26.3 | 27.2 |\n| Shots on target | 4.3 | 4.3 | 8.8 | 8.9 |\n| Set-piece goals | 0.4 | 0.3 | 0.7 | 0.7 |\n| Penalties awarded | 0.1 | 0.1 | 0.2 | 0.2 |\n\n## Teams\n\n### Hull City\n\nOfficial lineup 4-2-3-1: Konstantinos Tzolakis, John Egan, Semi Ajayi, Paddy McNair, Ryan Giles, Matt Crooks, Regan Slater, Joe Gelhardt, Mohamed Belloumi, Sorba Thomas, Ilyas Ansah. Out or doubtful: Iroegbunam, Coyle, Matazo, McBurnie, Gyabi, Targett, Morita, Stroud, Mendy, Gourna-Douath, Norton-Cuffy.\n\nCoach (2026-12-27): A main formation across his whole career cannot be named: the source gives it only for 23 matches of 84, and of his past clubs a publication confirms only 4-2-3-1 at Rijeka. This season the main one is 5-4-1, 12 matches out of 19, and Jakirović himself explains this by the need for stability. In the last three rounds …\n\nMorale (2026-12-29): Hull’s mood is good after a comeback against Liverpool kept their unbeaten home run intact. Egan’s account of the response to the coach at half-time points to a close squad. McBurnie’s injury and the two suspensions put more responsibility on Ansah and the reshuffled defence. The return of Giles and a chance for …\n\n- 2026-12-27: [Gourna-Douath and Norton-Cuffy suspended for Leeds](https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html)\n- 2026-12-26: [Egan equalises against Liverpool and praises squad unity](https://www.beinsports.com/en-us/soccer/premier-league/articles/egan-lauds-hulls-band-of-brothers-after-liverpool-draw-2026-12-26)\n- 2026-12-19: [Ansah scores late in defeat at Manchester City](https://www.skysports.com/football/manchester-city-vs-hull-city/report/559601)\n\n### Leeds United\n\nOfficial lineup 3-4-2-1: James Trafford, Joe Rodon, Nico Elvedi, Tarik Muharemovic, Jayden Bogle, Ethan Ampadu, Ao Tanaka, James Justin, Sean Longstaff, Noah Okafor, Dominic Calvert-Lewin. Out or doubtful: Aaronson, Mateo Joseph.\n\nCoach (2026-12-27): Over their career Farke's main formation is 4-2-3-1, 65 matches in the data: with it they twice took Norwich into the Premier League. In autumn 2025 they switched to three centre-backs to save the season, and this season they have started with 3-4-2-1 in all 19 matches; outlets call last season's formation 3-5-2, and …\n\nMorale (2026-12-27): The mood is high: last season the team were fighting relegation, and now they are sixth and still unbeaten at home. It is held up by new contracts for Calvert-Lewin and Tanaka, the 4:1 win over Chelsea and trust in Farke, November's best coach. It is weighed down by the defeat to Aston Villa with Gruev's own goal and …\n\n- 2026-12-26: [Gruev's own goal and a 0:2 defeat to Aston Villa](https://www.skysports.com/football/news/13626813/aston-villa-2-0-leeds-ilia-gruevs-own-goal-after-nicolas-jacksons-opener-helps-villa-leapfrog-opponents-into-fifth)\n- 2026-12-11: [Farke named Premier League manager of the month for November](https://www.leedsunited.com/en/news/daniel-farke-wins-premier-league-manager-of-the-month-for-november)\n- 2026-12-11: [Aaronson broke a foot and is out for about three months](https://www.leedsunited.com/en/news/daniel-farke-reveals-injury-update-ahead-of-liverpool-with-attackers-out-and-surgery-required)\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.19 : 1.26 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.26 : 1.24 | Hull City: official lineup creates 0.30 xG+xA more than usual; Leeds United: official lineup creates 0.07 xG+xA less than usual |\n| Formations | 1.28 : 1.22 | 4-2-3-1 vs 3-4-2-1: games with this pairing — 167, goal difference +0.04 for the home team |\n\n# Hull City – Leeds United\n\nPremier League, 29.12.2026 21:30 Kyiv time. Hull City: Premier League position — 9, days since the previous match — 3, matches in three weeks — 3. Leeds United: Premier League position — 6, days since the previous match — 3, matches in three weeks — 3.\n\n## Forecast\n\n- **Result: winner Hull City.**\n- **Score: 1:0.**\n- **Total: 1 goal, under 2.5.**\n- Both teams to score: no.\n- Confidence: low.\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 1.19 : 1.26 | goals and xG in Premier League matches since 2021/22, recent matches carry more weight |\n| Lineups | 1.26 : 1.24 | Hull City: official lineup creates 0.30 xG+xA more than usual; Leeds United: official lineup creates 0.07 xG+xA less than usual |\n| Formations | 1.28 : 1.22 | 4-2-3-1 vs 3-4-2-1: games with this pairing — 167, goal difference +0.04 for the home team |\n\nTeam strength already reflects form. Ratings, tactics, coaching, European performances and head-to-head results did not improve accuracy on past matches. Lineup quality highlights risks. Morale relies on news, with no historical validation. These factors explain the forecast without changing its numerical estimates.\n\n## Form\n\n| Team | Matches | Played | W-D-L | Goals | Points per match | xG : xG against | Results |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Hull City | last 5, all competitions | 5 | 2-2-1 | 7:4 | 1.60 | 1.23 : 1.86 | D W W L D |\n| Hull City | season, all competitions | 19 | 6-8-5 | 24:19 | 1.37 | 1.10 : 1.60 | D W W L D |\n| Hull City | season at home | 9 | 3-6-0 | 13:7 | 1.67 | 1.33 : 1.79 | D W D W D |\n| Hull City | last 5 at home | 5 | 2-3-0 | 8:4 | 1.80 | 1.50 : 1.78 | D W D W D |\n| Leeds United | last 5, all competitions | 5 | 2-1-2 | 5:5 | 1.40 | 1.50 : 1.17 | L W D W L |\n| Leeds United | season, all competitions | 19 | 8-6-5 | 27:20 | 1.58 | 1.54 : 1.15 | L W D W L |\n| Leeds United | season away | 11 | 3-3-5 | 12:16 | 1.09 | 1.14 : 1.45 | L W L D L |\n| Leeds United | last 5 away | 5 | 1-1-3 | 4:7 | 0.80 | 1.18 : 1.40 | L W L D L |\n\n## Starter ratings\n\n| Unit | Hull City | Players | Leeds United | Players |\n| --- | --- | --- | --- | --- |\n| GK | 7.1 | Tzolakis 7.1 | 6.8 | Trafford 6.8 |\n| DF | 6.5 | Egan 6.3, Ajayi 6.6, McNair 6.5, Giles 6.6 | 6.6 | Rodon 6.3, Elvedi 6.6, Muharemović 6.8 |\n| MF | 6.4 | Crooks 6.0, Slater 6.2, Gelhardt 6.7, Belloumi 6.7, Thomas 6.4 | 6.4 | Bogle 6.3, Ampadu 6.2, Tanaka 6.4, Justin 6.5 |\n| FW | 6.5 | Ansah 6.5 | 6.5 | Longstaff 6.5, Okafor 6.8, Calvert-Lewin 6.2 |\n\n## Formations and tactics\n\n- Hull City: formation 4-2-3-1, strong Premier League style — direct play, low block. Details: [formations and tactics](team:hull-city/tactics).\n- Leeds United: formation 3-4-2-1, strong Premier League style — high press. Details: [formations and tactics](team:leeds-united/tactics).\n\n## Coaches\n\n| Team | Coach | Current formations | Career formations on record | Against this club | Against this coach |\n| --- | --- | --- | --- | --- | --- |\n| Hull City | Sergej Jakirovic | 5-4-1 — 55%, 4-2-3-1 — 23% | 5-4-1 — 52%, 4-2-3-1 — 22% | no matches yet | no matches yet |\n| Leeds United | Daniel Farke | 3-4-2-1 — 32%, 4-2-3-1 — 31% | 4-2-3-1 — 44%, 3-4-2-1 — 19% | 2-2-0, goals 8:5 | no matches yet |\n\n- Sergej Jakirovic: A main formation across his whole career cannot be named: the source gives it only for [23 matches of 84](team:hull-city/coach#formations), and of his past clubs a publication confirms only [4-2-3-1 at Rijeka](https://www.sportsmole.co.uk/football/lille/europa-conference-league/preview/lille-vs-rijeka-prediction-team-news-lineups_521819.html). This season the main one is 5-4-1, [12 matches out of 19](team:hull-city/tactics#team-formations), and Jakirović himself explains this by [the need for stability](https://www.skysports.com/football/news/13598103/sergej-jakirovic-interview-hull-city-head-coach-on-making-people-proud-and-taking-on-the-premier-league-in-their-own-way). In the last three rounds he did not use it: it was 5-3-2 twice, and [4-3-3](team:hull-city/lineups#all-lineups-this-season) against Liverpool. The goal difference in his Premier League matches is better than expected by [0.64 per match with a standard error of 0.41](team:hull-city/coach#current-coach), so this may still be chance, and he [has not beaten Ipswich in three meetings](team:hull-city/coach#against-premier-league-clubs). Expect deep defence, long passes, fast breaks and a reshuffle at half-time if the game is not going well. Reviewed 2026-12-27. Details: [coach](team:hull-city/coach).\n- Daniel Farke: Over their career Farke's main formation is [4-2-3-1, 65 matches in the data](team:leeds-united/coach#formations): with it they [twice took Norwich into the Premier League](https://totalfootballanalysis.com/head-coach-analysis/daniel-farke-at-borussia-monchengladbach-202223-tactical-analysis-tactics). In autumn 2025 they [switched to three centre-backs](https://www.premierleague.com/en/news/4515136/dominic-calvert-lewin-analysis-leeds-united) to save the season, and this season they [have started with 3-4-2-1 in all 19 matches](team:leeds-united/tactics#team-formations); outlets call last season's formation 3-5-2, and [Goal also lists the current one as 3-4-2-1](https://www.goal.com/en/news/liverpool-leeds-united-premier-league-previe/blt97d72b06c01825f0): the difference is whether one or two players stand next to the striker. They are comfortable [against the same 3-4-2-1](team:leeds-united/coach#against-opposing-formations), 10-4-1 in 15 matches, and uncomfortable against 4-4-2, 0-2-8 in ten, and 4-3-3, 3-1-13 in 17, while they have not beaten [Arsenal or Liverpool](team:leeds-united/coach#against-premier-league-clubs) once in 14 matches. At home their Leeds [in the Premier League](team:leeds-united/seasons#home-and-away) took 1.68 points per match last season against 0.79 away, and this season 2.25 against 1.00. Expect a high press, active full-backs, Ampadu's long throws and a switch to four defenders if the team are losing. Reviewed 2026-12-27. Details: [coach](team:leeds-united/coach).\n\n## Absences and lineups\n\n### Hull City\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Oliver McBurnie | FW | injured | Thigh injury - Unknown return date | 2026-12-14 | 71% | 7 of 24 | 2/5 |\n| Nobel Mendy | DF | doubtful, 75% | Thigh injury - 75% chance of playing | 2026-12-26 | 68% | 1 of 24 | 5/5 |\n| Lewie Coyle | DF | injured | Concussion - Expected back 2 Jan | 2026-12-23 | 66% | 0 of 24 | 3/5 |\n| Lucas Gourna-Douath | MF | suspended | Suspended until 2 Jan | 2026-12-26 | 50% | 1 of 24 | 4/5 |\n| Elliot Stroud | MF | injured | Calf injury - Unknown return date | 2026-12-03 | 43% | 0 of 24 | 1/5 |\n| Brooke Norton-Cuffy | DF | suspended | Suspended until 2 Jan | 2026-12-26 | 32% | 0 of 24 | 3/5 |\n| Tim Iroegbunam | MF | injured | Hamstring injury - Unknown return date | 2026-11-22 | 24% | 1 of 24 | 0/5 |\n| Matt Targett | DF | injured | Ankle injury - Unknown return date | 2026-09-17 | 9% | 0 of 24 | 0/5 |\n| Hidemasa Morita | MF | injured | Groin injury - Unknown return date | 2026-11-05 | 8% | 0 of 24 | 0/5 |\n| Matazo | MF | injured | Knee injury - Unknown return date | 2026-07-23 | 0% | 0 of 24 | 0/5 |\n| Gyabi | MF | doubtful, 75% | Thigh injury - 75% chance of playing | 2026-08-04 | 0% | 0 of 24 | 0/5 |\n\nLineup. Official. **4-2-3-1** — Konstantinos Tzolakis; John Egan, Semi Ajayi, Paddy McNair, Ryan Giles; Matt Crooks, Regan Slater; Joe Gelhardt, Mohamed Belloumi, Sorba Thomas; Ilyas Ansah.\n\nRecent starters, missing today: Brooke Norton-Cuffy, Nobel Mendy, Lucas Gourna-Douath, Lewie Coyle, Oliver McBurnie. Not recent starters, starting today: Paddy McNair, Ryan Giles, Joe Gelhardt, Ilyas Ansah.\n\nDefensive line: John Egan, Semi Ajayi, Paddy McNair, Ryan Giles, have not started together this season. Most frequent this season — Lewie Coyle – Semi Ajayi – John Egan – Nobel Mendy – Ryan Giles, matches 7. Details: [lineups and units](team:hull-city/lineups).\n\n### Leeds United\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Brenden Aaronson | MF | injured | Foot injury - Unknown return date | 2026-12-11 | 27% | 2 of 27 | 0/5 |\n| Mateo Joseph | FW | injured | Knee injury - Unknown return date | 2026-07-29 | 0% | 0 of 27 | 0/5 |\n\nLineup. Official. **3-4-2-1** — James Trafford; Joe Rodon, Nico Elvedi, Tarik Muharemovic; Jayden Bogle, Ethan Ampadu, Ao Tanaka, James Justin; Sean Longstaff, Noah Okafor; Dominic Calvert-Lewin.\n\nRecent starters, missing today: Harry Wilson, Gabriel Gudmundsson. Not recent starters, starting today: Joe Rodon.\n\nDefensive line: Joe Rodon, Nico Elvedi, Tarik Muharemovic, started together in 2 of 19 matches this season, 1-0-1, conceded 1.00 per match. Most frequent this season — James Justin – Nico Elvedi – Tarik Muharemovic, matches 13. Details: [lineups and units](team:leeds-united/lineups).\n\n## Lineup quality\n\n**Hull City: 7.7 of 10, lineup near first choice.** Regulars 73%, key players 73%, positions 90%.\n\n- Missing regulars and key players: Nobel Mendy ★ (15/19, out of the squad, doubtful, 75%); Oliver McBurnie ★ (14/19, out of the squad, injured); Lewie Coyle (15/19, out of the squad, injured).\n- Replacing regulars: right-back: John Egan instead of Lewie Coyle; centre-back: Paddy McNair instead of Nobel Mendy; forward: Ilyas Ansah instead of Oliver McBurnie.\n- Outside primary position: John Egan — right-back, related, normally: centre-back 15; Mohamed Belloumi — attacking midfielder, related, normally: right winger 12; insufficient data for Paddy McNair, Joe Gelhardt, Ilyas Ansah.\n\n| Starter | Role today | Season starts | Regular | Position | Usual roles, starts over three seasons |\n| --- | --- | --- | --- | --- | --- |\n| Konstantinos Tzolakis ★ | goalkeeper | 17/19 | yes | regular | goalkeeper 17 |\n| John Egan | right-back | 15/19 | yes, but usually centre-back | related | centre-back 15 |\n| Semi Ajayi ★ | centre-back | 17/19 | yes | regular | centre-back 17 |\n| Paddy McNair | centre-back | 1/19 | no | insufficient data | centre-back 1 |\n| Ryan Giles | left-back | 10/19 | yes | regular | left-back 10 |\n| Matt Crooks | central midfielder | 12/19 | yes | regular | central midfielder 10 |\n| Regan Slater ★ | central midfielder | 17/19 | yes | regular | central midfielder 17 |\n| Joe Gelhardt | right winger | 1/19 | no | insufficient data | right winger 1 |\n| Mohamed Belloumi ★ | attacking midfielder | 13/19 | yes, but usually right winger | related | right winger 12 |\n| Sorba Thomas | left winger | 10/19 | yes | regular | left winger 8 |\n| Ilyas Ansah | forward | 1/19 | no | insufficient data | forward 1 |\n\n★ — key player.\n\n**Leeds United: 9.2 of 10, lineup first choice.** Regulars 93%, key players 86%, positions 97%.\n\n- Missing regulars and key players: Harry Wilson ★ (7/19, on the bench); Gabriel Gudmundsson (13/19, on the bench).\n- Replacing regulars: left-back: James Justin instead of Gabriel Gudmundsson.\n- Outside primary position: James Justin — left-back, familiar, normally: right-back 40, centre-back 23, left-back 11; Sean Longstaff — attacking midfielder, familiar, normally: central midfielder 19, attacking midfielder 9.\n\n| Starter | Role today | Season starts | Regular | Position | Usual roles, starts over three seasons |\n| --- | --- | --- | --- | --- | --- |\n| James Trafford ★ | goalkeeper | 18/19 | yes | regular | goalkeeper 22 |\n| Joe Rodon | centre-back | 4/19 | no | regular | centre-back 37 |\n| Nico Elvedi | centre-back | 15/19 | yes | regular | centre-back 15 |\n| Tarik Muharemovic ★ | centre-back | 19/19 | yes | regular | centre-back 19 |\n| Jayden Bogle | right-back | 16/19 | yes | regular | right-back 46 |\n| Ethan Ampadu ★ | central midfielder | 18/19 | yes | regular | central midfielder 53 |\n| Ao Tanaka | central midfielder | 16/19 | yes | regular | central midfielder 30 |\n| James Justin | left-back | 19/19 | yes, but usually centre-back | familiar | right-back 40, centre-back 23, left-back 11 |\n| Sean Longstaff | attacking midfielder | 10/19 | yes | familiar | central midfielder 19, attacking midfielder 9 |\n| Noah Okafor ★ | attacking midfielder | 11/19 | yes | regular | attacking midfielder 15, left winger 8, forward 7 |\n| Dominic Calvert-Lewin ★ | forward | 17/19 | yes | regular | forward 66 |\n\n★ — key player.\n\n## Morale\n\n- Hull City: 6.6 of 10, good. Hull’s mood is good after a comeback against Liverpool kept their unbeaten home run intact. Egan’s account of the response to the coach at half-time points to a close squad. McBurnie’s injury and the two suspensions put more responsibility on Ansah and the reshuffled defence. The return of Giles and a chance for Gelhardt give the coach options against Leeds. Details: [morale](team:hull-city/morale).\n- Leeds United: 7.7 of 10, buoyant, legacy review. The mood is high: last season the team were fighting relegation, and now they are sixth and still unbeaten at home. It is held up by new contracts for Calvert-Lewin and Tanaka, the 4:1 win over Chelsea and trust in Farke, November's best coach. It is weighed down by the defeat to Aston Villa with Gruev's own goal and by injuries, which hit Stach hardest, as they cost them their starting place. In the near future the mood could be changed by the match at Hull, Ampadu's return from suspension and Farke signing the new contract, which the club have not yet announced. Details: [morale](team:leeds-united/morale).\n\n## European competitions\n\n| Season | Hull City | Leeds United |\n| --- | --- | --- |\n| 2026/27 | did not play | did not play |\n| 2025/26 | did not play | did not play |\n| 2024/25 | did not play | did not play |\n| 2023/24 | did not play | did not play |\n| 2022/23 | did not play | did not play |\n| 2021/22 | did not play | did not play |\n\nOverall since 2021/22:\n\n- Hull City: no matches. Next match in 4 days: Premier League, Sunderland. Details: [European competitions](team:hull-city/europe).\n- Leeds United: no matches. Next match in 3 days: Premier League, Everton. Details: [European competitions](team:leeds-united/europe).\n\n## Head to head\n\nHull City vs Leeds United since 2021/22: 0-1-1, goals 3:5, on average 4.0 per match. At the home ground: 0-1-0, goals 3:3. All matches: [head to head](team:hull-city/head-to-head).\n\n| Date | Competition | Home | Score | Away |\n| --- | --- | --- | --- | --- |\n| 04.01.2025 | Championship | Hull City | 3:3 | Leeds United |\n| 31.08.2024 | Championship | Leeds United | 2:0 | Hull City |\n\n## Probabilities for verification\n\nOmit from the reply unless requested.\n\n| Home | Draw | Away | Over 2.5 | Both teams to score | Most likely scores |\n| --- | --- | --- | --- | --- | --- |\n| 38% | 27% | 35% | 46% | 51% | 1:1 (13%), 1:0 (11%), 0:1 (10%) |\n\n## Documentation\n\n- Hull City: [profile](team:hull-city/profile), [form](team:hull-city/form), [lineups](team:hull-city/squad), [ratings](team:hull-city/ratings)\n- Leeds United: [profile](team:leeds-united/profile), [form](team:leeds-united/form), [lineups](team:leeds-united/squad), [ratings](team:leeds-united/ratings)\n"
+}

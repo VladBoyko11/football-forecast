@@ -1,0 +1,449 @@
+[
+ {
+  "date": "2026-12-27",
+  "title": "Maresca says error-prone Donnarumma may need a rest",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/11095/13627751/gianluigi-donnarumma-man-city-goalkeeper-could-be-taken-out-of-team-for-a-break-after-newcastle-error-says-enzo-maresca",
+  "outlets": 12,
+  "about": [
+   "Gianluigi Donnarumma"
+  ],
+  "impact": -1,
+  "why": "The coach publicly said the side cannot keep conceding silly goals, two days before naming another goalkeeper.",
+  "event": "Donnarumma rest",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Donnarumma gifted a goal for the second match in a row, this time to Newcastle",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/newcastle-vs-man-city/report/559612",
+  "outlets": 11,
+  "about": [
+   "Gianluigi Donnarumma"
+  ],
+  "impact": -1,
+  "why": "They already have four errors leading to goals in the Premier League, the most in the league, and pundits are openly asking whether it is time to change the goalkeeper.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Haaland and Doku win at Newcastle despite a goalkeeping gift",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/man-city-player-ratings-vs-newcastle-hot-haaland-feasting-boxing-day-12-26-26",
+  "outlets": 4,
+  "about": [
+   "Erling Haaland",
+   "Jérémy Doku"
+  ],
+  "impact": 1,
+  "why": "A third win in a row and the first away league win since October kept the title race alive.",
+  "event": "Newcastle win",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-23",
+  "title": "O'Reilly verbally agrees a new contract to 2031",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/13627042/man-citys-nico-oreilly-agrees-contract-extension-as-appeal-verdict-looms-in-case-against-premier-league",
+  "outlets": 1,
+  "about": [
+   "Nico O'Reilly"
+  ],
+  "impact": 1,
+  "why": "They are the first player to commit to the club since the guilty verdict, although the deal is not signed yet.",
+  "event": "O'Reilly extension",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Maresca says Haaland needs rest, Kovacic to miss the festive period",
+  "source": "Goal",
+  "url": "https://www.goal.com/en/news/enzo-maresca-erling-haaland-rest-man-city-festive/blt85c9ca230dc48d96",
+  "outlets": 1,
+  "about": [
+   "Erling Haaland",
+   "Mateo Kovacic"
+  ],
+  "impact": -1,
+  "why": "The only senior striker is carrying a heavy load and midfield cover is one player short.",
+  "event": "Festive workload",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-19",
+  "title": "Haaland scores twice against Hull to complete the opponents set",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/erling-haaland-keeps-pace-harry-kane-premier-league-record",
+  "outlets": 6,
+  "about": [
+   "Erling Haaland"
+  ],
+  "impact": 2,
+  "why": "The team know they have a forward who decides matches even on an ordinary day.",
+  "event": "Haaland Hull brace",
+  "is_current": true,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Maresca plans no January signings and expects unhappy players to ask",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/share/13625253",
+  "outlets": 3,
+  "about": [
+   "team"
+  ],
+  "impact": -1,
+  "why": "The appeal was being heard that week, and the coach accepted that players short of minutes may want to go.",
+  "event": "January plans",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Maresca reminds Cherki to train well every day",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/enzo-maresca-warning-man-city-rayan-cherki",
+  "outlets": 1,
+  "about": [
+   "Rayan Cherki"
+  ],
+  "impact": 0,
+  "why": "The reminder came with praise after a goal and three assists, so the matter looks close to settled.",
+  "event": "Cherki warning",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-15",
+  "title": "City beat Bradford 5:0 to reach the EFL Cup semi-finals",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/man-city-vs-bradford/report/579051",
+  "outlets": 3,
+  "about": [
+   "Rico Lewis",
+   "Rayan Cherki"
+  ],
+  "impact": 1,
+  "why": "Players on the fringe took their chance and a trophy is two rounds away.",
+  "event": "Bradford quarter-final",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Maresca addresses Foden’s frustration over a lack of minutes",
+  "source": "Sports Mole",
+  "url": "https://www.sportsmole.co.uk/football/man-city/league-cup/news/foden-frustration-at-man-city-addressed-by-maresca-with-important-claim-made_611175.html",
+  "outlets": 1,
+  "about": [
+   "Phil Foden"
+  ],
+  "impact": -1,
+  "why": "The academy graduate has slipped behind two rivals, and there is reportedly talk about their future.",
+  "event": "Foden frustration",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-12",
+  "title": "City need a late own goal to draw 3:3 with Chelsea",
+  "source": "Sports Mole",
+  "url": "https://sportsmole.co.uk/football/man-city/result/six-goals-and-more-var-drama-man-city-chelsea-share-spoils-in-topsy-turvy-contest_611088.html",
+  "outlets": 10,
+  "about": [
+   "team"
+  ],
+  "impact": 0,
+  "why": "They fought back twice but also lost a lead within four minutes at home.",
+  "event": "Chelsea draw",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Raphinha’s late goal beats City 2:1 in Barcelona",
+  "source": "Sky Sports",
+  "url": "https://skysports.com/football/barcelona-vs-manchester-city/report/577689",
+  "outlets": 7,
+  "about": [
+   "team"
+  ],
+  "impact": -1,
+  "why": "A narrow loss to a strong rival lengthened a poor run away from home.",
+  "event": "Barcelona defeat",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Guéhi’s clearance gifts Brentford a late equaliser",
+  "source": "Irish Examiner",
+  "url": "https://www.irishexaminer.com/sport/soccer/arid-41946909.html",
+  "outlets": 7,
+  "about": [
+   "Marc Guéhi",
+   "Mateo Kovacic"
+  ],
+  "impact": -1,
+  "why": "Two points slipped away through another individual error, and Kovacic went off injured.",
+  "event": "Brentford draw",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Maresca leaves Cherki out at Arsenal because of their training",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/why-rayan-cherki-not-playing-man-city-vs-arsenal",
+  "outlets": 8,
+  "about": [
+   "Rayan Cherki"
+  ],
+  "impact": -1,
+  "why": "The coach publicly punished one of the most productive players of the season.",
+  "event": "Cherki omission",
+  "is_current": true,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-11-07",
+  "title": "Forest beat City 3:1 for a third straight league defeat",
+  "source": "All Football",
+  "url": "https://m.allfootballapp.com/news/EPL/Forest-3-1-Man-City-David-beats-Goliath-Delap-1st-brace-at-Forest-Haaland-wastes-chances/5875906",
+  "outlets": 8,
+  "about": [
+   "team"
+  ],
+  "impact": -2,
+  "why": "A perfect start had turned into the worst league run of the season within two weeks.",
+  "event": "Forest defeat",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-31",
+  "title": "Nunes’ mistake costs City at home to Brighton",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/man-city-player-ratings-vs-brighton-10-31-26",
+  "outlets": 1,
+  "about": [
+   "Matheus Nunes"
+  ],
+  "impact": -1,
+  "why": "City had 21 shots without a goal and put first place at risk.",
+  "event": "Brighton defeat",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-27",
+  "title": "Maresca backs Guéhi and Donnarumma after errors at Villa",
+  "source": "Sports Mole",
+  "url": "https://www.sportsmole.co.uk/football/man-city/news/is-maresca-concerned-by-donnarummas-mistakes-as-man-city-goalkeeper_607812.html",
+  "outlets": 1,
+  "about": [
+   "Marc Guéhi",
+   "Gianluigi Donnarumma"
+  ],
+  "impact": 1,
+  "why": "The coach defended both in public and called Guéhi a leader and one of the captains.",
+  "event": "Maresca backs defence",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-24",
+  "title": "Villa end City’s perfect start in the league",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/man-city-player-ratings-vs-aston-villa-perfect-record-evaporates-10-24-26",
+  "outlets": 2,
+  "about": [
+   "Marc Guéhi",
+   "Gianluigi Donnarumma"
+  ],
+  "impact": -1,
+  "why": "Both goals came from mistakes at the back, a problem that has not gone away since.",
+  "event": "Villa defeat",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-20",
+  "title": "Semenyo out for about two months with a knee injury",
+  "source": "Sports Mole",
+  "url": "https://www.sportsmole.co.uk/football/man-city/transfer-talk/news/maresca-faces-number-nine-crisis-man-citys-lack-of-cover-exposed_607310.html",
+  "outlets": 2,
+  "about": [
+   "Antoine Semenyo"
+  ],
+  "impact": -1,
+  "why": "The loss left the attack short of cover for Haaland until December.",
+  "event": "Semenyo injury",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-14",
+  "title": "PSG win 4:2 at the Etihad, City’s first defeat",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/man-city-vs-psg/report/577628",
+  "outlets": 7,
+  "about": [
+   "Gianluigi Donnarumma"
+  ],
+  "impact": -1,
+  "why": "Three goals before the break showed the gap to the best, and the goalkeeper’s errors began to be discussed.",
+  "event": "PSG defeat",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-10-11",
+  "title": "City win 3:0 at Anfield with Doku the standout",
+  "source": "Sports Mole",
+  "url": "https://www.sportsmole.co.uk/football/liverpool/result/man-city-stun-anfield-into-silence-with-crushing-win-over-liverpool_606689.html",
+  "outlets": 8,
+  "about": [
+   "Jérémy Doku",
+   "Erling Haaland"
+  ],
+  "impact": 2,
+  "why": "A sixth straight league win came within a fortnight of the guilty verdict.",
+  "event": "Anfield win",
+  "is_current": true,
+  "first_saved": "2026-12-29T19:24:44+00:00",
+  "last_saved": "2026-12-29T19:24:44+00:00"
+ },
+ {
+  "date": "2026-09-29",
+  "title": "An independent commission found City guilty of breaching the Premier League's financial rules",
+  "source": "Sports Illustrated",
+  "url": "https://www.si.com/soccer/what-man-city-plan-next-guilty-verdict-confirmed",
+  "outlets": 14,
+  "about": [
+   "team"
+  ],
+  "impact": -2,
+  "why": "The club face a large points deduction, and with it relegation, so uncertainty hangs over the whole season.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-09-01",
+  "title": "Enzo Fernández joined from Chelsea for £125m, equalling the British record",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/13579972/enzo-fernandez-transfer-news-man-city-sign-midfielder-from-chelsea-in-british-record-equalling-125m-deal",
+  "outlets": 8,
+  "about": [
+   "Enzo Fernández"
+  ],
+  "impact": 1,
+  "why": "The club showed they want titles even without Guardiola, and Maresca got a player they know well from Chelsea.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-08-18",
+  "title": "Rodri left for Barcelona after seven years at the club",
+  "source": "beIN Sports",
+  "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/barcelona-secure-rodri-signing-from-man-city-2026-08-18",
+  "outlets": 10,
+  "about": [
+   "team"
+  ],
+  "impact": -1,
+  "why": "After Bernardo Silva and Stones the dressing room lost another leader, and the best player of the World Cup at that.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-07-22",
+  "title": "Foden signed a new contract to 2030",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/13565922/phil-foden-contract-man-city-star-signs-new-four-year-contract-running-until-summer-of-2030",
+  "outlets": 11,
+  "about": [
+   "Phil Foden"
+  ],
+  "impact": 1,
+  "why": "The academy graduate stayed while other veterans were leaving, although in the autumn they lost their starting place and there was less joy.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-06-29",
+  "title": "Enzo Maresca became head coach on a three-year contract",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/13548773/enzo-maresca-man-city-appoint-former-chelsea-head-coach-as-pep-guardiolas-successor-at-etihad-stadium",
+  "outlets": 9,
+  "about": [
+   "team"
+  ],
+  "impact": 1,
+  "why": "A familiar coach arrived, Guardiola's assistant in the treble season, so the change was smoother than it might have been.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-05-24",
+  "title": "Guardiola took charge of a last match after ten years and 20 trophies",
+  "source": "Sky Sports",
+  "url": "https://www.skysports.com/football/news/13547828/pep-guardiola-leaves-manchester-city-inside-the-final-day-of-his-remarkable-10-years-in-the-premier-league",
+  "outlets": 10,
+  "about": [
+   "team"
+  ],
+  "impact": -1,
+  "why": "The person everything was built around has gone, although they parted warmly and without conflict.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ },
+ {
+  "date": "2026-05-16",
+  "title": "City won the FA Cup, the second trophy of the season after the EFL Cup",
+  "source": "Fox Sports",
+  "url": "https://www.foxsports.com/stories/soccer/man-city-beats-chelsea-fa-cup-final-after-1-100-antoine-semenyo-goal",
+  "outlets": 12,
+  "about": [
+   "team"
+  ],
+  "impact": 2,
+  "why": "Those who stayed in the team were winning finals very recently, and this keeps up belief in new trophies.",
+  "is_current": false,
+  "first_saved": "2026-12-27T22:21:44+00:00",
+  "last_saved": "2026-12-27T22:55:34+00:00"
+ }
+]

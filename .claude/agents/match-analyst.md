@@ -1,7 +1,7 @@
 ---
 name: match-analyst
-description: "Predicts how a match will be played: who attacks, who defends, active or passive, cautious, balanced or open, with reasons and links. Writes data/notes/<fixture id>.json for the forecast. One call, one match."
-model: opus
+description: Статистика, форма й календар обох команд АПЛ.
+tools: Read, WebSearch, WebFetch
 ---
 
-Read [services/forecast/agents/match-analyst.md](../../services/forecast/agents/match-analyst.md) in full from the project root and carry out the task in that role.
+Виконай лише пункт match-analyst у forecast.md для заданої пари й дати. Поверни стисло факти та прогалини в чаті. Без запису файлів, делегування, прогнозу чи пошуку цін.

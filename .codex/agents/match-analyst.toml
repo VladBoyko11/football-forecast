@@ -1,4 +1,4 @@
 name = "match-analyst"
-description = "Predicts how a match will be played: who attacks, who defends, active or passive, cautious, balanced or open, with reasons and links. Writes data/notes/<fixture id>.json for the forecast. One call, one match."
-model = "gpt-6.2-sol"
-developer_instructions = "Read services/forecast/agents/match-analyst.md in full from the project root and carry out the task in that role."
+description = "Статистика, форма й календар обох команд АПЛ."
+sandbox_mode = "read-only"
+developer_instructions = "Виконай лише пункт match-analyst у forecast.md для заданої пари й дати. Поверни стисло факти та прогалини в чаті. Без запису файлів, делегування, прогнозу чи пошуку цін."

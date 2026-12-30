@@ -1,4 +1,4 @@
-"""Compare both teams’ Premier League results by tempo, formation and starters before a fixture."""
+"""Compare both teams’ Premier League results by tempo, activity, formation and starters before a fixture."""
 from argparse import ArgumentParser
 from collections import defaultdict
 from dataclasses import dataclass
@@ -13,18 +13,21 @@ from services.match_data.matches import CURRENT_SEASON, standing
 from services.match_data.positions import lineup_roles, role_starts
 from services.match_data.source import SourceError
 from services.model.character import TEMPOS, real_tempo
-from services.model.events import load_games
+from services.model.activity import behaviour
+from services.model.events import SIDES, load_games
+from services.teams.chances import activity_rule, activity_table, counts_pair, created_table, kind_text, norms_table
 
 SMALL_SAMPLE = 3
+UPPER_HALF = 10
 
 
 @dataclass(frozen=True)
 class Evidence:
     match: object
     lineup: object
+    game: object
     tempo: str
     index: float
-    possession: float
     place: int
     shared: int
     same_role: int
@@ -49,14 +52,12 @@ def evidence(team, games):
             continue
         game = by_id.get(match.id)
         index, tempo = (real_tempo(game, games) if game else None) or (None, MISSING)
-        side = int(match.away_id == club_id)
-        possession = game.sides[side].get('possession') if game else None
         place = (standing(match.opponent_id(club_id), CURRENT_SEASON) or {}).get('overall', {}).get('position')
         ids = {player.player_id for player in lineup.starters}
         shared = len(selected & ids) if len(ids) == len(selected) == 11 else None
         past = lineup_roles(lineup)
         same_role = sum(past.get(key) == role for key, role in roles.items()) if past and roles else None
-        found.append(Evidence(match, lineup, tempo, index, possession, place, shared, same_role))
+        found.append(Evidence(match, lineup, game, tempo, index, place, shared, same_role))
     return found
 
 
@@ -109,13 +110,26 @@ def player_fit(team):
     return table(['Starter', 'Role', 'Most frequent role', 'Starts in role', 'Starts with known roles'], rows)
 
 
-def match_rows(club_id, matches):
+def activity_groups(club_id, venue, matches):
+    """Group games with statistics by venue and by the half of the table the opponent is in now."""
+    found = [(item, (item.game, int(item.match.away_id == club_id))) for item in matches if item.game]
+    here = [(item, pair) for item, pair in found if item.match.venue(club_id) == venue]
+    parts = {'Season': found, venue.capitalize(): here}
+    for name, group in tuple(parts.items()):
+        parts[f'{name}, opponents in places 1–{UPPER_HALF}'] = [(item, pair) for item, pair in group if item.place and item.place <= UPPER_HALF]
+        parts[f'{name}, opponents below place {UPPER_HALF}'] = [(item, pair) for item, pair in group if item.place and item.place > UPPER_HALF]
+    return {name: [pair for _, pair in group] for name, group in parts.items()}
+
+
+def match_rows(club, matches):
+    club_id = club.id
     for item in sorted(matches, key=lambda item: (item.place or 99, item.match.kickoff)):
-        match = item.match
+        match, side = item.match, int(item.match.away_id == club_id)
         tempo = f'{number(item.index)} {item.tempo}' if item.index is not None else MISSING
-        possession = f'{item.possession:.0f}%' if item.possession is not None else MISSING
+        pairs = [counts_pair(item.game, side, key) if item.game else MISSING for key in ('possession', 'big_chances', 'box_shots', 'box_entries')]
+        kind = kind_text(behaviour(item.game), SIDES[side], (club.name, match.opponent(club_id))) if item.game else MISSING
         yield (item.place or MISSING, match.opponent(club_id), day(match.kickoff), match.venue(club_id),
-               result_letter(match, club_id), '%d:%d' % match.goals(club_id), tempo, possession,
+               result_letter(match, club_id), '%d:%d' % match.goals(club_id), tempo, *pairs, kind,
                item.lineup.formation or MISSING, item.shared if item.shared is not None else MISSING,
                item.same_role if item.same_role is not None else MISSING)
 
@@ -124,7 +138,8 @@ def report(fixture, teams, games):
     parts = [f'Fixture {fixture.id}. Lineup key: {lineup_key(fixture, teams)}',
              'Premier League this season. Scores and results are from each team’s perspective. '
              'Tempo 1.00 is the league norm for shots and touches in the box. '
-             f'Fewer than {SMALL_SAMPLE} matches is a small sample. {MISSING} means missing data.']
+             f'Fewer than {SMALL_SAMPLE} matches is a small sample. {MISSING} means missing data.',
+             '## Active or passive', activity_rule(), norms_table(games)]
     for team, venue in zip(teams, ('home', 'away')):
         lineup = team.lineup
         kind = 'Official' if lineup.is_official else 'Expected'
@@ -132,10 +147,13 @@ def report(fixture, teams, games):
         if not lineup.is_formation_known:
             shape += ' (formation pending, last league formation used for the forecast)'
         matches = evidence(team, games)
+        behaviours = activity_groups(team.club.id, venue, matches)
         parts.extend([f'## {team.club.name}, {venue}', f'{kind} lineup, {shape}, {len(lineup.starters)} starters.',
-                      player_fit(team), comparison(team, venue, matches),
-                      table(['Place', 'Opponent', 'Date', 'Venue', 'Result', 'Score', 'Tempo', 'Possession',
-                             'Formation', 'Shared starters', 'Same role'], match_rows(team.club.id, matches))])
+                      f'### {team.club.name}: who attacked and who defended', 'A pair is this team : its opponents, per match.',
+                      created_table(behaviours), activity_table(behaviours, games),
+                      f'### {team.club.name}: starters and tempo', player_fit(team), comparison(team, venue, matches),
+                      table(['Place', 'Opponent', 'Date', 'Venue', 'Result', 'Score', 'Tempo', 'Possession', 'Big chances', 'Box shots', 'Box entries',
+                             'Kind of game', 'Formation', 'Shared starters', 'Same role'], match_rows(team.club, matches))])
     return '\n\n'.join(parts)
 
 

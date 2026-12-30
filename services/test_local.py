@@ -16,7 +16,7 @@ from services.match_data.source import SourceError
 from services.model.events import load_games
 from services.model.markets import Priced
 from services.test_events import WILD, season
-from services.test_readers import AWAY, HOME, KICKOFF, SmallCache, raw
+from services.test_readers import AWAY, HOME, KICKOFF, SmallCache, fantasy, raw
 
 UTC = timezone.utc
 NOW = datetime(CURRENT_SEASON, 11, 2, 12, tzinfo=UTC)
@@ -24,7 +24,7 @@ CLUBS = find_club('arsenal'), find_club('chelsea')
 FIXTURE = Match('91', NOW + timedelta(hours=2), CURRENT_SEASON, 'Premier League', True, False, False,
                 '3', '8', 'Arsenal', 'Chelsea', None, None, None)
 SOURCES = ['https://www.premierleague.com/en/news']
-NOTE = dict(fixture_id=FIXTURE.id, observed_at=NOW.isoformat(), tempo='cautious', confidence='high', deep_side='away',
+NOTE = dict(fixture_id=FIXTURE.id, observed_at=NOW.isoformat(), tempo='cautious', confidence='high', activity='passive', attacking_side='home', deep_side='away',
             summary='Chelsea wait in a low block.', alternate='An early goal opens the game.', sources=SOURCES)
 REJECTED = dict(market='total_cards', selection='over', line=4.5, why='A lenient referee was appointed today.')
 CARDS = dict(fixture_id=FIXTURE.id, observed_at=NOW.isoformat(), confidence='medium', summary='Both teams foul little.',
@@ -44,7 +44,23 @@ class MatchCharacterNote(TestCase):
     def test_complete_note_is_accepted(self):
         self.assertEqual(notes.check_character(NOTE, FIXTURE, NOW), NOTE)
         self.assertIsNone(notes.check_character(None, FIXTURE, NOW))
-        self.assertIsNotNone(notes.check_character(dict(NOTE, deep_side=None), FIXTURE, NOW))
+        for call in (dict(activity='active', attacking_side='both', deep_side=None), dict(activity='mixed', attacking_side='both', deep_side=None),
+                     dict(activity='mixed', attacking_side='away', deep_side=None), dict(activity='mixed', attacking_side='away', deep_side='home'),
+                     dict(activity='mixed', attacking_side=None, deep_side=None)):
+            self.assertIsNotNone(notes.check_character({**NOTE, **call}, FIXTURE, NOW), call)
+
+    def test_call_that_contradicts_itself_names_the_field(self):
+        for call, field in ((dict(activity='active', attacking_side='home', deep_side=None), 'attacking_side: an active game'),
+                            (dict(activity='active', attacking_side='both', deep_side='away'), 'deep_side: must be null'),
+                            (dict(activity='passive', attacking_side='both', deep_side=None), 'attacking_side: a passive game'),
+                            (dict(activity='passive', attacking_side='home', deep_side=None), 'deep_side: must be away'),
+                            (dict(activity='passive', attacking_side='away', deep_side='away'), 'deep_side: must be home'),
+                            (dict(activity='mixed', attacking_side='home', deep_side='home'), 'deep_side: the attacking team'),
+                            (dict(activity='lively'), 'activity: lively'), (dict(attacking_side='nobody'), 'attacking_side: nobody'),
+                            (dict(activity='passive', attacking_side=None), 'attacking_side: a passive game'),
+                            (dict(activity='active', attacking_side=None, deep_side=None), 'attacking_side: an active game')):
+            with self.assertRaisesRegex(ValueError, field):
+                notes.check_character({**NOTE, **call}, FIXTURE, NOW)
 
     def test_every_mistake_names_its_field(self):
         for change, field in ((dict(summary=chr(1040)), 'English'), (dict(sources=[]), 'sources'), (dict(sources=['https://example.org/x']), 'example.org'),
@@ -118,10 +134,31 @@ class MatchAnalysis(TestCase):
         self.assertLess(sum(calm.means), sum(plain.means))
         self.assertGreater(calm.events['corners_taken'].home / calm.events['corners_taken'].away,
                            plain.events['corners_taken'].home / plain.events['corners_taken'].away)
-        self.assertIn('No clear tempo yet', local.character_text(plain, None, CLUBS))
-        text = local.character_text(calm, NOTE, CLUBS)
+        norms = {'passive': dict(matches=159, share=0.17, goals=2.03, over=0.31, of=933)}
+        without_call = local.character_text(plain, None, CLUBS, norms)
+        self.assertIn('No clear tempo yet', without_call)
+        self.assertIn('Nobody has judged yet who will attack', without_call)
+        self.assertRegex(without_call, r'By statistics (Arsenal|Chelsea) should have about 5\d% of the ball')
+        text = local.character_text(calm, NOTE, CLUBS, norms)
+        self.assertIn('**Passive game.** Arsenal keep the ball and attack, but should create few big chances. Chelsea defend.', text)
+        self.assertIn('17% of 933 league matches on record: 2.03 goals on average, over 2.5 in 31%', text)
         self.assertIn('Chelsea should sit deep', text)
         self.assertIn('1.90 : 1.50', text)
+
+    def test_every_kind_of_game_says_who_attacks(self):
+        names, empty = dict(home='Arsenal', away='Chelsea'), {name: dict(matches=0) for name in ('active', 'mixed', 'passive')}
+        for call, expected in ((('active', 'both', None), 'Active game.** Both teams attack'), (('mixed', 'both', None), 'Both teams attack in turns'),
+                               (('mixed', 'away', None), 'Chelsea attack more.'), (('mixed', 'home', 'away'), 'Arsenal attack more, Chelsea defend.'),
+                               (('mixed', None, None), 'Neither team clearly attacks.')):
+            note = dict(zip(('activity', 'attacking_side', 'deep_side'), call))
+            self.assertIn(expected, local.behaviour_text(note, empty, names))
+
+    def test_call_of_the_kind_of_game_does_not_move_the_numbers(self):
+        games, fixture = season(NOW), SimpleNamespace(home_id='4', away_id='5')
+        calls = (NOTE, dict(NOTE, activity='mixed'))
+        first, second = (local.analyse(games, fixture, NOW, (1.9, 1.5), note) for note in calls)
+        self.assertEqual(first.means, second.means)
+        self.assertEqual({key: (item.home, item.away) for key, item in first.events.items()}, {key: (item.home, item.away) for key, item in second.events.items()})
 
     def test_value_that_rests_on_the_call_is_marked(self):
         games, fixture = season(NOW), SimpleNamespace(home_id='4', away_id='5')
@@ -178,20 +215,27 @@ class SavedForecast(SmallCache):
 
     def test_forecast_with_both_notes_freezes_their_findings(self):
         teams = [SimpleNamespace(club=club) for club in CLUBS]
-        summary = dict(formation='4-3-3', official=False, starters=['A'], unavailable=[], news=[])
+        summary = dict(formation='4-3-3', official=False, starters=['A'], unavailable=[], news=[],
+                       ratings=[dict(name='A', rating=7.0, reliability='high')])
         quotes = [dict(market='total_cards', selection='over', line=4.5, odds=1.35), dict(market='total_cards', selection='under', line=4.5, odds=3.2),
                   dict(market='total_goals', selection='over', line=1.5, odds=1.5), dict(market='total_goals', selection='under', line=1.5, odds=2.6)]
+        self.save_schedules([raw('91', kickoff=FIXTURE.kickoff, score=None), raw('7', AWAY, HOME, kickoff=KICKOFF, score=(0, 3))])
         with mock.patch.object(local, 'refresh'), mock.patch.object(local, 'refresh_lineups'), mock.patch.object(local, 'utcnow', return_value=NOW), \
                 mock.patch.object(local, 'view_teams', return_value=teams), mock.patch.object(local, 'load_games', return_value=season(NOW)), \
                 mock.patch.object(local, 'referee_of', return_value=WILD), mock.patch.object(local, 'parse', return_value=dict(BOOK, quotes=quotes)), \
                 mock.patch.object(local, 'predict', return_value=local.Prediction([('Team strength', (1.6, 1.1), 'test')])), \
-                mock.patch.object(local, 'team_summary', side_effect=lambda team, cutoff: dict(summary, club=team.club.name)):
+                mock.patch.object(local, 'league_ratings', return_value=[]), \
+                mock.patch.object(local, 'team_summary', side_effect=lambda team, cutoff, ratings: dict(summary, club=team.club.name)):
             run_id, text = local.run(CLUBS, line={'url': 'saved'}, cards=CARDS, corners=CORNERS)
         self.assertEqual(load_run(run_id)['report'], text)
         self.assertEqual(load_run(run_id)['evidence']['counts'], {'cards': CARDS, 'corners': CORNERS})
         for note in (CARDS, CORNERS):
             self.assertIn(note['summary'], text)
         saved = load_run(run_id)['evidence']
+        self.assertEqual([(match['home'], match['score']) for match in saved['meetings']['matches']], [('Chelsea', '0:3')])
+        self.assertIn('Arsenal vs Chelsea since 2021/22: 1-0-0, goals 3:0', text)
+        self.assertEqual(saved['teams'][0]['ratings'], summary['ratings'])
+        self.assertEqual(set(saved['activity_norms']), {'active', 'mixed', 'passive'})
         self.assertEqual((saved['prices'][0]['market'], saved['prices'][0]['selection']), ('total_cards', 'over'))
         self.assertEqual((saved['pick']['market'], saved['pick']['selection']), ('total_goals', 'over'))
         self.assertIn('Rejected by the card analyst', text)
@@ -215,7 +259,7 @@ class SavedForecast(SmallCache):
     def test_review_settles_the_last_run_only(self):
         def evidence(odds):
             return {'observed_at': NOW.isoformat(), 'verdict': dict(result='home', home_goals=2, away_goals=1),
-                    'character': dict(tempo='cautious'),
+                    'character': dict(tempo='cautious'), 'analyst': NOTE,
                     'pick': dict(market='total_goals', selection='under', line=2.5, odds=odds), 'teams': [dict(club='Relegated Town'), dict(club='Chelsea')]}
         with mock.patch.object(local, 'utcnow', return_value=NOW):
             for odds in (1.5, 2.1):
@@ -229,10 +273,14 @@ class SavedForecast(SmallCache):
         self.assertTrue(found['won'])
         self.assertAlmostEqual(found['profit'], 1.1)
         self.assertIsNone(found['real_tempo'])
+        self.assertEqual((found['kind'], found['real_kind']), (('passive', 'home'), None))
+        shown = replace(game, sides=(dict(possession=65, big_chances=3), dict(possession=35, big_chances=2)))
+        self.assertEqual(review.kind_text(review.real_kind(shown), CLUBS), 'active, both attack')
+        self.assertIsNone(review.called_kind({name: value for name, value in NOTE.items() if name not in ('activity', 'attacking_side')}))
         left_the_league = replace(game, home_id='900')
         with contextlib.redirect_stdout(io.StringIO()) as output, mock.patch.object(review, 'load_games', return_value=[left_the_league]):
             review.main([])
-        self.assertIn('Relegated Town – Chelsea | 2:1 | 2:0 | yes | no', output.getvalue())
+        self.assertIn('Relegated Town – Chelsea | 2:1 | 2:0 | yes | no | cautious | — | passive, Relegated Town attack | — |', output.getvalue())
         self.assertIn('Bets settled 1, units +1.10', output.getvalue())
 
 
@@ -290,6 +338,29 @@ class Counts(SmallCache):
             stats = [{'teamId': HOME.id, 'stats': {'cornerTaken': 6}}, {'teamId': AWAY.id, 'stats': {'cornerTaken': 3}}]
             officials = {'matchOfficials': [{'type': 'Referee', 'official': {'name': WILD if number > 4 else 'Calm'}}]}
             self.save_match(str(number), stats=stats, match_events=sides, officials=officials)
+        risk = [{'property': 'suspension_risk', 'notes': 'This player currently has 9 Premier League yellow cards and will face a 2-match suspension on receiving their next.'}]
+        self.save_fantasy([fantasy('1', HOME, web_name='Captain', yellow_cards=10, scout_risks=risk),
+                           fantasy('2', AWAY, web_name='Calm', yellow_cards=4, scout_risks=[{'property': 'loan_ineligible', 'notes': 'x'}]),
+                           fantasy('3', AWAY, web_name='Second', corners_and_indirect_freekicks_order=2),
+                           fantasy('4', AWAY, web_name='First', corners_and_indirect_freekicks_order=1, status='i'),
+                           fantasy('5', AWAY, web_name='Gone', corners_and_indirect_freekicks_order=3, status='u')])
+
+    def test_card_report_names_players_near_a_ban_and_the_derby(self):
+        text = self.report('cards')
+        self.assertIn('| Arsenal | Captain | 9 | available | 0/5 | 2-match ban |', text)
+        self.assertNotIn('Calm | 4', text)
+        self.assertIn('## Derby\n\nLondon derby.', text)
+        self.assertNotIn('## Corner takers', text)
+        self.save_fantasy([])
+        self.assertIn('Nobody in either team', self.report('cards'))
+        self.assertIn('Not in the list of rivalries', counts.derby_text((HOME, find_club('everton'))))
+
+    def test_corner_report_names_the_takers_in_order(self):
+        text = self.report('corners')
+        first, second = (text.index(f'| {row} |') for row in ('Chelsea | 1 | First | injured | 0/5', 'Chelsea | 2 | Second | available | 0/5'))
+        self.assertLess(first, second)
+        self.assertNotIn('Gone', text)
+        self.assertNotIn('## Risk of suspension', text)
 
     def report(self, kind, referee=WILD):
         with mock.patch.object(counts, 'load_games', return_value=[

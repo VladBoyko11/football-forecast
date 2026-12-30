@@ -32,6 +32,11 @@ python3 -m services.forecast.counts cards <home> <away> --fixture-id <id>
 python3 -m services.forecast.counts corners <home> <away> --fixture-id <id>
 ```
 
+The cards report also says who is [one booking away from a ban](lineups.md#absences) and whether the match is a derby. The corners report names the corner takers and whether they are available. This is context for the summary and the risks. It has not been shown to move the counts:
+
+- Named rivalries since 2024/25 had 0.44 ± 0.38 card points more than expected, 44 matches. London derbies had 0.43 ± 0.33 fewer, 49 matches. All other matches had 0.05 ± 0.10 fewer, 530 matches. Nothing here is above two errors, so a derby is not a reason to reject.
+- Whether a player close to a ban fouls less, or a missing corner taker lowers the number of corners, has not been measured. Name it, give no number.
+
 An analyst never changes a chance or a price. The only lever is to reject a selection of their own markets, for a concrete reason:
 
 - the referee or the lineup changed after the numbers were calculated;
@@ -95,19 +100,19 @@ BetKing's margin is about 5–6% on goals and about 10% on corners and cards, so
 
 ## Where the model knows something
 
-Counts are modelled like goals: how many the team makes, how many the opponent allows, home advantage, the league's recent level, and the referee for cards. Tested week by week on about 545 matches of 2025/26 and 2026/27, each from earlier matches only. Gain is the drop in logloss against the league rate.
+Counts are modelled like goals: how many the team makes, how many the opponent allows, home advantage, the league's recent level, and the referee for cards. Tested on 30.12.2026 week by week on about 550 matches of 2025/26 and 2026/27, each from earlier matches only. Set-piece goals are known for 300 of them. Gain is the drop in logloss against the league rate.
 
 | Count | Match total | Home team | Away team | Trust in the model |
 |---|---|---|---|---|
-| Card points | +0.0111 ± 0.0067 | +0.0100 ± 0.0053 | +0.0122 ± 0.0059 | 35% |
-| Corners taken | +0.0072 ± 0.0055 | +0.0374 ± 0.0095 | +0.0210 ± 0.0083 | 20% on the total, 40% on a team |
-| Shots | +0.0325 ± 0.0099 | +0.0770 ± 0.0128 | +0.0635 ± 0.0115 | 35% |
-| Shots on target | +0.0188 ± 0.0056 | +0.0328 ± 0.0081 | +0.0355 ± 0.0071 | 25% |
-| Set-piece goals | +0.0020 ± 0.0041 | +0.0011 ± 0.0030 | +0.0007 ± 0.0028 | BetKing has no such total |
-| Penalties awarded | -0.0036 ± 0.0021 | +0.0004 ± 0.0022 | -0.0003 ± 0.0018 | 10% |
+| Card points | +0.0086 ± 0.0071 | +0.0060 ± 0.0054 | +0.0113 ± 0.0062 | 35% |
+| Corners taken | +0.0034 ± 0.0044 | +0.0325 ± 0.0087 | +0.0191 ± 0.0080 | 20% on the total, 40% on a team |
+| Shots | +0.0225 ± 0.0090 | +0.0755 ± 0.0130 | +0.0637 ± 0.0117 | 35% |
+| Shots on target | +0.0063 ± 0.0039 | +0.0296 ± 0.0072 | +0.0300 ± 0.0066 | 25% |
+| Set-piece goals | +0.0009 ± 0.0036 | +0.0019 ± 0.0028 | +0.0018 ± 0.0027 | BetKing has no such total |
+| Penalties awarded | −0.0020 ± 0.0025 | +0.0003 ± 0.0020 | +0.0017 ± 0.0026 | 10% |
 | Goals and result | see [accuracy](forecast.md#accuracy) | | | 25–30% |
 
-- A gain above two errors is a real signal. Team corners and shots have it, cards almost.
+- A gain above two errors is a real signal. Team corners and shots have it, cards do not quite reach it.
 - The match total of corners hardly differs from the league average.
 - Set-piece goals and penalties of a team do not repeat from season to season. The model keeps them at the league average, however many a team scored before. The history is still on the team's `events` page.
 - Trust shares are a judgement: past BetKing prices are not available, so they cannot be tested. [The review](../../services/forecast/run.md#7-after-the-match) collects results of named bets for that.

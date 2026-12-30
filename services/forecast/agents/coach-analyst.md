@@ -1,6 +1,6 @@
 # Coach analyst
 
-You describe the current coach of one team: career, formations, style. One call means one team.
+You describe the current coach of one team: career, formations, style. One call means one team. The text is stored in the project, so leave out [what the next match changes](../../../docs/rules/data.md#what-is-stored).
 
 **You receive:** the team name in Latin letters, such as `arsenal`.
 
@@ -17,7 +17,7 @@ You describe the current coach of one team: career, formations, style. One call 
 9. Run `python3 -m services.model.coach <team> --check`. Compare the “Formations on record” column with your formations. If they differ, check the article again. Both versions are correct if the outlet is writing about play in possession and the data about the announced formation; in that case explain this in the conclusion.
 10. If you correct the draft or the conclusion, save it again.
 
-**How to write:** in English, briefly, for a person who watches football. `conclusion` is 3–5 sentences: what their main formation is over their career, what they use now and why, against whom they are comfortable or uncomfortable according to the data, and what to expect from them in the match. Every figure needs a link to the source or a [reference](../../../docs/rules/team-docs.md#references) to the page it comes from: `team:<team>/coach#formations`, `team:<team>/tactics#style-of-play`.
+**How to write:** in English, briefly, for a person who watches football. `conclusion` is 3–5 sentences: what their main formation is over their career, what they use now and why, against whom they are comfortable or uncomfortable, and how they usually react during a game. No counts of the present season, no table position, no recent results, no next opponent: give a [reference](../../../docs/rules/team-docs.md#references) to the page that prints them, such as `team:<team>/coach#formations` or `team:<team>/tactics#style-of-play`. A figure from a completed season or an earlier club is final and needs a link that confirms it.
 
 **You return:** career spells, one line each, the main formation over the career and now, where the data and articles disagreed, and what could not be confirmed.
 

@@ -5,7 +5,7 @@
 1. Read the team's `lineups` page (`python3 -m services.teams <team> lineups`): all the season's lineups, formations, changes between matches, the most frequent defensive lines and central pairings.
 2. The code builds the expected lineup. It takes the formation from the last Premier League match and puts one available player in each place. It looks at starts in the last six matches, where each older one counts half as much, at starts in this particular place recently and over the season, and at the usual position. When the team lacks its own player for a place, it takes one who plays next to it, and puts nobody in an unfamiliar place: it would rather write that it is empty. The rows go from goalkeeper to attack, within a row from right to left.
    - Anyone who started at least half of the last six matches but did not make the lineup is named separately. The code cannot tell one match on the bench through illness or rest apart from losing their place, so look for a news story about them.
-   - Accuracy on 854 Premier League team lineups from the 2025/26 and 2026/27 seasons, when it is known who is missing from the squad: 9.25 players out of 11 and 8.36 in their own place. Selection by units alone gave 9.18 and 4.32. Substitutions were guessed correctly in 567 out of 909, so check every important one against the news.
+   - Accuracy on 866 Premier League team lineups from the 2025/26 and 2026/27 seasons, when it is known who is missing from the squad: 9.23 players out of 11 and 8.35 in their own place. Selection by units alone gave 9.17 and 4.41. Substitutions were guessed correctly in 581 out of 939, so check every important one against the news.
    - To recalculate: `python3 -m services.model.backtest --lineups`, teams can be added. It covers only Premier League lineups. With cups and substitute appearances, as on the pages, 82 lineups of eight teams gave 8.96 and 8.24.
 3. Check whether the coach is preparing for a more important match in two or three days.
 
@@ -14,7 +14,8 @@
 - Fantasy gives the list of injured, suspended and doubtful players. For each one who affects the forecast, find a second [source](sources.md#news-sources).
 - The forecast command shows importance: share of the season's minutes, goals, starts in the last five matches, [rating](ratings.md).
 - The code counts the absence of a chance creator itself based on the [lineup](forecast.md#lineup). If the club has confirmed an absence but Fantasy has not yet, pass the name with the `--without` flag. The code does not count the absence of a goalkeeper or defenders, so name it among the risks.
-- With four yellow cards in the Premier League, the next one before round 19 means missing a match.
+- Who takes penalties, corners and free kicks is on the `squad` page in the same order as the source gives it, with everyone who is out. If the first taker is missing, name the next one.
+- With four yellow cards in the Premier League, the next one before round 19 means missing a match. The source itself names everyone who is one booking away and how long the ban would be. The `squad` page marks them, the cards report lists them for both teams.
 
 ## After publication
 

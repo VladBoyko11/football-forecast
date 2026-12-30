@@ -184,7 +184,7 @@ def results(matches):
 
 def surplus(matches):
     """Return goal differences beyond the strength of the club in league matches the model has judged."""
-    expected = expected_history(league_history(), SEASONS[1:])
+    expected = expected_history(league_history(), SEASONS)
     found = []
     for one in matches:
         if one.match.is_league and one.match.id in expected:
@@ -196,7 +196,7 @@ def surplus(matches):
 
 def usual_spread():
     """Return how much one league match usually strays from the expected goal difference."""
-    expected = expected_history(league_history(), SEASONS[1:])
+    expected = expected_history(league_history(), SEASONS)
     return pstdev(match.home_goals - match.away_goals - (expected[match.id][0] - expected[match.id][1])
                   for match in league_history() if match.finished and match.id in expected)
 

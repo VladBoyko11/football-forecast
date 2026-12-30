@@ -1,6 +1,6 @@
 ---
 name: updater
-description: Refresh both clubs after a finished match and coordinate the affected specialists.
+description: "Brings the facts of a finished match into the project, checks that they are stored and reports what is missing. Does not collect news or assess morale."
 model: opus
 ---
 

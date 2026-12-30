@@ -1,18 +1,20 @@
-"""Team texts written by agents: docs/teams/<team>/profile.md, coach.json and morale.json. Older versions are in git history."""
+"""Texts written by agents. The profile and the coach are kept in docs/teams/<team>, older versions are in git history.
+
+A morale review is only a working file in data/morale, outside git: news change before every match. The forecast freezes the review it used.
+"""
 import json
 import re
 
 from services.context import files
 from services.context.files import encode, links_from, links_from_root, require_english, write
-from services.context.news import save_news
 
-FILES = {'profile': 'profile.md', 'coach': 'coach.json', 'morale': 'morale.json'}
-KINDS = tuple(FILES)
+STORED = {'profile': 'profile.md', 'coach': 'coach.json'}
+KINDS = (*STORED, 'morale')
 EXTERNAL_LINK = re.compile(r'"(https?://[^"\s]+)"|\]\((https?://[^)\s]+)\)')
 
 
 def text_file(club, kind):
-    return files.TEAMS / club.slug / FILES[kind]
+    return files.TEAMS / club.slug / STORED[kind] if kind in STORED else files.REVIEWS / f'{club.slug}.json'
 
 
 def team_text(club, kind):
@@ -30,23 +32,16 @@ def links_in(text):
 
 
 def stored_links(club):
-    """Return external links in the stored texts and news of the club."""
-    return {link for file in (files.TEAMS / club.slug).glob('*') if file.is_file() for link in links_in(file.read_text(encoding='utf-8'))}
+    """Return external links in the texts of the club."""
+    return {link for file in (text_file(club, kind) for kind in KINDS) if file.is_file() for link in links_in(file.read_text(encoding='utf-8'))}
 
 
 def save_text(club, kind, content):
-    """Store a checked text of a team. A review older than the stored one is refused, since only the latest is kept.
-
-    The whole text is checked before the news of a morale review is written, so a refused review changes nothing.
-    """
+    """Store a checked text of a team. A review older than the stored one is refused, since only the latest is kept."""
     file = text_file(club, kind)
     if kind == 'profile':
         return write(file, links_from(file.parent, content.rstrip() + '\n'))
     known = team_text(club, kind)
     if known and known['updated'] > content['updated']:
         raise ValueError(f'{club.name}: the stored {kind} review of {known["updated"]} is newer than {content["updated"]}')
-    text = encode(content)
-    require_english(text)
-    if kind == 'morale':
-        save_news(club, content['news'])
-    write(file, text)
+    write(file, encode(content))

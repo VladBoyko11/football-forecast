@@ -70,7 +70,7 @@
    "to": null,
    "role": "head coach",
    "formation": "4-2-3-1, 3-4-3",
-   "summary": "Came in after Michael Carrick, when the team were in the relegation zone. As of 27 December 2026 there is one win in eight matches, over Coventry, and bottom place in the Premier League.",
+   "summary": "Came in after Michael Carrick, when the team were in the relegation zone.",
    "url": "https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
   }
  ],
@@ -96,5 +96,5 @@
    "url": "https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
   }
  ],
- "conclusion": "Their main formation over their career is 4-2-3-1: [in the data](team:manchester-united/coach#formations) it is 180 matches of 293 where a formation is given, and only in Paris was 4-3-3 more frequent. At United they changed nothing, because Carrick played the same way: 4-2-3-1 in all 8 matches, although [at Arsenal](https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league) after the break the team were already playing with three defenders. Over their career they have been comfortable against Crystal Palace, 13-1-4, and Fulham, 7-0-0, and uncomfortable against Liverpool, 3-5-12, Manchester City, 6-5-12, and the 3-4-2-1 formation, 7-3-11 ([all opponents](team:manchester-united/coach#against-premier-league-clubs)), but almost all of this is still from the Tottenham days. So far United are playing below their strength under them, [−1.32 goals per Premier League match](team:manchester-united/coach#current-coach), but over six matches the standard error is 0.78, so this may still be chance. From the match expect a 4-2-3-1 with Fernandes behind the striker and attempts to keep the ball, and if the team are losing, a possible switch to three defenders."
+ "conclusion": "Pochettino's main formation over the career is [4-2-3-1](team:manchester-united/coach#formations), and only in Paris was 4-3-3 more frequent. At United nothing changed at first, because Carrick played the same way, although [at Arsenal](https://www.skysports.com/football/news/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league) after the break the team were already playing with three defenders. [Comfortable opponents](team:manchester-united/coach#against-premier-league-clubs) are Crystal Palace and Fulham, awkward ones Liverpool, Manchester City and teams in a 3-4-2-1, but almost all of this is still from the Tottenham days. How results compare with the strength of the club is on the [coach page](team:manchester-united/coach#current-coach). From the match expect a 4-2-3-1 with Fernandes behind the striker and attempts to keep the ball, and if the team are losing, a possible switch to three defenders."
 }

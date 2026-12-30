@@ -23,6 +23,12 @@ def saved(url):
     return cached(url, required=True)
 
 
+def final(url, moment):
+    """Return a response saved after the moment when the source stops changing it, otherwise None."""
+    file = cache_file(url)
+    return cached(url) if file.exists() and file.stat().st_mtime >= moment.timestamp() else None
+
+
 def all_pages(url, read):
     """Read every page of a list with the given function."""
     found, cursor = [], ''

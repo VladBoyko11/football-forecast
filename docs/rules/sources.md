@@ -6,14 +6,14 @@ Checked on 26.12.2026: availability, content and `robots.txt`. Add a new source 
 
 | Source | What we take | Limits |
 |---|---|---|
-| [Premier League API](https://www.premierleague.com), `sdp-prem-prod.premier-league-prod.pulselive.com/api` | Team matches in all competitions, tables with home and away, match and season statistics, referees, text commentary, xG, pressing, lineups, formations, substitutions, cards, coaches, squad sheets | There is no public documentation, the addresses may change. xG exists for the Premier League, not for cups or Europe |
-| [Premier League Fantasy](https://fantasy.premierleague.com), `fantasy.premierleague.com/api` | Injuries, suspensions, chance of playing, date of the news, players' xG and xA, form, yellow cards | Only Premier League players and statistics. News without details, sometimes late |
+| [Premier League API](https://www.premierleague.com), `sdp-prem-prod.premier-league-prod.pulselive.com/api` | Team matches in all competitions, tables with home and away, match and season statistics, half-time scores, minutes of goals, referees, text commentary, xG, big chances, shots from the box, entries, saves, pressing, lineups, formations, substitutions, cards, coaches, squad sheets | There is no public documentation, the addresses may change. xG exists for the Premier League, not for cups or Europe |
+| [Premier League Fantasy](https://fantasy.premierleague.com), `fantasy.premierleague.com/api` | Injuries, suspensions, chance of playing, date of the news, takers of penalties, corners and free kicks, joining date, players' xG and xA, form, yellow cards | Only Premier League players and statistics. News without details, sometimes late |
 | [BetKing](https://betkings.com.ua), the new address of `betking.com.ua` | Pre-match prices for the [best bet](betting.md) and settlement rules | Code never requests it. `robots.txt` closes addresses with parameters, and the price interface does not answer with rules for robots, so the agent only reads an open match page in the browser on the user's request |
-| [Fantasy archive](https://github.com/vaastav/Fantasy-Premier-League), MIT licence | BPS, minutes, xG and xA of every Premier League player for the 2021/22–2025/26 seasons (xG from 2022/23), for the [rating](ratings.md), [team strength](forecast.md#team-strength) and model testing | Updated three times a season, so the current season is taken from Fantasy directly |
+| [Fantasy archive](https://github.com/vaastav/Fantasy-Premier-League), MIT licence | BPS, minutes, xG and xA of every Premier League player for the 2024/25 and 2025/26 seasons, for the [rating](ratings.md), [team strength](forecast.md#team-strength) and model testing | Updated three times a season, so the current season is taken from Fantasy directly |
 
-The first two sources belong to the Premier League, need no key, and share the same club and player ids. The project uses them for personal use, moderately and with a cache. Do not publish copies of the data.
+The first two sources belong to the Premier League, need no key, and share the same club and player ids. The project uses them for personal use, moderately and with a cache. Do not publish copies of the data: this repository is public, so the [stored facts](../seasons/README.md) stay on this computer and out of git.
 
-The Premier League API allows 300 requests a minute and then responds with HTTP 429. The code waits and retries itself, but update one or two teams at a time. The first run on an empty cache is about 13,600 responses. At the limit of the source, 300 requests a minute, that takes about 45 minutes, because formations, styles, xG, cards, corners and the coaches' careers need many seasons. After that the cache works, and a refresh of two clubs usually takes under a minute. An interrupted first download is repeated from where the cache ends.
+The Premier League API allows 300 requests a minute and then responds with HTTP 429. The code waits and retries itself, but update one or two teams at a time. The first run on an empty cache is about 9,600 responses. At the limit of the source, 300 requests a minute, that takes about 35 minutes, because formations, styles, xG, cards, corners and the coaches' careers need several seasons. After that the cache works, final facts are [stored](../seasons/README.md) and not requested again, and a refresh of two clubs usually takes under a minute. An interrupted first download is repeated from where the cache ends.
 
 ### Gaps
 
@@ -52,7 +52,7 @@ For [morale](morale.md) and the reasons why a player is [not starting](lineups.m
 
 Independent, Standard and Telegraph are not blocked by `robots.txt`, but Claude's web search does not show them. Do not work around this; find the same story at another outlet.
 
-An outlet that is not listed here is only a hint about where to look for confirmation: do not link to it in the documents. The code checks the links in the morale and coach texts against this list and rejects unknown outlets. A link to an excluded site is refused in every analyst note, and in a team draft unless the club's stored texts or news already have it. For other teams, add their official websites when [adding a team](team-docs.md#a-new-team).
+An outlet that is not listed here is only a hint about where to look for confirmation: do not link to it in the documents. The code checks the links in the morale and coach texts against this list and rejects unknown outlets. A link to an excluded site is refused in every analyst note, and in a team draft unless the club's stored texts already have it. For other teams, add their official websites when [adding a team](team-docs.md#a-new-team).
 
 ## Possible later additions
 

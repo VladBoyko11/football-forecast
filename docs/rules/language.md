@@ -1,6 +1,6 @@
 # Language
 
-Everything stored in the project is written in English: documentation, team texts, news, match characters, forecasts, plans, agent roles, code and tests. One language keeps search, links and checks reliable.
+Everything stored in the project is written in English: documentation, team texts, match characters, forecasts, plans, agent roles, code and tests. One language keeps search, links and checks reliable.
 
 - Reply to the user in the user's language. Only the stored text is in English.
 - Translate the meaning of a foreign source, do not copy the original wording. Keep the link.

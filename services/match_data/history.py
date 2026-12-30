@@ -1,4 +1,4 @@
-"""Season and match statistics of every Premier League player since 2021/22.
+"""Season and match statistics of every Premier League player in the covered seasons.
 
 Past seasons come from the Fantasy archive, the current one from Fantasy and match statistics.
 """
@@ -9,8 +9,8 @@ from services.match_data.matches import CURRENT_SEASON, PAST_SEASONS, league_mat
 from services.match_data.memory import remembered
 from services.match_data.snapshots import archive_url, cached, player_url, saved
 from services.match_data.squads import fantasy_players
+from services.match_data.stored import season_facts
 
-CHANCE_SEASONS = tuple(season for season in PAST_SEASONS if season >= 2022)
 FANTASY_POSITIONS = {'1': 'GK', '2': 'DF', '3': 'MF', '4': 'FW'}
 
 
@@ -41,6 +41,9 @@ def season_line(raw):
 @remembered
 def season_lines(season):
     """Return {player id: SeasonLine}, without those who have no position. The id is the same in every season and source."""
+    stored = season_facts(season).get('players')
+    if stored:
+        return {player: SeasonLine(*line) for player, line in stored.items()}
     rows = fantasy_players() if season == CURRENT_SEASON else history_rows(season, 'players_raw')
     lines = ((str(raw['code']), season_line(raw)) for raw in rows)
     return {player: line for player, line in lines if line.position != '—'}
@@ -100,8 +103,8 @@ def current_chances():
 
 @remembered
 def league_chances():
-    """Return {match id: expected goals of the home and the away team} since 2022/23."""
-    past = {match_id: goals for season in CHANCE_SEASONS for match_id, goals in archive_chances(season).items()}
+    """Return {match id: expected goals of the home and the away team} of every covered season."""
+    past = {match_id: goals for season in PAST_SEASONS for match_id, goals in archive_chances(season).items()}
     return {**past, **current_chances()}
 
 

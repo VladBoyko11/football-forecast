@@ -4,7 +4,7 @@
 
 ## Results by season
 
-{Five past seasons and the current one: competition and how far they got. If they did not play, say so.}
+{Two past seasons and the current one: competition and how far they got. If they did not play, say so.}
 
 | Season | Competition | Stage reached | Matches | W-D-L | Goals | Points per match | Home | Away |
 |---|---|---|---|---|---|---|---|---|

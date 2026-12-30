@@ -43,8 +43,7 @@ class Classifications(TestCase):
     def test_partial_commentary_cannot_create_zero(self):
         self.assertFalse(r.goal_counts(GAME, [GOAL, CORNER]))
         page = {'pagination': {'_next': 'p2'}, 'data': [GOAL, CORNER, PENALTY]}
-        with mock.patch.object(r, 'feed', side_effect=[page, None]):
-            self.assertEqual(r.commentary(GAME, False), [])
+        self.assertEqual(r.commentary(GAME, mock.Mock(side_effect=[page, None])), [])
 
     def test_use_team_totals_not_empty_detailed_metrics(self):
         stats = {'yellowCard': 0, 'redCard': 0, 'totalYelCard': 2, 'totalRedCard': 1,
@@ -73,8 +72,7 @@ class Classifications(TestCase):
         self.assertEqual(points(), 0)
 
     def test_empty_events_and_empty_stats_do_not_indicate_coverage(self):
-        with mock.patch.object(r, 'feed', side_effect=[[], {'homeTeam': {'cards': []}}, None]):
-            rows = r.extract(replace(GAME, home_goals=0, away_goals=0))
+        rows = r.extract(replace(GAME, home_goals=0, away_goals=0), mock.Mock(side_effect=[[], {'homeTeam': {'cards': []}}, None]))
         self.assertTrue(all(value is None for row in rows for value in row[2:-1]))
 
 
@@ -90,15 +88,16 @@ class MatchCounts(TestCase):
     def test_counts_of_both_sides_from_one_match(self):
         stats = [{'teamId': '3', 'stats': {'wonCorners': 5}}, {'teamId': '14', 'stats': {'wonCorners': 4}}]
         page = {'data': [GOAL, CORNER, PENALTY], 'pagination': {}}
-        with mock.patch.object(r, 'feed', side_effect=[stats, {}, page]) as feed:
+        read = mock.Mock(side_effect=[stats, {}, page])
+        with mock.patch.object(r, 'extract', side_effect=lambda match, _, real=r.extract: real(match, read)):
             counts = r.match_counts(GAME)
             self.assertEqual(r.match_counts(GAME), counts)
-        self.assertEqual(feed.call_count, 3)
+        self.assertEqual(read.call_count, 3)
         self.assertEqual((counts['3']['corners'], counts['14']['corners']), (5, 4))
         self.assertEqual((counts['3']['corner_goals'], counts['14']['penalty_goals']), (1, 1))
         self.assertIsNone(counts['3']['yellow_events'])
 
     def test_unfinished_match_and_two_clubs_outside_the_league_give_nothing(self):
-        with mock.patch.object(r, 'feed', side_effect=AssertionError('read')):
+        with mock.patch.object(r, 'extract', side_effect=AssertionError('read')):
             self.assertEqual(r.match_counts(replace(GAME, id='later', finished=False)), {})
             self.assertEqual(r.match_counts(replace(GAME, home_id='900', away_id='901')), {})

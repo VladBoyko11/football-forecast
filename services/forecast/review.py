@@ -7,6 +7,7 @@ from services.match_data.clubs import find_club
 from services.match_data.markdown import KYIV, MISSING, day, day_and_time, score, table
 from services.match_data.matches import CURRENT_SEASON, team_matches
 from services.match_data.source import SourceError
+from services.model.activity import BOTH, SIDES, behaviour
 from services.model.character import real_tempo
 from services.model.events import METRICS, load_games
 from services.model.markets import is_won, title
@@ -15,6 +16,25 @@ from services.model.verdict import LINE, result_of
 
 def mark(value):
     return MISSING if value is None else 'yes' if value else 'no'
+
+
+def called_kind(note):
+    """Return (activity, attacking side) the analyst called. Runs before this call existed have none."""
+    return (note['activity'], note['attacking_side']) if note and 'activity' in note else None
+
+
+def real_kind(game):
+    known = behaviour(game)
+    return known and (known.activity, known.attacking_side)
+
+
+def kind_text(kind, names):
+    if kind is None:
+        return MISSING
+    activity, side = kind
+    if side is None:
+        return activity
+    return f'{activity}, ' + ('both attack' if side == BOTH else f'{names[SIDES.index(side)]} attack')
 
 
 def review(run, game, games):
@@ -27,7 +47,7 @@ def review(run, game, games):
     called = verdict['home_goals'], verdict['away_goals']
     return dict(score=score, called=called, result=result_of(*score) == verdict['result'],
                 total=(sum(score) > LINE) == (sum(called) > LINE), tempo=evidence['character']['tempo'],
-                real_tempo=(real_tempo(game, games) or (None, None))[1], pick=pick, won=won,
+                real_tempo=(real_tempo(game, games) or (None, None))[1], kind=called_kind(evidence['analyst']), real_kind=real_kind(game), pick=pick, won=won,
                 profit=None if won is None else pick['odds'] - 1 if won else -1)
 
 
@@ -76,10 +96,11 @@ def main(args=None):
         names, pick = [team['club'] for team in run['evidence']['teams']], item['pick']
         rows.append((day(datetime.fromisoformat(run['kickoff'])), ' – '.join(names), '%d:%d' % item['called'], '%d:%d' % item['score'],
                      mark(item['result']), mark(item['total']), item['tempo'], item['real_tempo'] or MISSING,
+                     kind_text(item['kind'], names), kind_text(item['real_kind'], names),
                      title(pick['market'], pick['selection'], pick['line'], *names) if pick else MISSING,
                      mark(item['won']), MISSING if item['profit'] is None else f"{item['profit']:+.2f}"))
     print(table(['Date', 'Match', 'Forecast', 'Score', 'Result right', 'Side of 2.5 right', 'Tempo called', 'Real tempo',
-                 'Bet', 'Won', 'Units'], rows))
+                 'Game called', 'Real game', 'Bet', 'Won', 'Units'], rows))
     settled = [item['profit'] for _, item in found if item['profit'] is not None]
     print(f'\nBets settled {len(settled)}, units {sum(settled):+.2f}.')
 

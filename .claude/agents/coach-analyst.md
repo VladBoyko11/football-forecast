@@ -1,6 +1,6 @@
 ---
 name: coach-analyst
-description: "Premier League team coach analyst. Describes the current coach's career, which formations they played at each club and play now, and their style, with links. One call, one team."
+description: "Premier League team coach analyst. Describes the current coach's career, which formations they played at each club and play now, and their style, with links and without counts of the present season. One call, one team."
 model: opus
 ---
 

@@ -1,9 +1,9 @@
-"""Meetings with every club of the league since 2021/22: head-to-head.md."""
+"""Meetings with every club of the league, looked up at the last refresh: head-to-head.md."""
 from services.match_data.analysis import VENUE_NAMES, record, result_letter
 from services.match_data.clubs import CLUBS
 from services.match_data.markdown import MISSING, day, number, score, table
-from services.match_data.matches import SEASONS, season_name
-from services.match_data.meetings import finished_matches, meetings
+from services.match_data.matches import season_name
+from services.match_data.meetings import MEETING_SEASONS, finished_matches, meetings
 
 
 def anchor(name):
@@ -40,7 +40,7 @@ def render(club):
                     [summary_row(club, rival, matches) for rival, matches in known])
     sections = '\n\n'.join(f'### {rival.name}\n\n{matches_table(club, matches)}' for rival, matches in known)
     note = f'\n\nNo recorded meetings with these clubs: {absent}.' if absent else ''
-    return f'''Available official games since {season_name(SEASONS[0])} against current Premier League clubs. W-D-L and goals — from this team's perspective. Neutral finals and semi-finals are excluded from “home” and “away”. [Source gaps](docs/rules/sources.md#gaps) affect the Championship and super cups. Interpretation — in [forecast rules](docs/rules/forecast.md#head-to-head).
+    return f'''Looked up from the source at the last refresh, not stored in the project. Available official games since {season_name(played[0].season if played else MEETING_SEASONS[0])} against current Premier League clubs. W-D-L and goals — from this team's perspective. Neutral finals and semi-finals are excluded from “home” and “away”. [Source gaps](docs/rules/sources.md#gaps) affect the Championship and super cups. Interpretation — in [forecast rules](docs/rules/forecast.md#head-to-head).
 
 ## Summary
 

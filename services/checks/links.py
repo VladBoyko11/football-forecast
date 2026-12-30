@@ -3,6 +3,7 @@
 References to printed team pages, like team:arsenal/form#summary, are checked in files and in the JSON texts of the teams.
 Run python3 -B -m services.checks.links.
 """
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
@@ -11,6 +12,7 @@ import sys
 
 from services.context.texts import text_file
 from services.match_data.clubs import CLUBS, find_club
+from services.match_data.markdown import now
 from services.match_data.robots import link_errors
 from services.match_data.source import ROOT, SourceError
 from services.teams.__main__ import page as team_page
@@ -20,6 +22,7 @@ START = 'AGENTS.md'
 CONTEXT = ('*.md', 'docs/**/*.md', 'forecasts/*.md', 'services/*.md', 'services/*/*.md', 'services/*/agents/*.md', '.claude/agents/*.md')
 EXAMPLES = ('docs/templates/team/', 'docs/templates/forecast.md')
 ENTRIES = ('CLAUDE.md', '.claude/agents/')
+FORECAST_DAY = re.compile(r'forecasts/(\d{4}-\d\d-\d\d)-')
 LINK = re.compile(r'(?<!!)\[[^\]]*\]\(([^)\s]+)\)')
 SCHEME = re.compile(r'([a-z]+):')
 KNOWN_SCHEMES = ('https', 'http', 'mailto', 'team')
@@ -71,8 +74,8 @@ def local_links(text, folder):
             yield target, (folder / name).resolve() if name else None, anchor
 
 
-def text_problems(text, folder, drafts=None):
-    """Check every link of a text that lies in the folder."""
+def text_problems(text, folder, drafts=None, has_pages=True):
+    """Check every link of a text that lies in the folder. Printed team pages are left out when the text is older than they are."""
     found = []
     for target, file, anchor in local_links(text, folder):
         if file and not file.exists():
@@ -81,12 +84,12 @@ def text_problems(text, folder, drafts=None):
             found.append(f'missing heading — {target}')
     schemes = ((target, SCHEME.match(target)) for target in LINK.findall(prose(text)))
     found += [f'unknown kind of link — {target}' for target, scheme in schemes if scheme and scheme[1] not in KNOWN_SCHEMES]
-    return found + reference_problems(prose(text), drafts)
+    return found + (reference_problems(prose(text), drafts) if has_pages else [])
 
 
 def json_problems():
-    """Check links in the coach and morale texts, which are written from the project root."""
-    files = [text_file(club, kind) for club in CLUBS for kind in ('coach', 'morale')]
+    """Check links in the coach texts, which are written from the project root."""
+    files = [text_file(club, 'coach') for club in CLUBS]
     return [f'{file.relative_to(ROOT)}: {problem}' for file in files if file.is_file()
             for problem in text_problems(file.read_text(encoding='utf-8'), ROOT)]
 
@@ -97,9 +100,15 @@ def outlet_problems():
     return [f'{LINKS_PAGE}: {problem}' for url in LINK.findall(text) if url.startswith('http') for problem in link_errors(url, url)]
 
 
+def is_past_forecast(name):
+    found = FORECAST_DAY.match(name)
+    return bool(found) and date.fromisoformat(found[1]) < now().date()
+
+
 def problems(path, root):
+    """Check one file. A forecast is not changed after its match, while the team pages it refers to are, so then those references are left out."""
     text = path.read_text(encoding='utf-8')
-    found = text_problems(text, path.parent)
+    found = text_problems(text, path.parent, has_pages=not is_past_forecast(path.relative_to(root).as_posix()))
     for name in BARE.findall(LINK.sub('', prose(text))):
         if (root / name).exists() or (path.parent / name).exists():
             found.append(f'mentioned without a link — {name}')

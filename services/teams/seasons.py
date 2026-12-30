@@ -1,4 +1,4 @@
-"""Five finished seasons and the current one: seasons.md."""
+"""Finished seasons and the current one: seasons.md."""
 from services.match_data.analysis import record
 from services.match_data.markdown import number, table
 from services.match_data.matches import SEASONS, league_matches, season_name, season_stats, standing, team_matches

@@ -12,7 +12,7 @@
 
 ## Matches by opponent
 
-{A separate section for each opponent with all matches since 2021/22.}
+{A separate section for each opponent with all matches of five earlier seasons and the current one.}
 
 | Date | Competition | Venue | Home | Score | Away | Outcome |
 |---|---|---|---|---|---|---|

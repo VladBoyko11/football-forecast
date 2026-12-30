@@ -11,3 +11,4 @@ _bmad/render/
 _bmad/custom/*.user.toml
 
 /data/
+/docs/seasons/*.json

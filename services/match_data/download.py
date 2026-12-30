@@ -5,19 +5,19 @@ python3 -m services.match_data.download refreshes every club and season. For one
 from datetime import date, datetime, timedelta, timezone
 
 from services.context.texts import team_text
-from services.match_data import restarts, source
+from services.match_data import facts, restarts, source
 from services.match_data.clubs import CLUBS
 from services.match_data.coaches import spell_seasons
-from services.match_data.history import CHANCE_SEASONS
 from services.match_data.matches import (
     CURRENT_SEASON, PAST_SEASONS, SEASONS, fetch_raw_matches, in_order, league_matches, match_settled, season_settled, standings, team_matches)
+from services.match_data.meetings import MEETING_SEASONS
 from services.match_data.memory import forget
 from services.match_data.snapshots import (
     LEAGUE, all_pages, archive_url, fantasy_url, managers_url, match_resources, player_url, standings_url, totals_url)
 from services.match_data.source import HOUR, SourceError, fetch, fetch_many, mark_unfinished, parse_csv, unfinished_refresh
 from services.match_data.squads import fantasy_players
+from services.match_data.stored import part, season_facts, season_file
 
-DETAILED_SEASONS = SEASONS[-4:]
 LINEUPS_EXPECTED = timedelta(hours=3)
 COMPLETE = 'complete-download'
 
@@ -27,12 +27,17 @@ def complete_file():
 
 
 def is_complete():
-    """Tell whether every club and season has ever been downloaded to the end."""
-    return complete_file().is_file()
+    """Tell whether every club and season has ever been downloaded to the end and is still there."""
+    return complete_file().is_file() and are_seasons_readable()
+
+
+def are_seasons_readable():
+    """Tell whether the season files hold what the code needs now. If one is lost or older than STATS, only a complete download can write it again."""
+    return all(season_facts(season) for season in PAST_SEASONS) and bool(season_facts(CURRENT_SEASON) or not season_file(CURRENT_SEASON).is_file())
 
 
 def refresh(clubs, *, fresh_schedule=False):
-    """Download new data of the clubs. The first time download every club and season, and repeat that if it was interrupted.
+    """Download new data of the clubs and store what is final. The first time download every club and season, and repeat that if it was interrupted.
 
     A fresh schedule is asked for even when the saved one is minutes old, to see the result of a match that has just ended.
     Until everything has arrived a marker names the teams, and a later refresh of other teams does not remove it for them.
@@ -47,6 +52,7 @@ def refresh(clubs, *, fresh_schedule=False):
         complete_file().write_text(f'{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S}\n', encoding='utf-8')
     refreshed = {club.slug for club in (CLUBS if is_full else clubs)}
     mark_unfinished([team for team in broken if team not in refreshed])
+    facts.store()
 
 
 def refresh_lineups(match):
@@ -101,15 +107,22 @@ def download_schedules(clubs, seasons, is_full, max_age):
     return in_order(games.values())
 
 
+def download_meetings(clubs):
+    """Look up the clubs' matches of older seasons for the head-to-head results. The model does not use these seasons."""
+    for club in clubs:
+        for season in MEETING_SEASONS:
+            if season not in SEASONS:
+                fetch_raw_matches(f'team={club.id}', season)
+    forget()
+
+
 def download_details(matches):
-    """Download statistics, line-ups, events and commentary, as deep as each season needs."""
+    """Download statistics, line-ups, events and commentary: of every league match, and of the cup matches of this season."""
     finished = [match for match in matches if match.finished]
-    detailed = [match for match in finished if match.season == CURRENT_SEASON or match.is_league and match.season in DETAILED_SEASONS]
-    fetch_many(refresh_match, detailed)
-    fetch_many(refresh_sheet, [match for match in finished if match.is_league and match.season not in DETAILED_SEASONS])
-    covered, (start, _) = {club.id for club in CLUBS}, restarts.window()
-    fetch_many(lambda match: restarts.extract(match, True), [
-        match for match in finished if match.kickoff >= start and {match.home_id, match.away_id} & covered])
+    fetch_many(refresh_match, [match for match in finished if (match.is_league or match.season == CURRENT_SEASON) and not facts.has_details(match)])
+    start, _ = restarts.window()
+    fetch_many(restarts.download_counts, [
+        match for match in finished if match.kickoff >= start and restarts.is_covered(match) and not part(match.id, 'counts')])
     for match in expected_lineups(matches):
         refresh_lineups(match)
 
@@ -117,11 +130,12 @@ def download_details(matches):
 def download_tables(clubs, seasons):
     """Download league tables and season totals of the clubs that played in the league."""
     for season in seasons:
-        fetch(standings_url(season), settled=season_settled(season))
+        if not facts.whole_table(season):
+            fetch(standings_url(season), settled=season_settled(season))
     forget()
     for season in seasons:
         for club in clubs:
-            if club.id in standings(season):
+            if club.id in standings(season) and club.id not in facts.whole_totals(season):
                 fetch(totals_url(club.id, season), settled=season_settled(season))
 
 
@@ -136,7 +150,7 @@ def download_players(clubs):
 def download_archive():
     """Download past seasons of every player."""
     for season in PAST_SEASONS:
-        for name in ('players_raw', *(('gws/merged_gw',) if season in CHANCE_SEASONS else ())):
+        for name in ('players_raw', 'gws/merged_gw'):
             fetch(archive_url(season, name), settled=season_settled(season), parse=parse_csv)
 
 
@@ -147,13 +161,14 @@ def download_careers(clubs):
         fetch_raw_matches(f'team={team_id}', season)
     forget()
     for team_id, season in careers:
-        fetch_many(refresh_sheet, [match for match in team_matches(team_id, season) if match.finished])
+        fetch_many(refresh_sheet, [match for match in team_matches(team_id, season) if match.finished and part(match.id, 'lineups') is None])
 
 
 def download(clubs, is_full, max_age=HOUR):
     """Download everything the pages of these clubs read. A complete download covers every season."""
     seasons = SEASONS if is_full else (CURRENT_SEASON,)
     download_details(download_schedules(clubs, seasons, is_full, max_age))
+    download_meetings(clubs)
     download_tables(clubs, seasons)
     if is_full:
         download_archive()

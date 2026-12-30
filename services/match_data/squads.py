@@ -4,12 +4,16 @@ from typing import Optional
 
 from services.match_data.memory import remembered
 from services.match_data.snapshots import cached, fantasy_url, match_resources, saved
+from services.match_data.stored import part
 
 FULL_TIME = 90
 POSITIONS = {'Goalkeeper': 'GK', 'Defender': 'DF', 'Midfielder': 'MF', 'Forward': 'FW'}
 UNAVAILABLE = {'i': 'injured', 's': 'suspended', 'u': 'left the club', 'n': 'unavailable'}
 DOUBTFUL = 'd'
 LIKELY_CHANCE = 50
+BAN_RISK = 'suspension_risk'
+DUTIES = {'Penalties': 'penalties_order', 'Corners and indirect free kicks': 'corners_and_indirect_freekicks_order',
+          'Direct free kicks': 'direct_freekicks_order'}
 
 
 @dataclass
@@ -69,6 +73,9 @@ class Availability:
     expected_goals: float
     expected_assists: float
     yellow_cards: int
+    joined: str = ''
+    ban_risk: str = ''
+    duties: tuple = ()
 
     @property
     def has_left(self):
@@ -168,8 +175,13 @@ def head_of(team):
 
 def raw_sheets(match_id):
     """Return {side: raw team sheet}, without the sides the source has not published."""
-    known = cached(match_resources(match_id)[1]) or {}
+    known = part(match_id, 'lineups') or cached(match_resources(match_id)[1]) or {}
     return {side: known[f'{side}_team'] for side in ('home', 'away') if known.get(f'{side}_team')}
+
+
+def raw_events(match_id):
+    """Return {'homeTeam', 'awayTeam': goals, cards and substitutions}, empty without data."""
+    return part(match_id, 'events') or cached(match_resources(match_id)[2]) or {}
 
 
 @remembered
@@ -187,7 +199,7 @@ def match_sheets(match_id):
 def match_lineups(match_id):
     """Return {side: line-up}. Without saved events a starter counts as playing the whole match."""
     known = raw_sheets(match_id)
-    events = (cached(match_resources(match_id)[2]) or {}) if known else {}
+    events = raw_events(match_id) if known else {}
     return {side: parse_lineup(raw, events.get(f'{side}Team') or {}) for side, raw in known.items()}
 
 
@@ -225,6 +237,9 @@ def parse_availability(raw):
         expected_goals=float(raw['expected_goals']),
         expected_assists=float(raw['expected_assists']),
         yellow_cards=raw['yellow_cards'],
+        joined=raw.get('team_join_date') or '',
+        ban_risk=next((risk.get('notes') or 'one booking from a ban' for risk in raw.get('scout_risks') or [] if risk.get('property') == BAN_RISK), ''),
+        duties=tuple((duty, raw[key]) for duty, key in DUTIES.items() if raw.get(key)),
     )
 
 
@@ -237,6 +252,17 @@ def fantasy_players():
 def availability(team_id):
     """Return {player id: Availability} for everyone Fantasy lists under the club."""
     return {str(raw['code']): parse_availability(raw) for raw in fantasy_players() if str(raw['team_code']) == team_id}
+
+
+def takers(statuses, duty):
+    """Return those who take the set piece in the order of the club, without players who left."""
+    found = [(order, status) for status in statuses.values() if not status.has_left for name, order in status.duties if name == duty]
+    return [status for _, status in sorted(found, key=lambda pair: (pair[0], pair[1].name))]
+
+
+def near_ban(statuses):
+    """Return players one booking away from a suspension by the source's own count."""
+    return sorted((status for status in statuses.values() if status.ban_risk and not status.has_left), key=lambda status: status.name)
 
 
 def departed(team_id):

@@ -4,10 +4,9 @@ from statistics import mean
 
 from services.match_data.analysis import record
 from services.match_data.markdown import mean as average, number, table
-from services.match_data.matches import CURRENT_SEASON, all_match_stats, league_history, season_name, team_matches
+from services.match_data.matches import CURRENT_SEASON, SEASONS, all_match_stats, league_history, season_name, team_matches
 from services.match_data.source import ROOT
 from services.match_data.squads import all_match_formations, team_lineups
-from services.model.formations import FORMATION_SEASONS
 from services.model.styles import METRICS, TRAITS, league_styles
 
 UNKNOWN = 'unknown'
@@ -83,7 +82,7 @@ All official matches this season {season_name(CURRENT_SEASON)}.
 
 {formation_table('Formation', own, club.id, stats)}
 
-{season_formations(club.id, FORMATION_SEASONS)}
+{season_formations(club.id, SEASONS)}
 
 ## Against opposing formations
 

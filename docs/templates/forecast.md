@@ -12,7 +12,7 @@
 
 ## Match character
 
-{Cautious, balanced or open, who sits deep, why, and what would turn the game. Compare each team’s results by tempo with the proposed formation and players. State sample sizes and missing evidence. Expected goals before and after the call.}
+{Who attacks, who defends, active, mixed or passive, cautious, balanced or open, why, and what would turn the game. For a passive game say separately whether goals are still likely. Compare each team’s results by tempo with the proposed formation and players. State sample sizes and missing evidence. Expected goals before and after the call.}
 
 ## Best bet
 
@@ -24,7 +24,7 @@
 
 ## Why
 
-{First, what changed the numbers: team strength, lineups, formations, match character. Then what only explains: form, ratings, defensive line, style, coaches, morale, European competitions, head to head. Each reason with a reference to a page and section, such as `team:arsenal/form#summary`.}
+{First, what changed the numbers: team strength, lineups, formations, match character. Then what only explains: form, ratings, defensive line, style, coaches, morale, European competitions, head to head as looked up for this match. Each reason with a reference to a page and section, such as `team:arsenal/form#summary`.}
 
 ## Calculation
 
@@ -33,7 +33,7 @@
 
 ## Lineups and absences
 
-{Both teams: who is not playing, who is doubtful, the source of each news story.}
+{Both teams: who is not playing, who is doubtful, whether a taker of penalties, corners or free kicks is missing, the source of each news story.}
 
 ## Lineup quality
 

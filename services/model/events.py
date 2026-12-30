@@ -43,8 +43,10 @@ METRICS = {
 }
 STATS = {'shots': 'totalScoringAtt', 'shots_on_target': 'ontargetScoringAtt', 'penalties': 'penaltyWon',
          'box_touches': 'touchesInOppBox', 'pressing': 'possWonAtt3rd', 'possession': 'possessionPercentage',
-         'entries': 'finalThirdEntries'}
-ZERO_WHEN_ABSENT = ('ontargetScoringAtt', 'penaltyWon', 'possWonAtt3rd')
+         'entries': 'finalThirdEntries', 'box_shots': 'attemptsIbox', 'box_entries': 'penAreaEntries', 'saves': 'saves',
+         'xg': 'expectedGoals', 'xg_on_target': 'expectedGoalsOnTarget'}
+BIG_CHANCES = ('bigChanceScored', 'bigChanceMissed')
+ZERO_WHEN_ABSENT = ('ontargetScoringAtt', 'penaltyWon', 'possWonAtt3rd', 'attemptsIbox', 'saves')
 
 
 @dataclass(frozen=True)
@@ -71,11 +73,17 @@ class Game:
 
 
 def side_counts(stats, restarts):
-    """Join statistics of one side with its cards, corners and set-piece goals."""
-    found = {}
+    """Join statistics of one side with its cards, corners and set-piece goals.
+
+    The source leaves out a count that is zero. Big chances are those scored and those missed.
+    """
+    found, is_known = {}, 'totalPass' in stats
     for name, key in STATS.items():
         value = stats.get(key)
-        found[name] = 0 if value is None and key in ZERO_WHEN_ABSENT and 'totalPass' in stats else value
+        found[name] = 0 if value is None and key in ZERO_WHEN_ABSENT and is_known else value
+    if found['xg_on_target'] is None and is_known and not found['shots_on_target']:
+        found['xg_on_target'] = 0
+    found['big_chances'] = sum(stats.get(key, 0) for key in BIG_CHANCES) if is_known else None
     set_pieces = [restarts.get(key) for key in ('corner_goals', 'free_kick_goals', 'penalty_goals')]
     return {**found, 'card_points': restarts.get('card_points'), 'corners_taken': restarts.get('corners_taken'),
             'set_piece_goals': None if None in set_pieces else sum(set_pieces)}

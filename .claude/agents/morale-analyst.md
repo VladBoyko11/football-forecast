@@ -1,6 +1,6 @@
 ---
 name: morale-analyst
-description: "Premier League team morale analyst. Researches recent events, checks the ranked archive and assesses the team and its players. One call, one team."
+description: "Premier League team morale analyst. Researches recent events afresh before a match and assesses the team and its players. Nothing is stored in docs. One call, one team."
 model: opus
 ---
 

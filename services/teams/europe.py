@@ -1,4 +1,4 @@
-"""European competitions since 2021/22: europe.md."""
+"""European competitions of the covered seasons: europe.md."""
 from services.match_data.analysis import VENUE_NAMES, record, result_letter
 from services.match_data.europe import FINAL, STAGES, european_history, finished_european, is_european, stage_name
 from services.match_data.markdown import MISSING, day, day_and_time, number, score, table

@@ -2,6 +2,7 @@
 from services.match_data.analysis import result_letter
 from services.match_data.clubs import CLUBS
 from services.match_data.markdown import MISSING, day, number, percent, score, table
+from services.match_data.matches import SEASONS, season_name
 from services.model.coach import (
     LEAST_SURPLUS, against, formation_groups, load, profile, results, surplus, surplus_text, usual_spread)
 
@@ -163,13 +164,13 @@ def render(club):
         return page(NO_COACH, NO_COACH, NO_COACH, NO_COACH, NO_COACH, NO_COACH)
     notice = f' The profile belongs to another coach, {found.stranger}, so it is omitted.' if found.stranger else ''
     if not found.data:
-        notice += ' Career not documented, only Premier League clubs since 2021/22, listed by the source are shown. Other clubs are excluded.'
+        notice += f' Career not documented, only Premier League clubs since {season_name(SEASONS[0])}, listed by the source are shown. Other clubs are excluded.'
     dated = sum(one.is_dated for one in found.matches)
     dates = f' Matches attributed by employment dates because the coach was unnamed — {dated}.' if dated else ''
     unmet = ', '.join(rival.name for rival, matches in rivals(found) if not matches and rival.id != club.id)
     return page(
         f'**{found.coach.name}**, at the club since {display_date(found.coach.joined)}, born {display_date(found.coach.born)}.{notice}',
-        f'{now_table(found)}\n\n“Above expectation” measures goal difference per Premier League game beyond team strength since 2022/23. If the sample differs from the row total, its size appears alongside the value. Differences below two standard errors may be random. Fewer than {LEAST_SURPLUS} matches yield no estimate.{dates}',
+        f'{now_table(found)}\n\n“Above expectation” measures goal difference per Premier League game beyond team strength since {season_name(SEASONS[0])}, without the first rounds. If the sample differs from the row total, its size appears alongside the value. Differences below two standard errors may be random. Fewer than {LEAST_SURPLUS} matches yield no estimate.{dates}',
         career_table(found),
         f'Current team compared with the full career on record.{unnamed_text(found)}\n\n{formations_table(found)}\n\n### By club\n\n{clubs_table(found)}\n\n'
         f'### Against opposing formations\n\nFull career on record.\n\n{rival_formations_table(found)}',

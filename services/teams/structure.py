@@ -1,7 +1,7 @@
 """Check that pages have the sections and columns of the templates: python3 -m services.teams.structure [team …]."""
 import sys
 
-from services.context.texts import KINDS, team_text
+from services.context.texts import STORED, team_text
 from services.match_data.clubs import CLUBS, find_club
 from services.match_data.source import ROOT, SourceError
 
@@ -44,7 +44,7 @@ def team_problems(club, page):
     """Compare every page of the team with its template. The page function builds a page by name."""
     names = sorted(file.stem for file in TEMPLATES.glob('*.md'))
     found = [problem for name in names for problem in page_problems(name, template(name), page(club, name))]
-    found += [f'no {kind} text' for kind in KINDS if team_text(club, kind) is None]
+    found += [f'no {kind} text' for kind in STORED if team_text(club, kind) is None]
     return [f'{club.slug}: {problem}' for problem in found]
 
 

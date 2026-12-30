@@ -5,7 +5,7 @@ from math import log
 import os
 import sys
 
-from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, fit, outcome
+from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, WARM_UP, fit, outcome
 from services.match_data.analysis import LINEUP_WINDOW, expected_lineup
 from services.match_data.clubs import find_club
 from services.match_data.history import league_chances
@@ -15,7 +15,7 @@ from services.match_data.positions import lineup_roles
 from services.match_data.source import SourceError
 from services.match_data.squads import team_lineups
 
-TUNING_SEASONS = (2023, 2024)
+TUNING_SEASONS = (2024,)
 TEST_SEASONS = (2025, 2026)
 HALF_LIVES = (150, 240, 365)
 STRENGTH_PRIORS = (3.0, 6.0)
@@ -41,10 +41,13 @@ def base_rates(matches, moment):
 
 
 def evaluate(matches, seasons, chances, **settings):
-    """Forecast every match only from earlier ones. Return averages for the model and for the base rates."""
+    """Forecast every match only from earlier ones. Return averages for the model and for the base rates.
+
+    The first matches of all are left out, as in expected_history: nothing before them tells how strong the teams are.
+    """
     rows, days = [], {}
-    for match in matches:
-        if match.season in seasons and match.finished:
+    for match in [match for match in matches if match.finished][WARM_UP:]:
+        if match.season in seasons:
             days.setdefault(match.kickoff.date(), []).append(match)
     for played in days.values():
         moment = min(match.kickoff for match in played)

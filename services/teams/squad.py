@@ -1,12 +1,11 @@
 """Players, recent line-ups and absences: squad.md."""
+from datetime import date
+
 from services.match_data.analysis import LAST, LINEUP_WINDOW, expected_lineup, player_seasons
 from services.match_data.lineup_text import expected_text
 from services.match_data.markdown import MISSING, number, table
 from services.match_data.matches import CURRENT_SEASON, team_matches
-from services.match_data.squads import availability, departed, team_lineups
-
-SUSPENSION_NEAR = 4
-SUSPENSION_ROUNDS = 19
+from services.match_data.squads import DUTIES, availability, departed, takers, team_lineups
 
 
 def position(status, season):
@@ -30,24 +29,37 @@ def departures(gone, players):
     return ', '.join(sorted(player.name for player in players.values() if player.player_id in gone)) or 'none'
 
 
-def fantasy_cells(status, is_near_ban):
+def with_status(status):
+    return status.name if status.label == 'available' else f'{status.name} ({status.label})'
+
+
+def takers_table(statuses):
+    """Show who takes set pieces, the first choice first."""
+    return table(['Set piece', 'Takers in order'],
+                 [(duty, ', '.join(map(with_status, takers(statuses, duty))) or MISSING) for duty in DUTIES])
+
+
+def joined(status):
+    return f'{date.fromisoformat(status.joined):%d.%m.%Y}' if status and status.joined else MISSING
+
+
+def fantasy_cells(status):
     if status is None:
         return MISSING, MISSING, MISSING, 'missing from Fantasy'
-    cards = f'{status.yellow_cards} ⚠' if is_near_ban and status.yellow_cards == SUSPENSION_NEAR else status.yellow_cards
+    cards = f'{status.yellow_cards} ⚠' if status.ban_risk else status.yellow_cards
     expected = f'{number(status.expected_goals, 1)}+{number(status.expected_assists, 1)}'
     return expected, number(status.form, 1), cards, status.label
 
 
-def players_table(players, statuses, gone, played, league_played):
-    is_near_ban = league_played < SUSPENSION_ROUNDS
+def players_table(players, statuses, gone, played):
     rows = [
         (player.name, player.position, f'{player.starts}/{played}', player.minutes, f'{player.recent_starts}/{LAST}',
-         player.recent_minutes, f'{player.goals}+{player.assists}', 
-         *fantasy_cells(statuses.get(player.player_id), is_near_ban))
+         player.recent_minutes, f'{player.goals}+{player.assists}', *fantasy_cells(statuses.get(player.player_id)),
+         joined(statuses.get(player.player_id)))
         for player in sorted(players.values(), key=lambda item: -item.minutes) if player.player_id not in gone
     ]
     return table(['Player', 'Position', 'Starts', 'Minutes', f'Starts in last {LAST}', f'Minutes in {LAST}',
-                  'Goals+assists', 'xG+xA in the Premier League', 'Form', 'League yellow cards', 'Status'], rows)
+                  'Goals+assists', 'xG+xA in the Premier League', 'Form', 'League yellow cards', 'Status', 'Joined'], rows)
 
 
 def render(club):
@@ -71,9 +83,15 @@ Formation from the last Premier League game. The model selects available players
 
 {expected_text(expected_lineup(league, statuses, gone, lineups), statuses)}
 
+## Set-piece takers
+
+From the club's order in Fantasy. It changes with injuries, so check the last matches.
+
+{takers_table(statuses)}
+
 ## Player form
 
-Minutes, goals and assists — in all official matches this season. xG, xA, yellow cards and “Form” (average Fantasy points over 30 days) — Premier League only. ⚠ — one booking short of suspension for five yellow cards. This rule applies through the 19th league game.
+Minutes, goals and assists — in all official matches this season. xG, xA, yellow cards and “Form” (average Fantasy points over 30 days) — Premier League only. ⚠ — the next booking brings a suspension, by the league's count. “Joined” — the date of joining the club.
 
-{players_table(players, statuses, gone, len(matches), len(league))}
+{players_table(players, statuses, gone, len(matches))}
 '''

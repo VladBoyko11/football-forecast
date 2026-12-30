@@ -8,13 +8,13 @@ from statistics import mean, pstdev
 from services.match_data.coaches import match_sides
 from services.match_data.europe import is_european
 from services.match_data.history import (
-    CHANCE_SEASONS, history_rows, match_appearances, match_key, season_line, season_lines)
+    history_rows, match_appearances, match_key, season_line, season_lines)
 from services.match_data.markdown import number, table
 from services.match_data.matches import PAST_SEASONS, SEASONS, league_history, season_name, team_matches
 from services.match_data.source import SourceError
 from services.match_data.positions import POSITION_VALUES, formation_roles, position_status
 from services.match_data.squads import all_match_formations, all_match_rows
-from services.model.formations import FORMATION_SEASONS, PRIOR_MATCHES, expected_history, shift
+from services.model.formations import PRIOR_MATCHES, expected_history, shift
 from services.model.goals import fit, outcome
 from services.model.lineup_quality import WEIGHTS
 from services.model.ratings import (
@@ -22,11 +22,11 @@ from services.model.ratings import (
     REGULAR_PART, SEASON_DECAY, USUAL_LINEUPS, baselines, full_season, standard_score)
 from services.model.verdict import choose, result_of
 
-LINEUP_TUNING_SEASONS = (2023, 2024)
+LINEUP_TUNING_SEASONS = (2024,)
 LINEUP_TEST_SEASON = 2025
 CHANCES_TEST_SEASONS = (2025, 2026)
 FIRST_TEST_MATCHES = 380
-VERDICT_SEASONS = (2023, 2024, 2025, 2026)
+VERDICT_SEASONS = (2025, 2026)
 NEWTON_STEPS = 20
 LEAST_MINUTES = 45
 LEAST_PLAYED = 6
@@ -72,7 +72,7 @@ def chances_check(history, expected):
 def lineup_changes(history):
     """Replay seasons and return {match id: creation of both line-ups against the usual ones}."""
     created, minutes, lineups, changes = defaultdict(float), defaultdict(float), defaultdict(list), {}
-    for season in CHANCE_SEASONS:
+    for season in PAST_SEASONS:
         for store in (created, minutes):
             for player in store:
                 store[player] *= SEASON_DECAY
@@ -103,7 +103,7 @@ def lineup_changes(history):
 
 def tuned_lineup_weight(history, expected, changes):
     """Find the weight that explains goals best on the tuning seasons, and its error."""
-    rows = [(goals, mean_goals, change) for match in history if match.season in LINEUP_TUNING_SEASONS and match.id in changes
+    rows = [(goals, mean_goals, change) for match in history if match.season in LINEUP_TUNING_SEASONS and match.id in changes and match.id in expected
             for goals, mean_goals, change in zip((match.home_goals, match.away_goals), expected[match.id], changes[match.id])]
     weight = 0.0
     for _ in range(NEWTON_STEPS):
@@ -125,7 +125,7 @@ def lineup_check(history, expected, changes):
 
 def formation_check(history, expected):
     """Replay matches day by day: a pair of formations is judged only by matches of earlier days."""
-    matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
+    matches = [match for match in history if match.id in expected and match.finished]
     known = dict(zip((match.id for match in matches), all_match_formations(matches)))
     surplus, count, pairs, seen = defaultdict(float), defaultdict(int), [], 0
     for _, day in groupby(matches, key=lambda match: match.kickoff.date()):
@@ -164,7 +164,7 @@ def rating_links():
 def recent_weight():
     """Explain the next match by the rating and by the last matches at once, return both weights."""
     total, minutes, rows = defaultdict(float), defaultdict(float), []
-    for season in CHANCE_SEASONS:
+    for season in PAST_SEASONS:
         lines, recent = season_lines(season), defaultdict(list)
         bases = baselines(lines)
         for store in (total, minutes):
@@ -240,7 +240,7 @@ def quality_gaps(history):
 
     Key players need ratings of that day, so only the other two parts of the score are replayed.
     """
-    matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
+    matches = [match for match in history if match.finished]
     starts, played, roles, gaps = defaultdict(Counter), Counter(), defaultdict(Counter), {}
     weights = WEIGHTS['mainness'], WEIGHTS['positions']
     for match, sides in zip(matches, all_match_rows(matches)):
@@ -270,22 +270,22 @@ def quality_gaps(history):
 def quality_check(history, expected):
     """Tune the effect of line-up quality on the first season and test it on the newer ones."""
     gaps, weight = quality_gaps(history), 0.0
-    rows = [(match, expected[match.id], gaps[match.id]) for match in history if match.id in gaps]
-    tuning = [(goals, value, sign * gap) for match, means, gap in rows if match.season == FORMATION_SEASONS[0]
+    rows = [(match, expected[match.id], gaps[match.id]) for match in history if match.id in gaps and match.id in expected]
+    tuning = [(goals, value, sign * gap) for match, means, gap in rows if match.season == SEASONS[0]
               for goals, value, sign in ((match.home_goals, means[0], 1), (match.away_goals, means[1], -1))]
     for _ in range(NEWTON_STEPS):
         fitted = [value * exp(weight * gap) for _, value, gap in tuning]
         weight += (sum((goals - mu) * gap for mu, (goals, _, gap) in zip(fitted, tuning))
                    / sum(mu * gap ** 2 for mu, (_, _, gap) in zip(fitted, tuning)))
     pairs = [(log_loss(means, match), log_loss((means[0] * exp(weight * gap), means[1] * exp(-weight * gap)), match))
-             for match, means, gap in rows if match.season != FORMATION_SEASONS[0]]
+             for match, means, gap in rows if match.season != SEASONS[0]]
     points = [(gap, match.home_goals - match.away_goals - (means[0] - means[1])) for match, means, gap in rows]
     return compare('Lineup quality: regular starters and positions', pairs), (len(points), correlation(points), len(points) ** -0.5)
 
 
 def coach_checks(history, expected):
     """Correlate two records of the coaches with the surplus of the match: against this club, and overall."""
-    matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished]
+    matches = [match for match in history if match.id in expected and match.finished]
     rival, overall, by_rival, by_coach = defaultdict(list), defaultdict(list), [], []
     for match, sides in zip(matches, match_sides(matches)):
         home, away = sides['home'][0], sides['away'][0]
@@ -333,7 +333,7 @@ def confidence_table(history, expected):
 
 def main():
     history = league_history()
-    expected = expected_history(history, SEASONS[1:])
+    expected = expected_history(history, SEASONS)
     changes, (quality, quality_link) = lineup_changes(history), quality_check(history, expected)
     print(table(['Factor', 'Matches', 'logloss without', 'logloss with', 'Improvement'],
                 [chances_check(history, expected), lineup_check(history, expected, changes), formation_check(history, expected),

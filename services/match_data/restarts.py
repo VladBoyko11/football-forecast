@@ -5,8 +5,9 @@ from datetime import datetime, timezone
 from services.match_data.clubs import CLUBS
 from services.match_data.matches import match_settled
 from services.match_data.memory import remembered
-from services.match_data.snapshots import cached
+from services.match_data.snapshots import cached, final, match_resources
 from services.match_data.source import PREMIER_LEAGUE, SourceError, fetch
+from services.match_data.stored import part
 
 COLUMNS = ('yellow', 'red', 'card_points', 'corners', 'corners_taken', 'corner_goals', 'free_kick_goals',
            'penalty_goals', 'direct_fk_goals', 'yellow_events', 'unclassified_goals')
@@ -24,17 +25,12 @@ def window(as_of=None):
     return start, end
 
 
-def feed(match, path, live):
-    url = f'{PREMIER_LEAGUE}/{path}'
-    return fetch(url, settled=match_settled(match)) if live else cached(url)
-
-
-def commentary(match, live):
+def commentary(match, read):
     """Return every page, or nothing: a partial download must not look like zero goals."""
     rows, cursors, cursor = [], set(), ''
     while cursor not in cursors:
         cursors.add(cursor)
-        result = feed(match, f'v1/matches/{match.id}/commentary?_limit=100{cursor}', live)
+        result = read(f'{PREMIER_LEAGUE}/v1/matches/{match.id}/commentary?_limit=100{cursor}')
         if result is None:
             return []
         rows.extend(result['data'])
@@ -153,12 +149,12 @@ def side_record(match, team_id, goals, stats, events, classified):
             corner, free, penalty, direct, yellow_events, unknown, int(classified is not None))
 
 
-def extract(match, live=False):
-    """Read one match. Corner awards come from the commentary when the statistics have none."""
-    stats = feed(match, f'v3/matches/{match.id}/stats', live) or []
+def extract(match, read=cached):
+    """Read one match with a function that returns a response by its address. Corner awards come from the commentary when the statistics have none."""
+    stats = read(f'{PREMIER_LEAGUE}/v3/matches/{match.id}/stats') or []
     by_id = {row['teamId']: dict(row['stats']) for row in stats}
-    events = feed(match, f'v1/matches/{match.id}/events', live) or {}
-    rows = commentary(match, live) if match.home_goals or match.away_goals or not stats else []
+    events = read(f'{PREMIER_LEAGUE}/v1/matches/{match.id}/events') or {}
+    rows = commentary(match, read) if match.home_goals or match.away_goals or not stats else []
     classified = goal_counts(match, rows) if rows or stats else {}
     if rows and rows[-1].get('type') == 'end 14' and any(row.get('type') == 'start' for row in rows):
         awards = {(row.get('timestamp'), row.get('team2')) for row in rows if row.get('type') == 'corner'}
@@ -172,14 +168,45 @@ def extract(match, live=False):
                                          ('awayTeam', match.away_id, match.away_goals))]
 
 
+def download_counts(match):
+    """Download everything extract reads about a match."""
+    extract(match, lambda url: fetch(url, settled=match_settled(match)))
+
+
+def is_covered(match):
+    """Tell whether a club of the current league played. The commentary of other matches is never downloaded."""
+    return match.finished and bool({match.home_id, match.away_id} & {club.id for club in CLUBS})
+
+
+def by_team(rows):
+    records = (dict(zip(FIELDS, row)) for row in rows)
+    return {record['team_id']: {column: record[column] for column in COLUMNS} for record in records}
+
+
+def settled_counts(match):
+    """Return the counts of a match only when every response behind them is final, otherwise None."""
+    absent = []
+
+    def read(url):
+        found = final(url, match_settled(match))
+        absent.extend([url] if found is None else [])
+        return found
+    rows = extract(match, read) if is_covered(match) else []
+    return None if absent or not rows else by_team(rows)
+
+
+def kept_reader(match):
+    """Return a reader that takes statistics and events of a stored match from its season file, and the rest from .cache."""
+    stats_url, _, events_url, _ = match_resources(match.id)
+    stats, events = part(match.id, 'stats'), part(match.id, 'events')
+    kept = {} if stats is None else {stats_url: [{'teamId': team_id, 'stats': values} for team_id, values in stats.items()]}
+    kept.update({} if events is None else {events_url: events})
+    return lambda url: kept[url] if url in kept else cached(url)
+
+
 @remembered
 def match_counts(match):
-    """Return {team id: {column: count}} of a finished match, None for an unknown count.
-
-    A match of two clubs outside the current league gives nothing: its commentary was never downloaded.
-    """
-    covered = {club.id for club in CLUBS}
-    if not match.finished or not {match.home_id, match.away_id} & covered:
+    """Return {team id: {column: count}} of a finished match, None for an unknown count, nothing when no current club played."""
+    if not is_covered(match):
         return {}
-    records = (dict(zip(FIELDS, row)) for row in extract(match))
-    return {record['team_id']: {column: record[column] for column in COLUMNS} for record in records}
+    return part(match.id, 'counts') or by_team(extract(match, kept_reader(match)))

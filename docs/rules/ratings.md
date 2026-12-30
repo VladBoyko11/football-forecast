@@ -22,14 +22,17 @@ Every player's rating is on the team's `ratings` page, calculated by code. The a
 
 To recalculate: `python3 -m services.model.checks`.
 
-- Last season's rating really does predict the next one: the correlation is from 0.36 to 0.61 over four seasons.
-- The "Last 5" matches add almost nothing to the score: their weight for the next match is 0.04 against 1.00 for the score. Show them, but do not draw conclusions from them.
+- Last season's rating really does predict the next one: the correlation from 2024/25 to 2025/26 is 0.36. Over the three pairs of seasons before that it was up to 0.61.
+- The "Last 5" matches add almost nothing to the score: their weight for the next match is 0.03 against 0.88 for the score. Show them, but do not draw conclusions from them.
 - The difference between seasons is useful for discussing a player, but this season is already counted in the score.
 
 ## Limits
 
+- Only the last two completed seasons and the current one count. A player who missed both has dashes.
 - Premier League only. A newcomer from another league has dashes and low reliability until they build up minutes.
 - BPS rewards defenders and goalkeepers for clean sheets, so part of their score is the team's doing.
 - BPS barely sees off-the-ball work.
+
+The page shows the rating of today. Every forecast run keeps the ratings its starters had on that day, so that they can be checked against results later.
 
 What goes into the forecast is not the score itself but the starters' xG+xA, because it is these that [improve accuracy](forecast.md#lineup).

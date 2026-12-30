@@ -1,4 +1,4 @@
-"""Player ratings from five past seasons and the current one, and the creative strength of a line-up."""
+"""Player ratings from the past seasons and the current one, and the creative strength of a line-up."""
 from dataclasses import dataclass
 from math import exp
 from statistics import mean, pstdev

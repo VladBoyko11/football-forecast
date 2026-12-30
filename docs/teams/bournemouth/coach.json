@@ -60,7 +60,7 @@
    "to": null,
    "role": "head coach",
    "formation": "4-2-3-1, 4-4-2",
-   "summary": "After six Premier League rounds without a win the team won 11 matches in a row, a club record, and then failed to win seven times.",
+   "summary": "Took over after Andoni Iraola. In the autumn of 2026 the team won 11 matches in a row, a club record.",
    "url": "https://www.goal.com/en-gb/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01"
   }
  ],
@@ -86,5 +86,5 @@
    "url": "https://www.goal.com/en-gb/news/tottenham-vs-bournemouth-tactics-board-roberto-de-zerbi-james-maddison/blt5637a2fecb5f5e01"
   }
  ],
- "conclusion": "Rose's most frequent career formation in the data is [4-2-3-1, 33 matches of 81](team:bournemouth/coach#formations), and he started out with [a diamond and two strikers](https://learning.coachesvoice.com/cv/marco-rose-borussia-dortmund-jurgen-klopp/) at Salzburg; for Dortmund and Leipzig published reports also mention a diamond and 3-4-3, which are not in the data, because the source has only some of those matches. At Bournemouth 4-2-3-1 is even more prominent, [20 matches of 26](team:bournemouth/tactics#team-formations): the team played this way before him too, so he has not broken the formation, and he used 4-4-2 [only in the Europa League](team:bournemouth/lineups#all-lineups-this-season). The goal difference in his Premier League matches is [slightly lower than expected from a club of this strength](team:bournemouth/coach#current-coach), −0.20 per match, but the standard error is 0.41, so this may be chance. The most awkward opponents for him are [Manchester City and Liverpool](team:bournemouth/coach#against-premier-league-clubs): in his whole career in the data, one draw and seven defeats in eight matches. Expect pressing, quick forward play and a second striker after half-time if the team are losing."
+ "conclusion": "Rose's most frequent formation in the data is [4-2-3-1](team:bournemouth/coach#formations), and the career started with [a diamond and two strikers](https://learning.coachesvoice.com/cv/marco-rose-borussia-dortmund-jurgen-klopp/) at Salzburg; for Dortmund and Leipzig published reports also mention a diamond and 3-4-3, which are not in the data, because the source has only some of those matches. At Bournemouth 4-2-3-1 is [even more prominent](team:bournemouth/tactics#team-formations): the team played this way before, so nothing was broken, and a 4-4-2 appears [mostly in Europe](team:bournemouth/lineups#all-lineups-this-season). Whether Rose adds anything beyond the strength of the club is on the [coach page](team:bournemouth/coach#current-coach). The most awkward opponents are [Manchester City and Liverpool](team:bournemouth/coach#against-premier-league-clubs). Expect pressing, quick forward play and a second striker after half-time if the team are losing."
 }

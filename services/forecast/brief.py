@@ -6,12 +6,12 @@ from services.match_data.lines import DEFENCE, line_players, line_uses
 from services.match_data.lineup_text import by_lines, by_rows, expected_text, names
 from services.match_data.markdown import day, day_and_time, mean, number, percent, score, table
 from services.match_data.matches import CURRENT_SEASON, SEASONS, league_history, season_name, standing, team_matches, upcoming
-from services.match_data.meetings import finished_matches, meetings
+from services.match_data.meetings import MEETING_SEASONS, NO_CHAMPIONSHIP, finished_matches, lacks_league_season, meetings
 from services.model.goals import outcome
 from services.model.coach import CoachError, against, formation_groups, profile, results as coach_results
 from services.model.coach import load as load_coach
 from services.model.lineup_quality import Season, judge_team, quality_text
-from services.model.morale import MoraleError, assess, is_stale, label, load
+from services.model.morale import USABLE_DAYS, MoraleError, assess, is_stale, label, load
 from services.model.ratings import league_ratings
 from services.model.styles import TRAITS, league_styles
 from services.model.verdict import LINE, choose
@@ -138,7 +138,7 @@ def coach_profile(team):
     if found.stranger:
         return found, f'profile belongs to another coach, {found.stranger}, a new one is needed, {link}.'
     if not found.data:
-        return found, f'career not yet documented, includes only Premier League clubs since 2021/22, {link}.'
+        return found, f'career not yet documented, includes only Premier League clubs since {season_name(SEASONS[0])}, {link}.'
     age = f', matches played since then: {found.played_since}' if found.played_since else ''
     return found, f'{found.data["conclusion"]} Reviewed {found.data["updated"]}{age}. Details: {link}.'
 
@@ -169,19 +169,32 @@ def coaches_text(teams):
     return table(heads, rows) + '\n\n' + '\n'.join(notes)
 
 
-def head_to_head_text(home, away):
-    matches = meetings(finished_matches(home.club.id), away.club.id)
+def past_meetings(home, away):
+    """Return the finished meetings of two clubs that the last refresh looked up, the newest first."""
+    return meetings(finished_matches(home.id), away.id)
+
+
+def meetings_line(home, away, matches):
+    """Sum up the meetings of two clubs the source has. It says so when a season is missing there."""
+    since = season_name(MEETING_SEASONS[0])
+    gap = f' League meetings of {season_name(NO_CHAMPIONSHIP)} are missing: the source has no Championship of that season.' \
+        if lacks_league_season((home.id, away.id)) else ''
     if not matches:
-        return 'The teams did not meet in the seasons covered.'
-    total = record(matches, home.club.id)
-    ground = record([match for match in matches if match.venue(home.club.id) == 'home'], home.club.id)
-    rows = table(['Date', 'Competition', 'Home', 'Score', 'Away'],
-                 [(day(match.kickoff), match.competition, match.home, score(match), match.away)
-                  for match in matches[:MEETINGS_SHOWN]])
-    return (f'{home.club.name} vs {away.club.name} since {season_name(SEASONS[0])}: {total.won}-{total.drawn}-{total.lost}, '
+        return f'The source has no meetings of these teams since {since}.{gap}'
+    total = record(matches, home.id)
+    ground = record([match for match in matches if match.venue(home.id) == 'home'], home.id)
+    return (f'{home.name} vs {away.name} since {since}: {total.won}-{total.drawn}-{total.lost}, '
             f'goals {total.scored}:{total.conceded}, on average {number((total.scored + total.conceded) / total.played, 1)} per match. '
-            f'At the home ground: {ground.won}-{ground.drawn}-{ground.lost}, goals {ground.scored}:{ground.conceded}. '
-            f'All matches: {team_link(home.club, "head-to-head", "head to head")}.\n\n{rows}')
+            f'At the home ground: {ground.won}-{ground.drawn}-{ground.lost}, goals {ground.scored}:{ground.conceded}.{gap}')
+
+
+def head_to_head_text(home, away):
+    matches = past_meetings(home, away)
+    if not matches:
+        return meetings_line(home, away, matches)
+    rows = table(['Date', 'Competition', 'Home', 'Score', 'Away'],
+                 [(day(match.kickoff), match.competition, match.home, score(match), match.away) for match in matches[:MEETINGS_SHOWN]])
+    return f'{meetings_line(home, away, matches)} All matches: {team_link(home, "head-to-head", "head to head")}.\n\n{rows}'
 
 
 def absence_table(team):
@@ -227,6 +240,10 @@ def defence_text(team):
             f'Details: {team_link(team.club, "lineups", "lineups and units")}.')
 
 
+def too_old(updated):
+    return f'the last morale review, {updated}, is older than {USABLE_DAYS} days, so it is not used. A new one is needed.'
+
+
 def morale_text(team):
     """Give the score from the agent's review, or say that there is none."""
     link = team_link(team.club, 'morale', 'morale')
@@ -235,12 +252,11 @@ def morale_text(team):
     except MoraleError:
         return f'- {team.club.name}: the morale assessment contains errors, check it with services.model.morale. This does not affect the forecast.'
     if data is None:
-        return f'- {team.club.name}: not yet assessed, {link}.'
+        return f'- {team.club.name}: not assessed for this match, {link}.'
+    if is_stale(data):
+        return f'- {team.club.name}: {too_old(data["updated"])} {link}.'
     score = assess(team.club, data)[0]
-    stale = ', news is out of date' if is_stale(data) else ''
-    if 'archive' not in data:
-        stale += ', legacy review'
-    return f'- {team.club.name}: {number(score, 1)} of 10, {label(score)}{stale}. {data["conclusion"]} Details: {link}.'
+    return f'- {team.club.name}: {number(score, 1)} of 10, {label(score)}. {data["conclusion"]} Details: {link}.'
 
 
 def line_up_quality_text(team, ratings):
@@ -342,7 +358,7 @@ Overall since {season_name(SEASONS[0])}:
 
 ## Head to head
 
-{head_to_head_text(home, away)}
+{head_to_head_text(home_club, away_club)}
 
 ## Probabilities for verification
 

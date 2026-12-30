@@ -20,18 +20,10 @@
 
 ## Recent stories
 
-{The 20 recent events, each with a date, link and impact. A legacy review has no separate recent selection.}
+{The 20 events of the last 90 days, each with a date, link and impact.}
 
 | № | Date | News | Subject | Outlets | Impact | Significance |
 |---|---|---|---|---|---|---|---|
-
-## Top 10 stories of the year
-
-{Up to ten ranked earlier stories from saved news. For a legacy review this section shows the original selection.}
-
-| № | Date | News | Subject | Outlets | Impact | Significance |
-|---|---|---|---|---|---|---|
-| … | … | … | … | … | … | … |
 
 ## Conclusion
 

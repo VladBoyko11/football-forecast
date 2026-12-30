@@ -7,7 +7,7 @@ import json
 from services.match_data.analysis import ExpectedLineup, expected_lineup
 from services.match_data.history import career_lines, league_chances
 from services.match_data.markdown import day_and_time
-from services.match_data.matches import CURRENT_SEASON, all_match_stats, league_history, season_name, team_matches
+from services.match_data.matches import CURRENT_SEASON, SEASONS, all_match_stats, league_history, season_name, team_matches
 from services.match_data.squads import Lineup, availability, departed, match_lineup, team_lineups
 from services.model.formations import formation_matches, pair_effects, shift
 from services.model.goals import fit
@@ -139,7 +139,8 @@ def predict(fixture, home, away, *, before=None):
     history = [match for match in league_history() if before is None or match.kickoff < before]
     chances, career = league_chances(), career_lines()
     means = fit(history, fixture.kickoff, chances).expected_goals(fixture.home_id, fixture.away_id)
-    steps = [('Team strength, home and away', means, 'goals and xG in Premier League matches since 2021/22, recent matches carry more weight')]
+    steps = [('Team strength, home and away', means,
+              f'goals and xG in Premier League matches since {season_name(SEASONS[0])}, recent matches carry more weight')]
     changes = [lineup_factor(team.lineup.starters, team.league_lineups, career) for team in (home, away)]
     means = means[0] * changes[0][0], means[1] * changes[1][0]
     steps.append(('Lineups', means, '; '.join(lineup_reason(team, change) for team, (_, change) in zip((home, away), changes))))

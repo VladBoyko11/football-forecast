@@ -11,13 +11,16 @@ Start with the project: the second column is a page and section of `python3 -m s
 | How a team plays, in numbers | `tactics#style-of-play` | `stats` on the club page below: shots, possession, corners taken, cards |
 | Statistics of one match | `form#season-matches` | Tab “Stats” of the [match page](#match-page) |
 | Yellow and red cards | `python3 -m services.forecast.counts cards <home> <away>`, `events#recent-match-counts` | Tab “Stats”, part “Discipline”, and “Commentary” of the [match page](#match-page) |
-| Who is suspended or one booking away | `squad#unavailable-or-doubtful`, `squad#player-form` | [Suspended or close to a ban](https://www.premierleague.com/en/news/4425344) |
+| Who is suspended or one booking away | `squad#unavailable-or-doubtful`, `squad#player-form`, the cards report | [Suspended or close to a ban](https://www.premierleague.com/en/news/4425344) |
 | Corners | `python3 -m services.forecast.counts corners <home> <away>`, `events#recent-match-counts` | Tab “Stats” of the [match page](#match-page) |
 | Referee of a match | The cards report names the referee and their record | Tab “Match Info” of the [match page](#match-page), [appointments by matchweek](https://www.premierleague.com/en/referees) |
 | Published lineup | `python3 -m services.model.lineup_quality <home> <away>` | Tab “Lineups” of the [match page](#match-page) |
 | Expected lineup | `squad#expected-lineup` | [Sports Mole predicted lineups](https://www.sportsmole.co.uk/football/predicted-lineups/) |
+| Who takes penalties, corners and free kicks | `squad#set-piece-takers` | Nothing to open, the source is the players' list [below](#premier-league-interface) |
+| Big chances, shots from the box, goals by period, saves | `chances` | Tab “Stats” of the [match page](#match-page) |
+| Earlier meetings of two teams | `head-to-head`, the forecast command | Matches of a club by season [below](#premier-league-interface) |
 | Injuries | `squad#unavailable-or-doubtful` | [Premier League injury news](https://www.premierleague.com/en/latest-player-injuries), [Sports Mole injuries and suspensions](https://www.sportsmole.co.uk/football/injuries-and-suspensions/) |
-| Team news and coach quotes | `python3 -m services.context.news <team>` | The club's row [below](#clubs), [Premier League news](https://www.premierleague.com/en/news), [Sky Sports Premier League news](https://www.skysports.com/premier-league-news) |
+| Team news and coach quotes | Not stored, look them up for every match | The club's row [below](#clubs), [Premier League news](https://www.premierleague.com/en/news), [Sky Sports Premier League news](https://www.skysports.com/premier-league-news) |
 | Match preview | – | [Sports Mole previews](https://www.sportsmole.co.uk/football/preview/) |
 | European matches | `europe#upcoming-european-matches` | UEFA fixtures and results: [Champions League](https://www.uefa.com/uefachampionsleague/fixtures-results/), [Europa League](https://www.uefa.com/uefaeuropaleague/fixtures-results/), [Conference League](https://www.uefa.com/uefaconferenceleague/fixtures-results/) |
 | Formations and styles | [Tactics](tactics/README.md) | [Total Football Analysis](https://totalfootballanalysis.com), [FourFourTwo](https://www.fourfourtwo.com) |
@@ -47,7 +50,7 @@ JSON without a key. Put the address after `https://sdp-prem-prod.premier-league-
 
 A long list continues at `&_next=<pagination._next>`. A season is named by its first year, 2026 is 2026/27. Competitions: 8 Premier League, 1 FA Cup, 2 League Cup, 5 Champions League, 6 Europa League, 1125 Conference League, 10 Championship.
 
-Players' availability and chance of playing: `https://fantasy.premierleague.com/api/bootstrap-static/`, fields `status`, `news`, `chance_of_playing_next_round`, `yellow_cards`. The matches of one player: `https://fantasy.premierleague.com/api/element-summary/<id from the first list>/`.
+Players' availability and chance of playing: `https://fantasy.premierleague.com/api/bootstrap-static/`, fields `status`, `news`, `chance_of_playing_next_round`, `yellow_cards`, `team_join_date`, `penalties_order`, `corners_and_indirect_freekicks_order`, `direct_freekicks_order`. The matches of one player: `https://fantasy.premierleague.com/api/element-summary/<id from the first list>/`.
 
 ## Clubs
 

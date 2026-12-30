@@ -50,7 +50,7 @@
    "to": null,
    "role": "head coach",
    "formation": "4-2-3-1",
-   "summary": "Replaced the sacked Arne Slot, sits fourth after 17 Premier League rounds and has reached the EFL Cup semi-final.",
+   "summary": "Replaced the sacked Arne Slot and took the team to the EFL Cup semi-final in the first season.",
    "url": "https://www.fourfourtwo.com/tactic/how-liverpool-boss-andoni-iraola-fixed-florian-wirtz-by-doing-what-arne-slot-wouldnt-dare"
   }
  ],
@@ -76,5 +76,5 @@
    "url": "https://www.liverpoolfc.com/news/andoni-iraola-post-chelsea-premier-league-press-conference"
   }
  ],
- "conclusion": "Their main formation is 4-2-3-1, [149 of 159 matches](team:liverpool/coach#formations) in which the source gave a line-up shape. At Liverpool they tore nothing up and came in with it [in 24 matches out of 26](team:liverpool/tactics#team-formations), only making Wirtz the centre of the attack. [Wikipedia](https://en.wikipedia.org/wiki/Andoni_Iraola) also mentions 4-3-3, but there are only four such matches in the data. They are [comfortable](team:liverpool/coach#against-premier-league-clubs) against Newcastle and Manchester United, unbeaten in 8 and 7 matches, and uncomfortable against Manchester City (one win in 8), Chelsea (none in 8) and Aston Villa (none in 6). Expect a high regain and quick breaks, but for now Liverpool are playing [at the level of their strength](team:liverpool/coach#current-coach), with no noticeable addition from the coach."
+ "conclusion": "Iraola's main formation is [4-2-3-1](team:liverpool/coach#formations), and at Liverpool [nothing was torn up](team:liverpool/tactics#team-formations), only Wirtz became the centre of the attack. [Wikipedia](https://en.wikipedia.org/wiki/Andoni_Iraola) also mentions 4-3-3, but there are very few such matches in the data. [Comfortable opponents](team:liverpool/coach#against-premier-league-clubs) are Newcastle and Manchester United, awkward ones Manchester City, Chelsea and Aston Villa. Expect a high regain and quick breaks. How results compare with the strength of the club is on the [coach page](team:liverpool/coach#current-coach)."
 }

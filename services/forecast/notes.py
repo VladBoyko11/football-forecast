@@ -11,12 +11,13 @@ from services.match_data.clubs import CLUBS
 from services.match_data.matches import CURRENT_SEASON, team_matches
 from services.match_data.robots import link_errors
 from services.match_data.source import ROOT, SourceError
+from services.model.activity import ACTIVITIES, BOTH, other
 from services.model.character import CONFIDENCE, TEMPOS
 from services.model.events import SIDES
 from services.model.markets import COUNT_MARKETS, analyst_of
 
 COMMON_FIELDS = {'fixture_id', 'observed_at', 'confidence', 'summary', 'sources'}
-CHARACTER_FIELDS = COMMON_FIELDS | {'tempo', 'deep_side', 'alternate'}
+CHARACTER_FIELDS = COMMON_FIELDS | {'tempo', 'activity', 'attacking_side', 'deep_side', 'alternate'}
 COUNT_FIELDS = COMMON_FIELDS | {'risks', 'rejected'}
 REJECTED_FIELDS = {'market', 'selection', 'line', 'why'}
 LONGEST_TEXT = 700
@@ -83,6 +84,24 @@ def check_common(title, note, fixture, now):
             raise ValueError(f'{title}, {problem}')
 
 
+def check_behaviour(title, note):
+    """Refuse a call that contradicts itself: who attacks, who sits deep and what kind of game it is must fit together."""
+    attacking, deep = note['attacking_side'], note['deep_side']
+    check_choice(title, 'activity', note['activity'], ACTIVITIES)
+    check_choice(title, 'attacking_side', attacking, (None, *SIDES, BOTH))
+    check_choice(title, 'deep_side', deep, (None, *SIDES))
+    if note['activity'] == 'active' and attacking != BOTH:
+        fail(title, 'attacking_side', f'an active game needs {BOTH}, because both teams attack')
+    if note['activity'] == 'passive' and attacking not in SIDES:
+        fail(title, 'attacking_side', 'a passive game needs the one team that keeps the ball')
+    if attacking == BOTH and deep:
+        fail(title, 'deep_side', 'must be null when both teams attack')
+    if note['activity'] == 'passive' and deep != other(attacking):
+        fail(title, 'deep_side', f'must be {other(attacking)} in a passive game, where the other team attacks')
+    if deep and deep == attacking:
+        fail(title, 'deep_side', 'the attacking team cannot be the one that sits deep')
+
+
 def check_character(note, fixture, now):
     """Return the match analyst's call. It is a judgement, so it must be dated, sourced and in English."""
     if note is None:
@@ -90,7 +109,7 @@ def check_character(note, fixture, now):
     check_fields(CHARACTER_TITLE, note, CHARACTER_FIELDS)
     check_common(CHARACTER_TITLE, note, fixture, now)
     check_choice(CHARACTER_TITLE, 'tempo', note['tempo'], TEMPOS)
-    check_choice(CHARACTER_TITLE, 'deep_side', note['deep_side'], (None, *SIDES))
+    check_behaviour(CHARACTER_TITLE, note)
     check_text(CHARACTER_TITLE, 'alternate', note['alternate'])
     return note
 

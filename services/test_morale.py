@@ -1,11 +1,10 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 from unittest import TestCase, main, mock
 import gzip
 
-from services.context.news import save_news
 from services.context.texts import save_text
 from services.match_data import robots
 from services.match_data.clubs import find_club
@@ -29,7 +28,7 @@ def news(index, **changes):
 
 
 def review(**changes):
-    data = {'updated': TODAY.isoformat(), 'news': [news(index) for index in range(20)], 'archive': [],
+    data = {'updated': TODAY.isoformat(), 'news': [news(index) for index in range(20)],
             'players': {'p0': {'news': 1, 'health': 0, 'why': 'Reason'}},
             'team': {key: {'mark': 1, 'why': 'Reason', 'url': f'https://www.skysports.com/{key}'} for key in ('dressing_room', 'pressure')},
             'conclusion': 'Conclusion'}
@@ -99,53 +98,27 @@ class Marks(TestCase):
 
 
 class Review(TestCase):
-    def test_legacy_review_is_read_only(self):
-        data = review(news=[news(index) for index in range(10)])
-        del data['archive']
-        club = find_club('hull-city')
-        with mock.patch.object(morale, 'team_text', return_value=data):
-            self.assertEqual(morale.load(club), data)
-        with self.assertRaisesRegex(morale.MoraleError, 'archive'):
-            check(club, 'morale', data)
-
-    def test_legacy_validation_accepts_original_news_and_health_rules(self):
-        data = review(news=[news(index) for index in range(10)])
-        del data['archive']
-        for item in data['news']:
-            del item['event']
-        data['news'][0]['url'] = 'https://en.wikipedia.org/wiki/Football'
-        data['players']['another'] = {'news': 0, 'health': -1, 'why': 'Reason'}
-        with mock.patch.object(morale, 'team_text', return_value=data):
-            self.assertEqual(morale.load(find_club('hull-city')), data)
-        data['news'][0]['url'] = 'https://www.bbc.co.uk/football'
-        self.assertTrue(morale.problems(data, TODAY, legacy=True))
-
-    def test_new_stories_require_stable_event_names(self):
+    def test_stories_require_stable_event_names(self):
         data = review()
         del data['news'][0]['event']
-        self.assertIn('event must be text', '\n'.join(morale.problems(data, TODAY)))
+        self.assertIn('missing fields event', '\n'.join(morale.problems(data, TODAY)))
         data['news'][0]['event'] = ' '
         self.assertIn('event must be text', '\n'.join(morale.problems(data, TODAY)))
         data['news'][0]['event'] = ' EVENT   1 '
         self.assertIn('duplicate event', '\n'.join(morale.problems(data, TODAY)))
 
-    def test_archive_uses_saved_event_names_and_legacy_headlines(self):
-        older = news(100, event='Event 1', title='Different headline')
-        legacy = news(120)
-        del legacy['event']
-        selected = morale.select_archive(review()['news'], [older, legacy], TODAY)
-        self.assertEqual(selected, [{**legacy, 'event': legacy['title']}])
-        with mock.patch.object(morale, 'saved_news', return_value=[news(91, event='Known event', url='https://skysports.com/0/#news')]):
-            with self.assertRaisesRegex(morale.MoraleError, 'saved event name'):
-                morale.ranked_archive(find_club('hull-city'), review())
+    def test_same_page_with_a_fragment_is_the_same_event(self):
+        data = review()
+        data['news'][0]['url'] = 'https://skysports.com/1/#section'
+        self.assertIn('duplicate event', '\n'.join(morale.problems(data, TODAY)))
 
-    def test_health_assessment_needs_a_source_outside_both_selections(self):
+    def test_health_assessment_needs_a_source_outside_the_stories(self):
         opinion = {'news': 0, 'health': -1, 'why': 'Reason'}
         data = review(players={'other': opinion})
         self.assertIn('other: requires a link', '\n'.join(morale.problems(data, TODAY)))
-        data['archive'] = [news(100, about=['other'])]
+        data['news'][5]['about'] = ['other']
         self.assertEqual(morale.problems(data, TODAY), [])
-        data['archive'] = []
+        data['news'][5]['about'] = ['team']
         opinion['url'] = 'https://www.goal.com/en/news/1'
         self.assertEqual(morale.problems(data, TODAY), [])
 
@@ -164,51 +137,40 @@ class Review(TestCase):
             errors = '\n'.join(morale.problems(data, TODAY))
             for label in ('story 1:', 'p0:', 'pressure:'):
                 self.assertIn(label, errors)
-            self.assertFalse(morale.select_archive([], [news(100, url=url)], TODAY))
 
-    def test_archive_uses_distinct_eligible_saved_events_in_order(self):
-        saved = [news(90, impact=2), news(366, impact=2), news(365, impact=-2, outlets=4),
-                 news(91, impact=2, outlets=4), news(105, impact=-2, outlets=8),
-                 news(120, impact=1, outlets=90), news(99, title='event 0', impact=2),
-                 news(111, title='event 105', impact=1), news(110, url='https://www.bbc.co.uk/sport/1')]
-        archive = morale.select_archive(review()['news'], saved, TODAY)
-        self.assertEqual([item['title'] for item in archive], ['Event 105', 'Event 91', 'Event 365', 'Event 120'])
-        self.assertEqual(len(morale.select_archive([], [news(i) for i in range(91, 120)], TODAY)), 10)
-
-    def test_new_review_checks_both_windows_and_duplicates(self):
-        for item, reason in ((news(90), 'older than'), (news(366), 'outside'), (news(100, event='Event 0'), 'duplicate event'),
-                             (news(100, url='https://skysports.com/0/#section'), 'duplicate event'),
-                             (news(100, url='https://www.bbc.co.uk/x'), 'site blocks')):
-            self.assertIn(reason, '\n'.join(morale.problems(review(archive=[item]), TODAY)))
-        self.assertIn('ranked', '\n'.join(morale.problems(review(archive=[news(91), news(100, impact=-2)]), TODAY)))
-
-    def test_selection_uses_saved_news_and_lists_players_after_research(self):
+    def test_draft_names_everyone_its_stories_are_about(self):
         club = find_club('hull-city')
-        saved = [news(91, about=['departed']), news(92, about=['new'])]
-        with TemporaryDirectory() as folder, mock.patch.object(morale, 'saved_news', return_value=saved), \
-                mock.patch.object(morale, 'key_players', return_value=[signal(), signal(name='new')]) as players, \
-                mock.patch.object(morale, 'results_signal', return_value=(1.5, 1.5, 0)), mock.patch('builtins.print'):
+        with TemporaryDirectory() as folder, mock.patch.object(morale, 'key_players', return_value=[signal()]) as players, \
+                mock.patch.object(morale, 'now', return_value=datetime(2026, 12, 27, 12)):
             path = Path(folder) / 'draft.json'
-            path.write_text(json.dumps(review(archive=[news(110)])), encoding='utf-8')
-            morale.main([club.slug, '--select', str(path)])
-            data = json.loads(path.read_text(encoding='utf-8'))
-            self.assertEqual([item['about'] for item in data['archive']], [['team'], ['new']])
-            self.assertEqual(saved[0]['about'], ['departed'])
-            players.assert_called_with(club, {'p0', 'new'})
-            with self.assertRaisesRegex(morale.MoraleError, 'missing player assessments'):
-                check(club, 'morale', data)
-            data['players']['new'] = {**data['players']['p0'], 'url': saved[1]['url']}
-            check(club, 'morale', data)
-            with self.assertRaisesRegex(morale.MoraleError, '--select'):
-                check(club, 'morale', {**data, 'archive': []})
+            path.write_text(json.dumps({'updated': TODAY.isoformat(), 'news': review()['news']}), encoding='utf-8')
+            self.assertEqual([one.name for one in morale.draft_signals(club, path)], ['p0'])
+            players.assert_called_with(club, {'p0'})
+            path.write_text(json.dumps({'updated': TODAY.isoformat(), 'news': review()['news'][:5]}), encoding='utf-8')
+            with self.assertRaisesRegex(morale.MoraleError, 'stories 5, expected 20'):
+                morale.draft_signals(club, path)
 
-    def test_news_score_counts_each_selection_once(self):
-        data = review(archive=[news(100, impact=-2)])
+    def test_review_without_a_player_of_its_stories_is_refused(self):
+        club = find_club('hull-city')
+        with mock.patch.object(morale, 'key_players', return_value=[signal(), signal(name='new')]), \
+                mock.patch.object(morale, 'now', return_value=datetime(2026, 12, 27, 12)):
+            with self.assertRaisesRegex(morale.MoraleError, 'missing player assessments: new'):
+                check(club, 'morale', review())
+        with mock.patch.object(morale, 'key_players', return_value=[signal()]), \
+                mock.patch.object(morale, 'now', return_value=datetime(2026, 12, 27, 12)):
+            check(club, 'morale', review())
+
+    def test_review_is_usable_for_a_week(self):
+        self.assertFalse(morale.is_stale(review(), TODAY + timedelta(days=morale.USABLE_DAYS)))
+        self.assertTrue(morale.is_stale(review(), TODAY + timedelta(days=morale.USABLE_DAYS + 1)))
+
+    def test_news_score_counts_every_story(self):
+        data = review()
         with mock.patch.object(morale, 'key_players', return_value=[signal()]), \
                 mock.patch.object(morale, 'results_signal', return_value=(1.5, 1.5, 0)):
             _, marks, reasons, _ = morale.assess(find_club('hull-city'), data)
-        self.assertEqual(marks['news'], morale.news_mark(data['news'] + data['archive'], TODAY))
-        self.assertIn('21 stories', reasons['news'])
+        self.assertEqual(marks['news'], morale.news_mark(data['news'], TODAY))
+        self.assertIn('20 stories', reasons['news'])
 
     def test_correct_file_has_no_problems(self):
         self.assertEqual(morale.problems(review(), TODAY), [])
@@ -217,19 +179,19 @@ class Review(TestCase):
         broken = [news(1, date='2025-01-01'), news(2, impact=3), news(3, url='https://www.bbc.co.uk/sport/1'),
                   news(4, why=''), news(5, outlets=0), news(6, url='http://site.test'), news(7, date='yesterday')]
         found = '\n'.join(morale.problems(review(news=broken, conclusion=''), TODAY))
-        for expected in ('story 1: date outside', 'story 2: rating', 'story 3: site blocks',
+        for expected in ('story 1: date outside the last 90 days', 'story 2: rating', 'story 3: site blocks',
                          'story 4: missing fields why', 'story 5: number of reporting outlets', 'story 6: requires a link https',
                          'story 7: date must be', 'missing conclusion'):
             self.assertIn(expected, found)
 
     def test_choice_of_news_is_checked_as_a_whole(self):
-        team_only = [news(index + 100, about=['team'], url='https://www.skysports.com/a/same') for index in range(9)]
+        team_only = [news(index, about=['team'], url='https://www.skysports.com/a/same') for index in range(9)]
         found = '\n'.join(morale.problems(review(news=team_only), TODAY))
-        for expected in ('stories 9, expected 20', 'duplicate story URLs', 'stories about individual players', 'news must be from the last 90 days'):
+        for expected in ('stories 9, expected 20', 'duplicate story URLs', 'stories about individual players'):
             self.assertIn(expected, found)
 
     def test_malformed_file_is_described_instead_of_crashing(self):
-        for data in (None, [], {}, review(updated=None), review(news=None), review(players=None), review(players={'p0': 'good'}),
+        for data in (None, [], {}, review(updated=None), review(news=None), dict(updated='2026-12-27', players={}, team={}), review(players=None), review(players={'p0': 'good'}),
                      review(news=[news(1, date=5)]), review(news=['story']), review(news=[news(1, about='p0')]), review(team=[]),
                      review(updated='2027-01-30')):
             self.assertTrue(morale.problems(data, TODAY), data)
@@ -253,7 +215,7 @@ class Review(TestCase):
 
 
 class SiteThatStartedToRefuse(SmallCache):
-    """Ipswich Town's site refuses robots, but texts and news stored before that cite it."""
+    """Ipswich Town's site refuses robots, but texts stored before that cite it."""
     CLUB, URL = find_club('ipswich-town'), 'https://www.itfc.co.uk/news/2026/december/26/town-0-brentford-0/'
 
     def cited(self):
@@ -261,7 +223,7 @@ class SiteThatStartedToRefuse(SmallCache):
         data['news'][0]['url'] = self.URL
         return data
 
-    def test_stored_texts_and_news_stay_valid_when_read(self):
+    def test_stored_texts_stay_valid_when_read(self):
         spell = {'club': 'Ipswich Town', 'team_id': self.CLUB.id, 'from': '2025-07-01', 'to': None, 'role': 'head coach', 'formation': '4-3-3', 'summary': 'x', 'url': self.URL}
         described = dict(updated=TODAY.isoformat(), coach='A Coach', coach_id='77', career=[spell], style=[{'text': 'x', 'url': self.URL}], conclusion='x')
         save_text(self.CLUB, 'morale', self.cited())
@@ -269,16 +231,12 @@ class SiteThatStartedToRefuse(SmallCache):
         self.assertEqual(morale.load(self.CLUB), self.cited())
         self.assertEqual(coach.load(self.CLUB), described)
 
-    def test_saved_story_can_still_enter_the_archive(self):
-        save_news(self.CLUB, [news(100, url=self.URL)])
-        self.assertEqual([item['url'] for item in morale.ranked_archive(self.CLUB, review())], [self.URL])
-
     def test_draft_may_repeat_a_stored_link_but_not_add_one(self):
         profile = f'# Ipswich Town\n\n[Draw]({self.URL})'
         with self.assertRaisesRegex(morale.MoraleError, 'story 1: site blocks'):
             check(self.CLUB, 'morale', self.cited())
         self.assertEqual(broken_references(self.CLUB, 'profile', profile), [f'site refuses robots — {self.URL}'])
-        save_news(self.CLUB, [news(100, url=self.URL)])
+        save_text(self.CLUB, 'morale', self.cited())
         self.assertEqual(morale.checked(self.CLUB, self.cited()), self.cited())
         self.assertEqual(broken_references(self.CLUB, 'profile', profile), [])
         self.assertTrue(broken_references(find_club('hull-city'), 'profile', profile))
@@ -296,18 +254,10 @@ class Page(TestCase):
         for data in (review(), None):
             self.assertEqual(page_problems('morale.md', template, self.render(data)), [])
 
-    def test_old_anchor_and_original_legacy_assessment(self):
-        data = review(news=[news(index) for index in range(10)])
-        del data['archive']
-        legacy = self.render(data)
-        self.assertIn('Legacy review', legacy)
-        self.assertIn('10 stories', legacy)
-        self.assertIn('[Event 0](https://www.skysports.com/0)', legacy)
-        self.assertIn('## Top 10 stories of the year', legacy)
-        current = self.render(review(archive=[news(100)]))
-        self.assertIn('## Recent stories', current)
-        self.assertIn('## Top 10 stories of the year', current)
-        self.assertIn('[Event 100](https://www.skysports.com/100)', current)
+    def test_page_shows_recent_stories_and_no_archive(self):
+        text = self.render(review())
+        self.assertIn('[Event 0](https://www.skysports.com/0)', text)
+        self.assertNotIn('of the year', text)
 
     def test_player_without_past_seasons_is_marked_and_neutral(self):
         self.assertIn('0, no previous comparison', self.render(review()))
@@ -317,8 +267,8 @@ class Page(TestCase):
         self.assertIn('Player news not yet reviewed', self.render(review()))
 
     def test_old_news_is_called_stale(self):
-        old = review(updated='2026-01-31', news=[news(index, date='2026-01-10', url=f'https://www.skysports.com/a/{index}') for index in range(10)])
-        self.assertIn('stale', self.render(old))
+        self.assertIn('**stale**', self.render(review(updated='2026-01-31')))
+        self.assertNotIn('stale', self.render(review(updated=morale.now().date().isoformat())))
 
 
 class Robots(TestCase):

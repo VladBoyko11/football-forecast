@@ -24,7 +24,7 @@ from services.match_data.source import ROOT, SourceError, unfinished_refresh
 from services.model import coach as coach_model, morale as morale_model
 from services.model.coach import CoachError
 from services.model.morale import MoraleError
-from services.teams import coach, europe, events, form, head_to_head, lineups, morale, ratings, seasons, squad, tactics
+from services.teams import chances, coach, europe, events, form, head_to_head, lineups, morale, ratings, seasons, squad, tactics
 from services.teams.sections import section_of
 from services.teams.structure import profile_problems
 
@@ -36,6 +36,7 @@ PAGES = {
     'morale': ('morale', morale),
     'coach': ('coach', coach),
     'tactics': ('formations and tactics', tactics),
+    'chances': ('chances and kind of game', chances),
     'events': ('cards, corners and set pieces', events),
     'europe': ('European competitions', europe),
     'head-to-head': ('head to head', head_to_head),
@@ -126,10 +127,7 @@ def check(club, kind, content):
         if current and current.id != content['coach_id']:
             raise CoachError(f'{club.name}: the coach in charge is {current.name}, coach_id {current.id}')
     elif kind == 'morale':
-        morale_model.checked(club, content)
-        if content['archive'] != morale_model.ranked_archive(club, content):
-            raise MoraleError(f'{club.name}: run services.model.morale {club.slug} --select on the draft first')
-        morale_model.check_players(club, content)
+        morale_model.check_players(club, morale_model.checked(club, content))
     else:
         found = profile_problems(content)
         if found:
@@ -140,7 +138,7 @@ def check(club, kind, content):
 
 
 def save(club, kind, path):
-    """Check an agent's text and write its file in docs/teams."""
+    """Check an agent's text and write its file."""
     if kind not in KINDS:
         raise SystemExit(f'Unknown text {kind}. Texts: {", ".join(KINDS)}')
     content = draft(kind, path)

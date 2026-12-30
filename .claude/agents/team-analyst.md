@@ -1,6 +1,6 @@
 ---
 name: team-analyst
-description: "Premier League team analyst. Updates one team's data and writes its description, from coach and form to players and absences. One call, one team."
+description: "Premier League team analyst. Writes the lasting description of one team: style, strengths, weaknesses and the long-term picture, without form, absences or morale. One call, one team."
 model: opus
 ---
 

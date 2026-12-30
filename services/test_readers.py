@@ -10,7 +10,7 @@ import os
 
 from services.context import files, runs
 from services.context.texts import save_text, team_text, text_file
-from services.match_data import download, snapshots, source
+from services.match_data import download, snapshots, source, stored
 from services.match_data.clubs import CLUBS, find_club
 from services.match_data.coaches import current_coach, match_sides
 from services.match_data.history import league_chances, recent_matches, season_lines
@@ -49,9 +49,9 @@ def sheet(coach='77'):
 
 
 def fantasy(code=9, team=HOME, position=4, **changes):
-    return dict(code=code, id=code + 100, team_code=int(team.id), web_name='N', first_name='A', second_name='N', element_type=position, status='a',
+    return {**dict(code=code, id=int(code) + 100, team_code=int(team.id), web_name='N', first_name='A', second_name='N', element_type=position, status='a',
                 news='', news_added=None, chance_of_playing_next_round=None, form='1.0', minutes=90, goals_scored=0, assists=0,
-                expected_goals='0.1', expected_assists='0.2', yellow_cards=0, bps=10, **changes)
+                expected_goals='0.1', expected_assists='0.2', yellow_cards=0, bps=10), **changes}
 
 
 class SmallCache(TestCase):
@@ -62,7 +62,8 @@ class SmallCache(TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name).resolve()
         for patch in (mock.patch.object(source, 'CACHE', self.root / 'cache'), mock.patch.object(formations, 'CACHE', self.root / 'cache'),
-                      mock.patch.object(files, 'TEAMS', self.root / 'teams'), mock.patch.object(runs, 'RUNS', self.root / 'runs'),
+                      mock.patch.object(files, 'TEAMS', self.root / 'teams'), mock.patch.object(files, 'REVIEWS', self.root / 'morale'),
+                      mock.patch.object(stored, 'FOLDER', self.root / 'seasons'), mock.patch.object(runs, 'RUNS', self.root / 'runs'),
                       mock.patch.object(source, 'download', side_effect=SourceError('network used'))):
             patch.start()
             self.addCleanup(patch.stop)
@@ -91,6 +92,10 @@ class SmallCache(TestCase):
         for url, data in zip(snapshots.match_resources(match_id), (stats, sheets, match_events, officials)):
             if data is not None:
                 self.respond(url, data)
+        forget()
+
+    def save_fantasy(self, players):
+        self.respond(snapshots.fantasy_url(), {'elements': players})
         forget()
 
     def printed(self, module, *arguments):
@@ -168,14 +173,14 @@ class Readers(SmallSeason):
 
 class Players(SmallCache):
     def test_expected_goals_come_from_the_archive_and_then_from_statistics(self):
-        old = KICKOFF.replace(year=2023)
-        self.save_schedules([raw('old', kickoff=old, season=2023), raw('new'), raw('half', AWAY, HOME)])
+        old = KICKOFF.replace(year=2024)
+        self.save_schedules([raw('old', kickoff=old, season=2024), raw('new'), raw('half', AWAY, HOME)])
         for season in PAST_SEASONS:
             self.respond(snapshots.archive_url(season, 'players_raw'), [])
             self.respond(snapshots.archive_url(season, 'gws/merged_gw'), [])
-        self.respond(snapshots.archive_url(2023, 'players_raw'), [
+        self.respond(snapshots.archive_url(2024, 'players_raw'), [
             {'id': index, 'code': index, 'team': index, 'team_code': club.id} for index, club in (('1', HOME), ('2', AWAY))])
-        self.respond(snapshots.archive_url(2023, 'gws/merged_gw'), [
+        self.respond(snapshots.archive_url(2024, 'gws/merged_gw'), [
             {'element': own, 'fixture': '5', 'minutes': '90', 'was_home': place, 'opponent_team': rival, 'expected_goals': goals, 'kickoff_time': f'{old:%Y-%m-%d}T14:00:00Z'}
             for own, rival, place, goals in (('1', '2', 'True', '1.25'), ('2', '1', 'False', '0.5'))])
         self.save_match('new', stats=[{'teamId': HOME.id, 'stats': {'expectedGoals': 2.0}}, {'teamId': AWAY.id, 'stats': {'expectedGoals': 0.7}}])
@@ -290,11 +295,27 @@ class EventsPage(SmallCache):
 
 
 class Refresh(SmallCache):
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.object(download.facts, 'store')
+        self.store = patch.start()
+        self.addCleanup(patch.stop)
+        seasons = mock.patch.object(download, 'are_seasons_readable', return_value=True)
+        self.seasons = seasons.start()
+        self.addCleanup(seasons.stop)
+
     def test_first_refresh_downloads_every_season_and_leaves_a_marker(self):
         with mock.patch.object(download, 'download') as wanted:
             download.refresh([HOME])
             download.refresh([HOME])
         self.assertEqual([call.args[:2] for call in wanted.call_args_list], [(CLUBS, True), ([HOME], False)])
+
+    def test_lost_season_file_needs_every_season_again(self):
+        download.complete_file().touch()
+        self.seasons.return_value = False
+        with mock.patch.object(download, 'download') as wanted:
+            download.refresh([HOME])
+        self.assertEqual(wanted.call_args.args[:2], (CLUBS, True))
 
     def test_interrupted_first_download_is_repeated(self):
         for _ in range(2):
@@ -319,6 +340,9 @@ class Refresh(SmallCache):
     def test_expected_goals_are_not_stored_while_a_refresh_is_unfinished(self):
         self.save_schedules([raw('1', season=2025, kickoff=KICKOFF.replace(year=2025)), raw('2')])
         history = [*league_matches(2025), *league_matches(CURRENT_SEASON)]
+        for patch in (mock.patch.object(formations, 'WARM_UP', 1), mock.patch.object(formations, 'SEASONS', (2025, CURRENT_SEASON))):
+            patch.start()
+            self.addCleanup(patch.stop)
         source.mark_unfinished(['arsenal'])
         unfinished = formations.expected_history(history, (CURRENT_SEASON,), {})
         self.assertEqual(list(unfinished), ['2'])

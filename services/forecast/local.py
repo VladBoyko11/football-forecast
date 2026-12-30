@@ -1,10 +1,9 @@
 """The pre-match report: result, score, total, match character and the best BetKing selection. Every run is frozen."""
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import re
 from textwrap import shorten
 
-from services.context.news import find_news
 from services.context.runs import save_run
 from services.context.texts import team_text as stored_text
 from services.forecast import brief
@@ -12,13 +11,16 @@ from services.forecast.notes import check_character, check_counts
 from services.forecast.prediction import Prediction, lineup_key, predict, view_teams
 from services.match_data.betking import parse
 from services.match_data.download import refresh, refresh_lineups
-from services.match_data.markdown import KYIV, day_and_time, number, percent, table
+from services.match_data.markdown import KYIV, day_and_time, mean, number, percent, score as score_text, table
 from services.match_data.matches import CURRENT_SEASON, referee_in, team_matches
 from services.match_data.snapshots import match_resources
 from services.match_data.source import SourceError, fetch
+from services.model.activity import BOTH, activity_norms, other
 from services.model.character import CLEAR_TEMPO, foresee
 from services.model.events import METRICS, SIDES, expectations, load_games
 from services.model.markets import Pricer, agrees, analyst_of, book_problem, leanings, pick_of, price, rejection_of, title
+from services.model.morale import is_stale
+from services.model.ratings import league_ratings
 from services.model.verdict import choose
 
 SHOWN_BETS, SHOWN_LEANINGS, SHOWN_NEWS = 6, 4, 3
@@ -85,19 +87,42 @@ def without_links(text):
     return re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)
 
 
-def team_summary(team, cutoff):
+def starter_ratings(starters, ratings):
+    """Freeze how strong each starter is on the day of the forecast, None when there is nothing to judge by."""
+    known = {rating.player_id: rating for rating in ratings}
+    return [dict(name=player.name, rating=known[player.player_id].estimate, reliability=known[player.player_id].reliability)
+            if player.player_id in known else dict(name=player.name, rating=None, reliability=None) for player in starters]
+
+
+def meetings_evidence(home, away):
+    """Freeze the earlier meetings, because they are looked up and never written to docs."""
+    matches = brief.past_meetings(home, away)
+    return dict(summary=brief.meetings_line(home, away, matches),
+                matches=[dict(date=f'{match.kickoff:%Y-%m-%d}', competition=match.competition, home=match.home, score=score_text(match), away=match.away)
+                         for match in matches])
+
+
+def team_summary(team, cutoff, ratings=()):
     day = cutoff.astimezone(KYIV).date().isoformat()
     summary = dict(club=team.club.name, formation=team.lineup.formation, official=team.lineup.is_official,
                    is_formation_known=team.lineup.is_formation_known,
-                   starters=[p.name for p in team.lineup.starters],
+                   starters=[p.name for p in team.lineup.starters], ratings=starter_ratings(team.lineup.starters, ratings),
                    unavailable=[p.name for p in team.statuses.values() if (p.is_out or p.is_doubtful) and not p.has_left])
     for key in ('coach', 'morale'):
         content = stored_text(team.club, key)
         if content and content['updated'] <= day:
             summary[key] = dict(updated=content['updated'], conclusion=shorten(without_links(content['conclusion']), width=320, placeholder=' …'))
-    summary['news'] = [dict(date=item['date'], title=item['title'], url=item['url'])
-                       for item in find_news(team.club, until=day, limit=SHOWN_NEWS)]
-    return summary
+            if key == 'morale':
+                summary.update(morale_evidence(content, day))
+    return {'news': [], **summary}
+
+
+def morale_evidence(review, day):
+    """Freeze the whole review with the run, because the file is replaced before the next match. An old review is only mentioned."""
+    if is_stale(review, date.fromisoformat(day)):
+        return dict(morale=dict(updated=review['updated'], conclusion=brief.too_old(review['updated'])))
+    latest = sorted(review['news'], key=lambda item: item['date'], reverse=True)[:SHOWN_NEWS]
+    return dict(review=review, news=[{name: item[name] for name in ('date', 'title', 'url')} for item in latest])
 
 
 def tempo_text(chances_by_tempo):
@@ -108,12 +133,50 @@ def source_links(note):
     return ' '.join(f'[source {index}]({url})' for index, url in enumerate(note['sources'], 1))
 
 
-def character_text(analysis, note, clubs):
-    """Describe the expected game: tempo, depth, what it changed and what could turn it."""
+def behaviour_text(note, norms, names):
+    """Say who attacks, who defends and whether the game is active or passive, with what such games brought before."""
+    if not note:
+        return 'Nobody has judged yet who will attack and whether the game will be active or passive.'
+    attacking, activity = note['attacking_side'], note['activity']
+    if activity == 'active':
+        text = '**Active game.** Both teams attack and should create many big chances.'
+    elif activity == 'passive':
+        text = (f'**Passive game.** {names[attacking]} keep the ball and attack, but should create few big chances. '
+                f'{names[other(attacking)]} defend.')
+    else:
+        text = '**Between active and passive.** ' + ('Both teams attack in turns' if attacking == BOTH else f'{names[attacking]} attack more' if attacking
+                                                     else 'Neither team clearly attacks')
+        text += f', {names[note["deep_side"]]} defend.' if note['deep_side'] else '.'
+    norm = norms[activity]
+    if norm['matches']:
+        text += (f" Such games made {percent(norm['share'])} of {norm['of']} league matches on record: {number(norm['goals'])} goals on average, "
+                 f"over 2.5 in {percent(norm['over'])}. This part of the call moves no number, only the tempo and a deep side do.")
+    return text
+
+
+def norms_of(games):
+    """Return what each kind of game brought, in the form the run keeps."""
+    norms = activity_norms(games)
+    return {name: dict(asdict(norm), of=sum(one.matches for one in norms.values())) for name, norm in norms.items()}
+
+
+def ball_text(character, names):
+    """Say who should have more of the ball by statistics."""
+    expected = character.profile['expected'].get('possession')
+    if not expected:
+        return ''
+    shares = {side: value / sum(expected) for side, value in zip(SIDES, expected)}
+    side = max(shares, key=shares.get)
+    return f'By statistics {names[side]} should have about {percent(shares[side])} of the ball.'
+
+
+def character_text(analysis, note, clubs, norms):
+    """Describe the expected game: who attacks, tempo, depth, what it changed and what could turn it."""
     character = analysis.character
     names = dict(zip(SIDES, (club.name for club in clubs)))
     is_open_question = not note and max(character.statistical.values()) < CLEAR_TEMPO
-    lines = ['**No clear tempo yet.** Statistics do not favour a cautious, balanced or open match.' if is_open_question
+    lines = [f'{behaviour_text(note, norms, names)} {ball_text(character, names)}'.strip(),
+             '**No clear tempo yet.** Statistics do not favour a cautious, balanced or open match.' if is_open_question
              else f'**{character.tempo.capitalize()}.** {TEMPO_TEXT[character.tempo]}']
     if character.deep_side:
         name, rival = names[character.deep_side], names[SIDES[character.deep_side == 'home']]
@@ -219,7 +282,10 @@ def team_text(team):
         shape = f'formation pending (forecast uses {shape})'
     lines = [f"### {team['club']}", f"{kind} lineup {shape}: {', '.join(team['starters'])}. "
              f"Out or doubtful: {', '.join(team['unavailable']) or 'none flagged'}."]
+    known = [item['rating'] for item in team['ratings'] if item['rating'] is not None]
+    lines += [f"Average rating of the starters today {number(mean(known), 1)}, known for {len(known)} of {len(team['ratings'])}."] if known else []
     lines += [f"{key.capitalize()} ({team[key]['updated']}): {team[key]['conclusion']}" for key in ('coach', 'morale') if key in team]
+    lines += [] if 'morale' in team else ['Morale: there is no review for this match.']
     lines += [f"- {item['date']}: [{item['title']}]({item['url']})" for item in team['news']]
     return '\n\n'.join(lines[:-len(team['news'])] + ['\n'.join(lines[-len(team['news']):])]) if team['news'] else '\n\n'.join(lines)
 
@@ -231,12 +297,13 @@ def report(fixture, clubs, analysis, evidence, bets):
         f"{fixture.competition}, {day_and_time(fixture.kickoff)} Kyiv. Fixture {fixture.id}. Referee: {referee}. "
         f"Forecast from {evidence['observed_at']}.",
         '## Forecast', brief.verdict_text(choose(*analysis.means), *clubs),
-        '## Match character', character_text(analysis, evidence['analyst'], clubs),
+        '## Match character', character_text(analysis, evidence['analyst'], clubs, evidence['activity_norms']),
         '## Best bet', bets,
         '## Cards and corners', counts_text(evidence['counts'], clubs),
         '## Where this match differs from the norm', leaning_text(analysis, clubs),
         '## Expected counts', expected_table(analysis.events, clubs),
         '## Teams', *map(team_text, evidence['teams']),
+        '## Head to head', evidence['meetings']['summary'],
         '## Calculation', brief.steps_table(Prediction(evidence['steps'])),
     ])
 
@@ -280,14 +347,16 @@ def run(clubs, *, without=(), line=None, note=None, cards=None, corners=None, de
     score = verdict.home_goals, verdict.away_goals
     ranked, bets, problem = choose_bet(book, fixture, clubs, analysis.pricer, observed, score, plain and plain.pricer, counts)
     pick = pick_of(ranked, score, rejections(counts))
+    ratings = league_ratings()
     evidence = dict(
         fixture=fixture.id, observed_at=observed.isoformat(), referee=referee, base_means=analysis.base_means, means=analysis.means,
-        steps=prediction.steps, verdict=asdict(verdict), analyst=note, counts=counts, without=list(without),
+        steps=prediction.steps, verdict=asdict(verdict), analyst=note, counts=counts, without=list(without), activity_norms=norms_of(games),
         character=dict(tempo=analysis.character.tempo, deep_side=analysis.character.deep_side,
                        statistical=analysis.character.statistical, expected=analysis.character.expected),
         events={metric: asdict(item) for metric, item in analysis.events.items()},
         pick=dict(asdict(pick), grade=pick.grade) if pick else None, bet_problem=problem,
-        prices=[asdict(item) for item in ranked], teams=[team_summary(team, cutoff) for team in teams],
+        prices=[asdict(item) for item in ranked], teams=[team_summary(team, cutoff, ratings) for team in teams],
+        meetings=meetings_evidence(*clubs),
     )
     text = report(fixture, clubs, analysis, evidence, bets)
     if detail:

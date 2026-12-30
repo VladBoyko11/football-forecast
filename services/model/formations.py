@@ -4,12 +4,11 @@ from dataclasses import dataclass, field
 import json
 
 from services.match_data.history import league_chances
-from services.match_data.matches import CURRENT_SEASON
+from services.match_data.matches import SEASONS
 from services.match_data.source import CACHE, unfinished_refresh
 from services.match_data.squads import all_match_formations
-from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, fit
+from services.model.goals import CHANCES_WEIGHT, HALF_LIFE_DAYS, STRENGTH_PRIOR, VENUE_PRIOR, WARM_UP, fit
 
-FORMATION_SEASONS = (CURRENT_SEASON - 2, CURRENT_SEASON - 1, CURRENT_SEASON)
 PRIOR_MATCHES = 115
 LOWEST_MEAN = 0.2
 
@@ -38,19 +37,20 @@ class Effect:
 
 
 def expected_file():
-    return CACHE / f'expected-{HALF_LIFE_DAYS}-{STRENGTH_PRIOR:g}-{VENUE_PRIOR:g}-{CHANCES_WEIGHT:g}.json'
+    return CACHE / f'expected-{SEASONS[0]}-{HALF_LIFE_DAYS}-{STRENGTH_PRIOR:g}-{VENUE_PRIOR:g}-{CHANCES_WEIGHT:g}.json'
 
 
 def expected_history(history, seasons, chances=None):
     """Return {match id: expected goals before the match}. Computed once, since the past does not change.
 
+    The first matches of the covered seasons are left out: there is too little before them to know the teams.
     After an unfinished refresh some xG may be missing, so nothing is stored until it is repeated.
     """
     file = expected_file()
     known = json.loads(file.read_text(encoding='utf-8')) if file.exists() else {}
-    days = defaultdict(list)
-    for match in history:
-        if match.finished and match.season in seasons and match.id not in known:
+    days, finished = defaultdict(list), sorted((match for match in history if match.finished), key=lambda match: match.kickoff)
+    for match in finished[WARM_UP:]:
+        if match.season in seasons and match.id not in known:
             days[match.kickoff.date()].append(match)
     if days and chances is None:
         chances = league_chances()
@@ -65,9 +65,8 @@ def expected_history(history, seasons, chances=None):
 
 def formation_matches(history, before=None, formations=None, chances=None):
     """Return both sides of finished league matches with known formations."""
-    matches = [match for match in history if match.season in FORMATION_SEASONS and match.finished
-               and (before is None or match.kickoff < before)]
-    expected = expected_history(history, FORMATION_SEASONS, chances)
+    expected = expected_history(history, SEASONS, chances)
+    matches = [match for match in history if match.id in expected and match.finished and (before is None or match.kickoff < before)]
     shapes = (all_match_formations(matches) if formations is None
               else (formations.get(match.id, (None, None)) for match in matches))
     rows = []

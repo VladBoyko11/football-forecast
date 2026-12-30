@@ -102,28 +102,45 @@ class Brief(TestCase):
         self.assertEqual([player.position for player in chosen.starters], [player.position for player in past[0].starters])
         team = mock.Mock(club=find_club('arsenal'), lineup=chosen, league_lineups=past, statuses={})
         self.assertIn('formation pending', brief.lineup_text(team))
-        with mock.patch.object(local, 'find_news', return_value=[]), mock.patch.object(local, 'stored_text', return_value=None):
+        with mock.patch.object(local, 'stored_text', return_value=None):
             summary = local.team_summary(team, datetime.now(timezone.utc))
+            rated = local.team_summary(team, datetime.now(timezone.utc), [mock.Mock(player_id='p1', estimate=7.0, reliability='high'),
+                                                                          mock.Mock(player_id='p2', estimate=6.4, reliability='low')])
         self.assertIn('formation pending (forecast uses 4-2-3-1)', local.team_text(summary))
+        self.assertNotIn('Average rating', local.team_text(summary))
+        self.assertIn('there is no review for this match', local.team_text(summary))
+        self.assertEqual(rated['ratings'][:2], [dict(name='p0', rating=None, reliability=None), dict(name='p1', rating=7.0, reliability='high')])
+        self.assertIn('Average rating of the starters today 6.7, known for 2 of 11', local.team_text(rated))
 
     def test_review_saved_after_midnight_in_kyiv_is_shown(self):
         past = [lineup(REGULARS)] * 6
         team = mock.Mock(club=find_club('arsenal'), statuses={}, lineup=prediction.choose_lineup(lineup([]), past, past, {}, set()))
         cutoff = datetime(2026, 12, 29, 22, 30, tzinfo=timezone.utc)
         for updated, is_shown in (('2026-12-30', True), ('2026-12-31', False)):
-            with mock.patch.object(local, 'find_news', return_value=[]) as news, \
-                    mock.patch.object(local, 'stored_text', return_value=dict(updated=updated, conclusion='Good')):
+            with mock.patch.object(local, 'stored_text', return_value=dict(updated=updated, conclusion='Good', news=[])):
                 self.assertEqual('morale' in local.team_summary(team, cutoff), is_shown, updated)
-            self.assertEqual(news.call_args.kwargs['until'], '2026-12-30')
+
+    def test_run_freezes_the_whole_review_and_an_old_one_is_not_used(self):
+        past = [lineup(REGULARS)] * 6
+        team = mock.Mock(club=find_club('arsenal'), statuses={}, lineup=prediction.choose_lineup(lineup([]), past, past, {}, set()))
+        stories = [dict(date=f'2026-12-2{day}', title=f'Story {day}', url=f'https://www.skysports.com/{day}', impact=1) for day in range(1, 6)]
+        review = dict(updated='2026-12-26', conclusion='Good mood', news=stories)
+        for day, is_used in ((29, True), (31, True), (34, False)):
+            with mock.patch.object(local, 'stored_text', side_effect=lambda club, kind: review if kind == 'morale' else None):
+                summary = local.team_summary(team, datetime(2026, 12, 1, 12, tzinfo=timezone.utc) + timedelta(days=day - 1))
+            self.assertEqual(summary.get('review'), review if is_used else None)
+            self.assertEqual([item['title'] for item in summary['news']], ['Story 5', 'Story 4', 'Story 3'] if is_used else [])
+            self.assertIn('Good mood' if is_used else 'older than 7 days', local.team_text(summary))
 
     def test_broken_morale_file_does_not_stop_the_forecast(self):
         with mock.patch.object(brief, 'load', side_effect=MoraleError('broken')):
             self.assertIn('contains errors', brief.morale_text(mock.Mock(club=find_club('hull-city'))))
 
     def test_teams_that_never_met(self):
-        team = mock.Mock(club=find_club('newcastle-united'))
-        with mock.patch.object(brief, 'finished_matches', return_value=[]):
-            self.assertIn('did not meet', brief.head_to_head_text(team, mock.Mock(club=find_club('hull-city'))))
+        with mock.patch.object(brief, 'finished_matches', return_value=[]), mock.patch.object(brief, 'lacks_league_season', return_value=True):
+            self.assertRegex(brief.head_to_head_text(find_club('coventry-city'), find_club('hull-city')), 'has no meetings .* since 2021/22. League meetings of 2023/24 are missing')
+        with mock.patch.object(brief, 'finished_matches', return_value=[]), mock.patch.object(brief, 'lacks_league_season', return_value=False):
+            self.assertIn('has no meetings', brief.head_to_head_text(find_club('newcastle-united'), find_club('hull-city')))
 
     def test_ranked_error_prefers_near_misses(self):
         self.assertEqual(ranked_error([1, 0, 0], 0), 0)
@@ -139,7 +156,7 @@ class TacticalFit(TestCase):
                                home=self.away.name, away=self.home.name, home_goals=0, away_goals=0)
         self.fixture = replace(self.match, id='3', finished=False, kickoff=self.match.kickoff + timedelta(days=5))
         self.game = Game(self.match.id, self.match.kickoff, CURRENT_SEASON, self.home.id, self.away.id,
-                         3, 1, None, ({'possession': 60}, {'possession': 40}))
+                         3, 1, None, ({'possession': 60, 'big_chances': 2, 'box_shots': 9, 'box_entries': 30}, {'possession': 40, 'big_chances': 1, 'box_shots': 4, 'box_entries': 12}))
 
     def team(self, club, starters=None):
         past = [lineup(REGULARS), lineup(['new'] + REGULARS[1:])]
@@ -152,12 +169,16 @@ class TacticalFit(TestCase):
             text = tempo.report(self.fixture, [home, away], [self.game])
         self.assertIn('Expected lineup, 4-2-3-1, 11 starters', text)
         self.assertIn('Official lineup, 4-2-3-1, 11 starters', text)
-        self.assertIn('home | W | 3:1 | 1.20 open | 60% | 4-2-3-1 | 10 | 10', text)
-        self.assertIn('away | L | 1:3 | 1.20 open | 40% | 4-2-3-1 | 11 | 11', text)
-        self.assertIn('home | D | 0:0 | — | — | 4-2-3-1 | 10 | 10', text)
+        self.assertIn('home | W | 3:1 | 1.20 open | 60.0 : 40.0 | 2 : 1 | 9 : 4 | 30 : 12 | passive, Manchester City had the ball | 4-2-3-1 | 10 | 10', text)
+        self.assertIn('away | L | 1:3 | 1.20 open | 40.0 : 60.0 | 1 : 2 | 4 : 9 | 12 : 30 | passive, Manchester City had the ball | 4-2-3-1 | 11 | 11', text)
+        self.assertIn('home | D | 0:0 | — | — | — | — | — | — | 4-2-3-1 | 10 | 10', text)
         self.assertIn('All | All | 1 | 1-0-0 | 3:1 | 3.00 | small sample | 2 | 1-1-0 | 3:1 | 2.00', text)
         self.assertIn('open | 4-2-3-1 | 1 | 0-0-1 | 1:3', text)
         self.assertIn('no data', text)
+        self.assertIn('| Season | 1 | 60 : 40 | 2.0 : 1.0 | 9.0 : 4.0 | 30.0 : 12.0 |', text)
+        self.assertIn('| Season | 1 | 0 (0%) | 0 (0%) | 1 (100%) | 1 | 0 |', text)
+        self.assertIn('| Season | 1 | 0 (0%) | 0 (0%) | 1 (100%) | 0 | 1 |', text)
+        self.assertIn('| Season, opponents in places 1–10 | 0 | — | — | — | — |', text)
         self.assertIn('p0 | goalkeeper | goalkeeper | 1 | 1', text)
 
     def test_unpublished_shape_or_missing_prior_lineup_leaves_roles_unknown(self):

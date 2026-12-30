@@ -3,7 +3,7 @@ from unittest import TestCase, main, mock
 
 from services.match_data.clubs import CLUBS, find_club
 from services.match_data.history import SeasonLine
-from services.model import ratings
+from services.model import backtest, ratings
 from services.model.backtest import evaluate
 from services.model.formations import Effect, FormationMatch, pair_effects, shift
 from services.model.goals import fit, outcome
@@ -77,9 +77,12 @@ class Goals(TestCase):
     def test_backtest_beats_the_base_rates_on_a_clear_season(self):
         matches = [mock.Mock(**{**vars(match), 'season': 2026 if match.kickoff > START + timedelta(days=80) else 2025})
                    for match in season()]
-        count, scores = evaluate(matches, (2026,), {})
+        with mock.patch.object(backtest, 'WARM_UP', 10):
+            count, scores = evaluate(matches, (2026,), {})
+            first, _ = evaluate(matches, (2025,), {})
         self.assertGreater(count, 20)
         self.assertLess(scores[0], scores[3])
+        self.assertEqual(first, len(matches) - count - 10)
 
 
 class Verdicts(TestCase):

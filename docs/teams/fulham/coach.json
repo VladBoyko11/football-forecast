@@ -30,7 +30,7 @@
    "to": null,
    "role": "head coach",
    "formation": "4-2-3-1",
-   "summary": "Came in on a three-year deal after Marco Silva. In his first season the side are on the edge of the relegation zone and have gone nine rounds in a row without a win.",
+   "summary": "Came in on a three-year deal after Marco Silva.",
    "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627"
   }
  ],
@@ -56,5 +56,5 @@
    "url": "https://www.premierleague.com/en/news/4791800/post-brentford-press-conference"
   }
  ],
- "conclusion": "Arbeloa has no single formation across his career: at Castilla [the base was 4-3-3](https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/), at Real in the Champions League [4-4-2, six matches out of eight](team:fulham/coach#by-club), and [an analysis of the game against Manchester City](https://totalfootballanalysis.com/match-analysis/manchester-city-real-madrid-ucl-2025-2026-tactical-analysis-tactics) confirms this. At Fulham he kept the club's usual [4-2-3-1, 17 matches out of 20](team:fulham/tactics#team-formations), but in the last two rounds he went with [3-4-2-1 and 4-3-3](team:fulham/lineups#all-lineups-this-season) and lost 0:3 and 0:4, although with 4-3-3 in November he drew 1:1 at Manchester City. The [3-4-2-1 formation is awkward for him, four defeats in four matches](team:fulham/coach#against-opposing-formations), while away his Fulham are sturdier: [three defeats in ten matches against six at home](team:fulham/coach#current-coach). The goal difference in his Premier League matches is [worse than expected of a club of this strength](team:fulham/coach#current-coach), by 0.55 per match with a standard error of 0.41, so this may partly be chance. Expect 4-2-3-1; the attacks down the flanks that he drilled in the summer are less visible during the season: [12.5 crosses per match, 15th place](team:fulham/tactics#style-of-play)."
+ "conclusion": "Arbeloa has no single formation across the career: at Castilla [the base was 4-3-3](https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/), at Real in the Champions League [4-4-2](team:fulham/coach#by-club), and [an analysis of the game against Manchester City](https://totalfootballanalysis.com/match-analysis/manchester-city-real-madrid-ucl-2025-2026-tactical-analysis-tactics) confirms this. At Fulham the club's usual [4-2-3-1](team:fulham/tactics#team-formations) stayed, with [other formations tried](team:fulham/lineups#all-lineups-this-season) when results are bad. The [3-4-2-1 formation](team:fulham/coach#against-opposing-formations) of an opponent is awkward. How results compare with the strength of the club is on the [coach page](team:fulham/coach#current-coach). Expect 4-2-3-1; the attacks down the flanks drilled in the summer of 2026 are less visible in the [season data](team:fulham/tactics#style-of-play)."
 }

@@ -12,11 +12,11 @@
 
 ## Player ratings
 
-{Separate tables: goalkeepers, defence, midfield, attack. Five past seasons, this season, the difference, final score.}
+{Separate tables: goalkeepers, defence, midfield, attack. Two past seasons, this season, the difference, final score.}
 
-| Player | **Rating** | This season | Previous seasons | Difference | Conclusion | Last 5 | 2021/22 | 2022/23 | 2023/24 | 2024/25 | 2025/26 | xG+xA per match | Minutes | Reliability |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| … | … | … | … | … | … | … | … | … | … | … | … | … | … | … |
+| Player | **Rating** | This season | Previous seasons | Difference | Conclusion | Last 5 | 2024/25 | 2025/26 | xG+xA per match | Minutes | Reliability |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| … | … | … | … | … | … | … | … | … | … | … | … |
 
 ## Chance creators
 

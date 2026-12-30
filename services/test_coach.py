@@ -197,7 +197,7 @@ class Page(TestCase):
             self.assertIn(expected, text)
         self.assertIn('another coach, Pep Other', self.render(profile(stranger='Pep Other')))
         self.assertIn('No profile yet', self.render(profile()))
-        self.assertIn('only Premier League clubs since 2021/22', self.render(profile(stranger='Pep Other')))
+        self.assertIn('only Premier League clubs since 2024/25', self.render(profile(stranger='Pep Other')))
         self.assertIn('Matches played since then: 1', self.render(profile(description(updated='2026-10-15'))))
 
     def test_equal_formations_share_the_first_place(self):

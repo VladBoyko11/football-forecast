@@ -1,4 +1,4 @@
 name = "team-analyst"
-description = "Premier League team analyst. Updates one team's data and writes its description, from coach and form to players and absences. One call, one team."
+description = "Premier League team analyst. Writes the lasting description of one team: style, strengths, weaknesses and the long-term picture, without form, absences or morale. One call, one team."
 model = "gpt-6.2-sol"
 developer_instructions = "Read services/forecast/agents/team-analyst.md in full from the project root and carry out the task in that role."

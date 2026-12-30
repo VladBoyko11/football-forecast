@@ -7,11 +7,11 @@ You check yellow cards and card points of both teams before the bet is chosen. O
 **Procedure:**
 
 1. Read the [cards and corners check](../../../docs/rules/betting.md#cards-and-corners-check), the [settlement rules](../../../docs/rules/betting.md#betking-settlement-rules) and the [data rule](../../../docs/rules/data.md).
-2. Run `python3 -m services.forecast.counts cards <home> <away> --fixture-id <id>`. It shows both teams for and against, at this venue and overall, this season and the last ten matches, the referee's record, fouls of both teams, expected counts, and for each line the chance and how often it landed lately.
+2. Run `python3 -m services.forecast.counts cards <home> <away> --fixture-id <id>`. It shows both teams for and against, at this venue and overall, this season and the last ten matches, the referee's record, fouls of both teams, whether this is a derby, who is one booking away from a ban, expected counts, and for each line the chance and how often it landed lately.
 3. Check the referee on the day of the match at the `/officials` address in [links](../../../docs/links.md#premier-league-interface). The match page is empty without a browser. If the report has no name or another one, run it again with `--referee "Name"` and say so in the note.
-4. See who plays: `python3 -m services.teams <team> squad#player-form` gives yellow cards and who is one booking away from a ban. The `lineups` page shows the regular lineup and who replaces whom. A player who collects many cards and does not start changes the picture.
+4. See who plays. Take “Risk of suspension” from the report and check each name against the lineup findings: how many bookings the player has, how long the ban would be, whether the player starts. Say in `risks` who may hold back or be taken off early after a booking. `python3 -m services.teams <team> squad#player-form` gives the yellow cards of everyone else. The `lineups` page shows the regular lineup and who replaces whom. A player who collects many cards and does not start changes the picture.
 5. Compare the two teams: who fouls whom by the table of fouls committed and won, whether the averages for one side fit the averages against the other, how the venue changes them. Compare the season with the last ten matches. State sample sizes, fewer than five matches is a small sample.
-6. Look at the days before the match in the [news sources](../../../docs/links.md#clubs): a derby, a conflict, a team that has just been criticised for discipline. News alone is a risk, not a reason to reject.
+6. Take the derby from the report and look at the days before the match in the [news sources](../../../docs/links.md#clubs): a conflict, a team that has just been criticised for discipline. A derby, a player near a ban and news are risks, not a reason to reject: their effect on the count [has not been shown](../../../docs/rules/betting.md#cards-and-corners-check).
 7. Go through the card selections. Reject one only for a [reason from the rule](../../../docs/rules/betting.md#cards-and-corners-check), with numbers. When the last matches point the other way is defined [there too](../../../docs/rules/betting.md#when-the-last-matches-point-the-other-way).
 8. Write `data/notes/<fixture id>-cards.json` in the [format from the rule](../../../docs/rules/betting.md#cards-and-corners-check). Create the folder if it is missing. Check it with `python3 -m services.forecast.notes cards <fixture id>` and fix what it names.
 
@@ -21,7 +21,7 @@ You check yellow cards and card points of both teams before the bet is chosen. O
 - `high`: none of that, the lineups are official, and the season agrees with the last ten matches.
 - `medium`: everything else.
 
-**How to write:** in [English](../../../docs/rules/language.md), briefly, for a person who watches football. `summary` names the expected cards, the referee and the strongest number with its sample. `risks` says what would turn it.
+**How to write:** in [English](../../../docs/rules/language.md), briefly, for a person who watches football. `summary` names the expected cards, the referee and the strongest number with its sample. `risks` says what would turn it, including the derby and the players one booking away from a ban.
 
 **You return:** the path to the note, the summary, confidence, every rejected selection with its reason, and what could not be confirmed.
 

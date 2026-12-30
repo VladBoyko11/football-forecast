@@ -8,9 +8,9 @@ from statistics import mean, pstdev
 from services.context.files import links_from, write
 from services.match_data.clubs import club_name
 from services.match_data.markdown import MISSING, day, now, number, table
-from services.match_data.matches import CURRENT_SEASON, league_history, season_name
+from services.match_data.matches import CURRENT_SEASON, SEASONS, league_history, season_name
 from services.match_data.source import ROOT, SourceError
-from services.model.formations import FORMATION_SEASONS, formation_matches, pair_effects
+from services.model.formations import formation_matches, pair_effects
 from services.model.styles import LEADERS, METRICS, STYLE_SEASONS, TRAITS, league_styles, trait_clashes
 from services.teams.tactics import TACTICS, scheme_link
 
@@ -70,7 +70,7 @@ def formations_page(history):
         ['Stronger', 'Against', 'Matches', 'Above expectation', 'Forecast adjustment, goals', 'Reliable difference'],
         [(scheme_link(own), scheme_link(rival), effect.matches, with_error(effect.surplus), signed(effect.shrunk),
           sureness(effect.surplus)) for (own, rival), effect in pairs])
-    seasons = ', '.join(season_name(season) for season in FORMATION_SEASONS)
+    seasons = ', '.join(season_name(season) for season in SEASONS)
     return f'''{head('Comparing formations', history)}
 Premier League, seasons {seasons}, {len(rows) // 2} matches. “Above expectation” — goal difference per match above the prediction based on team strength. This controls for the strength of teams using each formation. Points per match lack this adjustment. “Appearances” — the number of times teams used a formation, so games between equal formations count twice. In “Above expectation” these games are excluded.
 

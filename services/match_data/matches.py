@@ -12,9 +12,10 @@ from services.match_data.memory import remembered
 from services.match_data.snapshots import (
     LEAGUE, all_pages, cached, match_resources, saved, schedule_url, standings_url, totals_url)
 from services.match_data.source import HOUR, fetch
+from services.match_data.stored import part, season_facts
 
 CURRENT_SEASON = 2026
-PAST_SEASONS = (2021, 2022, 2023, 2024, 2025)
+PAST_SEASONS = (2024, 2025)
 SEASONS = PAST_SEASONS + (CURRENT_SEASON,)
 COMPETITIONS = {
     'Premier League': 'Premier League',
@@ -60,6 +61,7 @@ class Match:
     ground: str = ''
     is_neutral: bool = False
     stage: str = ''
+    half_time: Optional[tuple] = None
 
     def side(self, team_id):
         """Return where the source lists the team, even on a neutral ground."""
@@ -106,6 +108,7 @@ def parse_match(raw):
     penalties = None
     if raw.get('homePenaltyScore') is not None:
         penalties = f"{raw['homePenaltyScore']}:{raw['awayPenaltyScore']}"
+    half_time = home.get('halfTimeScore'), away.get('halfTimeScore')
     return Match(
         id=raw['matchId'],
         kickoff=kickoff.astimezone(timezone.utc),
@@ -123,6 +126,7 @@ def parse_match(raw):
         penalties=penalties,
         ground=raw.get('ground') or '',
         stage=raw.get('round') or '',
+        half_time=half_time if finished and None not in half_time else None,
     )
 
 
@@ -203,11 +207,16 @@ def upcoming(matches):
     return [match for match in matches if not match.finished and match.kickoff > now]
 
 
+def table_rows(response):
+    """Return {team id: {'overall', 'home', 'away'} rows} from a response with the league table."""
+    return {entry['team']['id']: {place: {name: entry[place][key] for name, key in STANDING_FIELDS.items()} for place in STANDING_PARTS}
+            for entry in response['tables'][0]['entries']}
+
+
 @remembered
 def standings(season):
     """Return {team id: {'overall', 'home', 'away'} rows} of the league table."""
-    return {entry['team']['id']: {part: {name: entry[part][key] for name, key in STANDING_FIELDS.items()} for part in STANDING_PARTS}
-            for entry in saved(standings_url(season))['tables'][0]['entries']}
+    return season_facts(season).get('table') or table_rows(saved(standings_url(season)))
 
 
 def standing(team_id, season):
@@ -222,14 +231,18 @@ def league_history():
 
 def season_stats(team_id, season):
     """Return season totals of the team, empty when the source has none."""
+    stored = (season_facts(season).get('totals') or {}).get(team_id)
+    if stored:
+        return stored
     found = cached(totals_url(team_id, season))
     return found['stats'] if found else {}
 
 
 @remembered
 def match_stats(match_id):
-    """Return {team id: statistics} of a match. A team without data is left out."""
-    return {str(row['teamId']): row['stats'] for row in cached(match_resources(match_id)[0]) or []}
+    """Return {team id: statistics} of a match. A team without data is left out. A stored match has only the statistics in stored.STATS."""
+    stored = part(match_id, 'stats')
+    return stored if stored is not None else {str(row['teamId']): row['stats'] for row in cached(match_resources(match_id)[0]) or []}
 
 
 def all_match_stats(matches):
@@ -248,4 +261,4 @@ def referee_in(officials):
 
 @remembered
 def referee(match_id):
-    return referee_in(cached(match_resources(match_id)[3]))
+    return part(match_id, 'referee') or referee_in(cached(match_resources(match_id)[3]))

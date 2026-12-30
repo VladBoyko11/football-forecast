@@ -10,7 +10,7 @@ baseline_revision: fd3203b411932ddfbc6dbb1e7369d7ed2f015db8
 
 # Result
 
-The match analyst now names who attacks, who defends and whether the game is active or passive. Final facts are stored once, everything that changes before a match is looked up. All checks below ran offline on 30.12.2026, on the responses already saved in `.cache`, as the user asked.
+The match analyst now names who attacks, who defends and whether the game is active or passive. Final facts are stored once, everything that changes before a match is looked up. The checks in the table ran offline on 30.12.2026, on the responses already saved in `.cache`, as the user asked. A [live run](#live-run) followed the same day.
 
 ## Verification & AC Proof
 
@@ -20,7 +20,7 @@ Tests run with `python -X utf8 -B -m unittest`, 312 tests in `services`, all pas
 |---|---|---|---|
 | REQ-01 | `services/match_data/facts.py:66`, `:124` | `services.test_facts` (`test_readers_see_the_same_from_the_file_as_from_the_responses`), `python -m services.match_data.facts arsenal ipswich-town` | Pass. 2024/25 380 of 380 league matches, 2025/26 380 of 380, 2026/27 170 of 173, the other 3 are under two days old |
 | REQ-02 | `services/match_data/stored.py:11` | `test_every_statistic_the_models_read_is_stored`, page comparison | Pass, 0 of 240 pages differ |
-| REQ-03 | `services/match_data/facts.py:85` | `test_completed_season_keeps_the_table_totals_and_players`, `test_table_without_a_club_is_looked_up_again_and_kept_until_then` | Pass on test data. The real table and club totals from the source: NOT VERIFIED, see the gaps |
+| REQ-03 | `services/match_data/facts.py:85` | `test_completed_season_keeps_the_table_totals_and_players`, `test_table_without_a_club_is_looked_up_again_and_kept_until_then` | Pass. After the live refresh both past seasons have the table of all 20 clubs |
 | REQ-04 | `services/match_data/stored.py:38`, `services/match_data/facts.py:138`, `services/match_data/restarts.py:198` | `test_stored_match_is_not_downloaded_again`, `test_cards_and_corners_survive_without_the_commentary_and_the_cache` | Pass. 912 stored matches give the same cards and corners with and without `.cache` |
 | REQ-05 | `services/match_data/facts.py:63`, `services/match_data/matches.py:138` | `test_response_downloaded_too_early_is_not_stored_and_is_taken_later`, `test_missing_commentary_leaves_the_counts_out` | Pass |
 | REQ-06 | `services/match_data/matches.py:18`, `services/model/goals.py:9` | `services.model.checks`, `event_checks`, `character_checks`, `backtest` | Logloss with two past seasons instead of five: 1.0261 → 1.0272 for 2025/26, 1.0303 → 1.0318 for 2026/27 |
@@ -42,7 +42,7 @@ Tests run with `python -X utf8 -B -m unittest`, 312 tests in `services`, all pas
 | REQ-22 | `docs/rules`, `docs/templates`, `services/*/AGENTS.md`, `README.md`, `.claude/agents`, `.codex/agents` | `services.checks.links`, `services.checks.language`, `services.teams.structure` | 108 files with valid links, at most 2 links from `AGENTS.md`; all in English |
 | INV-1 | `docs/rules/data.md`, `docs/teams` | Files in `docs/teams`: only `profile.md` and `coach.json` | Holds |
 | INV-2 | `services/match_data/matches.py:138` | `test_match_is_stored_only_two_days_after_the_kickoff` | Holds |
-| INV-3 | `services/match_data/stored.py:38` | Page comparison | 0 of 240 differ. Tables and club totals are outside this comparison |
+| INV-3 | `services/match_data/stored.py:38` | Page comparison | 0 of 240 differ, repeated after the live refresh with the real tables and club totals |
 | INV-4 | `services/forecast/local.py:136` | `test_call_of_the_kind_of_game_does_not_move_the_numbers` | Goals, cards, corners and shots are the same for both calls |
 | INV-5 | `forecasts/runs` unchanged | `python -m services.forecast --replay` for every run, `git status forecasts` | 11 of 11 replay, no file changed |
 | INV-6 | `.gitignore:14` | `git check-ignore docs/seasons/*.json` | All three season files are ignored |
@@ -54,6 +54,23 @@ Tests run with `python -X utf8 -B -m unittest`, 312 tests in `services`, all pas
 - Team data came from git history and the saved responses, no network refresh. The user asked for this.
 - Season files stay out of git, because the repository is public and [the data rule](../docs/rules/data.md) forbids publishing copies.
 - Aston Villa – Coventry City was added to the list of rivalries.
+
+## Live run
+
+Fulham – Arsenal, fixture 2645369, 30.12.2026, asked for by the user after the build. Result: [forecast](../forecasts/2026-12-30-fulham-arsenal.md), frozen as run 14.
+
+- `python -m services.teams --refresh fulham arsenal`: exit 0, a complete download in 13 min 51 s. No stored match was lost and no known fact changed in 1,699 matches.
+- Five roles ran: morale for both teams, lineups, match, cards and corners. All three notes passed the check, 74 BetKing prices were read.
+- The final command accepted the lineup key, the notes and the prices, and saved the run with the call "mixed, Arsenal attack, Fulham deep".
+
+Found in the live run, not fixed:
+
+- 124 of 930 stored league matches have a card without a named player, 131 of 3,976 cards, probably for staff. BetKing does not count them, so card points are about 3% too high, and "The difference is rare" in the [betting rule](../docs/rules/betting.md#betking-settlement-rules) is wrong.
+- The expected lineup copies the formation of the last match. For Arsenal that left out Ødegaard, who started the last ten. No option sets another formation.
+- After the match the review cannot check who attacked in a mixed game, because `behaviour` names no attacking side there.
+- The rule for low confidence of the card and corner analysts has no minimum gap and fires too often.
+- The report has no landing frequency for "most cards" and "most corners", though the rule refers to it.
+- A missing note file is reported as a raw system error. Without `-X utf8` some commands stop on Windows when the output is piped.
 
 ## Review
 
@@ -79,8 +96,6 @@ Rejected findings:
 
 Coverage gaps:
 
-- A refresh and a forecast over the network with the new code: NOT VERIFIED. The season tables on this machine were rebuilt from old pages in git and lack the clubs that were relegated. The next refresh replaces them.
-- A real run with all three analyst notes and prices: NOT VERIFIED.
 - Python 3.9 at run time: NOT VERIFIED, only a scan of the syntax. The tests ran on 3.13.
 - Suspension flags after round 19: NOT VERIFIED.
 - The derby and active or passive measurements in the rules came from one-off scripts, no project command repeats them.

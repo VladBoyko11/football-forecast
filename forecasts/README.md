@@ -12,3 +12,4 @@ One file per match; the working procedure is in [run.md](../services/forecast/ru
 | 29.12.2026 | [Hull City – Leeds United](2026-12-29-hull-city-leeds-united.md) | Hull City to win, 1:0, total goals 1 (official lineups). Bet: Hull City or draw at 2.05, value | not played yet |
 | 29.12.2026 | [Everton – Manchester City](2026-12-29-everton-manchester-city.md) | Manchester City to win, 1:2, total goals 3 (official lineups). Bet: total shots under 26.5 at 2.10, fair price | not played yet |
 | 30.12.2026 | [Manchester United – Sunderland](2026-12-30-manchester-united-sunderland.md) | Manchester United to win, 2:1, total goals 3 (expected lineups). Bet: Sunderland goals under 1.5 at 1.30, overpriced, better skip | not played yet |
+| 30.12.2026 | [Fulham – Arsenal](2026-12-30-fulham-arsenal.md) | Arsenal to win, 0:1, total goals 1 (expected lineups). Bet: Arsenal goals under 2.5 at 1.35, fair price | not played yet |

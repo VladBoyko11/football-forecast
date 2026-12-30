@@ -1,0 +1,1228 @@
+{
+ "id": 13,
+ "match_id": "2645369",
+ "observed_at": "2026-12-30T14:12:18+00:00",
+ "kickoff": "2026-12-30T19:30:00+00:00",
+ "evidence": {
+  "fixture": "2645369",
+  "observed_at": "2026-12-30T14:12:18+00:00",
+  "referee": "Craig Pawson",
+  "base_means": [
+   0.8565562427654204,
+   1.613796326704767
+  ],
+  "means": [
+   0.8565562427654204,
+   1.613796326704767
+  ],
+  "steps": [
+   [
+    "Team strength, home and away",
+    [
+     0.8760038162286318,
+     1.6420172553149508
+    ],
+    "goals and xG in Premier League matches since 2024/25, recent matches carry more weight"
+   ],
+   [
+    "Lineups",
+    [
+     0.8565562427654204,
+     1.613796326704767
+    ],
+    "Fulham: expected lineup creates 0.11 xG+xA less than usual; Arsenal: expected lineup creates 0.09 xG+xA less than usual"
+   ],
+   [
+    "Formations",
+    [
+     0.8565562427654204,
+     1.613796326704767
+    ],
+    "4-3-3 vs 4-3-3: same formations, no effect"
+   ]
+  ],
+  "verdict": {
+   "result": "away",
+   "home_goals": 0,
+   "away_goals": 1,
+   "confidence": "medium"
+  },
+  "analyst": null,
+  "counts": {
+   "cards": null,
+   "corners": null
+  },
+  "without": [],
+  "activity_norms": {
+   "active": {
+    "matches": 327,
+    "share": 0.3504823151125402,
+    "goals": 3.418960244648318,
+    "over": 0.6972477064220184,
+    "of": 933
+   },
+   "mixed": {
+    "matches": 447,
+    "share": 0.4790996784565916,
+    "goals": 2.6890380313199107,
+    "over": 0.5212527964205816,
+    "of": 933
+   },
+   "passive": {
+    "matches": 159,
+    "share": 0.17041800643086816,
+    "goals": 2.0251572327044025,
+    "over": 0.31446540880503143,
+    "of": 933
+   }
+  },
+  "character": {
+   "tempo": "cautious",
+   "deep_side": "home",
+   "statistical": {
+    "cautious": 0.43396382515361615,
+    "balanced": 0.3286558680039165,
+    "open": 0.23738030684246736
+   },
+   "expected": {
+    "cautious": 0.43396382515361615,
+    "balanced": 0.3286558680039165,
+    "open": 0.23738030684246736
+   }
+  },
+  "events": {
+   "card_points": {
+    "metric": "card_points",
+    "home": 2.114747732989733,
+    "away": 1.7338665461785188,
+    "total": 3.8486142791682516,
+    "league_home": 2.0607910129127873,
+    "league_away": 2.5258067267959023,
+    "spread": 1.1737420762096138,
+    "side_spread": 1.0,
+    "referee_factor": 0.9121352980985222,
+    "matches": 914
+   },
+   "corners_taken": {
+    "metric": "corners_taken",
+    "home": 4.292511171936267,
+    "away": 5.16037827693764,
+    "total": 9.684707382006428,
+    "league_home": 5.367777689747458,
+    "league_away": 4.548747625391489,
+    "spread": 1.0595613019497052,
+    "side_spread": 1.398505702754635,
+    "referee_factor": 1,
+    "matches": 915
+   },
+   "shots": {
+    "metric": "shots",
+    "home": 11.519180369801914,
+    "away": 12.51841328100554,
+    "total": 24.037593650807448,
+    "league_home": 14.813779674727538,
+    "league_away": 12.234483533746118,
+    "spread": 1.1776182555976031,
+    "side_spread": 1.5154924831648058,
+    "referee_factor": 1,
+    "matches": 933
+   },
+   "shots_on_target": {
+    "metric": "shots_on_target",
+    "home": 3.4385157989611197,
+    "away": 4.335075195920378,
+    "total": 8.305343693600264,
+    "league_home": 4.765696228633033,
+    "league_away": 4.071400163685998,
+    "spread": 1.0,
+    "side_spread": 1.0264857308570392,
+    "referee_factor": 1,
+    "matches": 933
+   },
+   "set_piece_goals": {
+    "metric": "set_piece_goals",
+    "home": 0.346712800506671,
+    "away": 0.31675489304358645,
+    "total": 0.6700748223884478,
+    "league_home": 0.35673490412803727,
+    "league_away": 0.3133399182604106,
+    "spread": 1.0,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 728
+   },
+   "penalties": {
+    "metric": "penalties",
+    "home": 0.11402928757650521,
+    "away": 0.10297981389279415,
+    "total": 0.21994984543783908,
+    "league_home": 0.12041918649126361,
+    "league_away": 0.09953065894657548,
+    "spread": 1.0297674434477886,
+    "side_spread": 1.0,
+    "referee_factor": 1,
+    "matches": 933
+   }
+  },
+  "pick": null,
+  "bet_problem": "no BetKing prices supplied",
+  "prices": [],
+  "teams": [
+   {
+    "news": [
+     {
+      "date": "2026-12-29",
+      "title": "Arbeloa says he is the right man and has club support",
+      "url": "https://www.sportsmole.co.uk/football/fulham/news/under-pressure-arbeloa-insists-he-can-change-fulhams-fortunes-ahead-of-arsenal-clash_612045.html"
+     },
+     {
+      "date": "2026-12-29",
+      "title": "García without a goal in 17 matches, place lost to Muniz",
+      "url": "https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/17-game-goal-drought-exposes-garcias-crisis-at-fulham_612049.html"
+     },
+     {
+      "date": "2026-12-28",
+      "title": "Fulham reportedly line up possible replacements for Arbeloa",
+      "url": "https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html"
+     }
+    ],
+    "club": "Fulham",
+    "formation": "4-3-3",
+    "official": false,
+    "is_formation_known": true,
+    "starters": [
+     "Bernd Leno",
+     "Kenny Tete",
+     "David Affengruber",
+     "Calvin Bassey",
+     "Antonee Robinson",
+     "Sander Berge",
+     "Harrison Reed",
+     "Shea Charles",
+     "Macaulay Zepa",
+     "Rodrigo Muniz",
+     "Alex Iwobi"
+    ],
+    "ratings": [
+     {
+      "name": "Bernd Leno",
+      "rating": 6.53489400258567,
+      "reliability": "high"
+     },
+     {
+      "name": "Kenny Tete",
+      "rating": 6.487381478479868,
+      "reliability": "medium"
+     },
+     {
+      "name": "David Affengruber",
+      "rating": 6.454612091336616,
+      "reliability": "low"
+     },
+     {
+      "name": "Calvin Bassey",
+      "rating": 6.422522106624922,
+      "reliability": "high"
+     },
+     {
+      "name": "Antonee Robinson",
+      "rating": 6.702377405699486,
+      "reliability": "medium"
+     },
+     {
+      "name": "Sander Berge",
+      "rating": 6.183072721074474,
+      "reliability": "high"
+     },
+     {
+      "name": "Harrison Reed",
+      "rating": 6.749920400837992,
+      "reliability": "low"
+     },
+     {
+      "name": "Shea Charles",
+      "rating": 6.3659181410444425,
+      "reliability": "low"
+     },
+     {
+      "name": "Macaulay Zepa",
+      "rating": 6.491155870242393,
+      "reliability": "low"
+     },
+     {
+      "name": "Rodrigo Muniz",
+      "rating": 6.521870610817498,
+      "reliability": "medium"
+     },
+     {
+      "name": "Alex Iwobi",
+      "rating": 6.699068610213286,
+      "reliability": "high"
+     }
+    ],
+    "unavailable": [
+     "Lecomte",
+     "Bobb",
+     "King",
+     "Sessegnon"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Arbeloa has no single formation across the career: at Castilla the base was 4-3-3, at Real in the Champions League 4-4-2, and an analysis of the game against Manchester City confirms this. At Fulham the club's usual 4-2-3-1 stayed, with other formations tried when results are bad. The 3-4-2-1 formation of an opponent …"
+    },
+    "morale": {
+     "updated": "2026-12-30",
+     "conclusion": "Morale is poor: three defeats in a row without a goal, a place in the bottom three and a home crowd that called for the coach to go. Bassey's contract talks, the form of Muniz and memories of draws with strong sides, above all at Manchester City, hold it up. The uncertainty over Álvaro Arbeloa weighs most, together …"
+    },
+    "review": {
+     "updated": "2026-12-30",
+     "news": [
+      {
+       "date": "2026-12-29",
+       "event": "Arbeloa press conference before Arsenal",
+       "title": "Arbeloa says he is the right man and has club support",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/under-pressure-arbeloa-insists-he-can-change-fulhams-fortunes-ahead-of-arsenal-clash_612045.html",
+       "outlets": 5,
+       "about": [
+        "team"
+       ],
+       "impact": 0,
+       "why": "The calm public line helps, but only the coach says the club backs him and the club itself has not confirmed it."
+      },
+      {
+       "date": "2026-12-29",
+       "event": "Gonzalo García goal drought",
+       "title": "García without a goal in 17 matches, place lost to Muniz",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/17-game-goal-drought-exposes-garcias-crisis-at-fulham_612049.html",
+       "outlets": 2,
+       "about": [
+        "Gonzalo García"
+       ],
+       "impact": -1,
+       "why": "The expensive summer striker has lost both his scoring touch and his starting place."
+      },
+      {
+       "date": "2026-12-28",
+       "event": "Fulham look at replacements for Arbeloa",
+       "title": "Fulham reportedly line up possible replacements for Arbeloa",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html",
+       "outlets": 6,
+       "about": [
+        "team"
+       ],
+       "impact": -2,
+       "why": "According to talkSPORT the coach's job is under real threat before Arsenal, so the squad plays without knowing who will lead it next week."
+      },
+      {
+       "date": "2026-12-28",
+       "event": "Robinson and Charles return from suspension",
+       "title": "Robinson and Charles back from bans for the Arsenal match",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html",
+       "outlets": 4,
+       "about": [
+        "Antonee Robinson",
+        "Shea Charles"
+       ],
+       "impact": 1,
+       "why": "Two regular starters return to a side that looked thin and disorganised without them."
+      },
+      {
+       "date": "2026-12-26",
+       "event": "Fulham 0-4 Brighton",
+       "title": "Fans call for Arbeloa's sacking during 0-4 home loss to Brighton",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/fulham-vs-brighton/report/559608",
+       "outlets": 10,
+       "about": [
+        "team",
+        "Bernd Leno"
+       ],
+       "impact": -2,
+       "why": "The heaviest defeat of the season turned the home crowd against the coach, who said he did not recognise his own team."
+      },
+      {
+       "date": "2026-12-26",
+       "event": "Manchester United contact Bassey's agents",
+       "title": "Man Utd reportedly contact Bassey's agents, Fulham refuse to sell",
+       "source": "TEAMtalk",
+       "url": "https://www.teamtalk.com/manchester-united/fabrizio-romano-man-utd-fulham-calvin-bassey-official-contact",
+       "outlets": 6,
+       "about": [
+        "Calvin Bassey"
+       ],
+       "impact": 0,
+       "why": "Interest from a bigger club is a distraction for a captain, but a January move is not expected and a better contract is on the table."
+      },
+      {
+       "date": "2026-12-21",
+       "event": "Manchester United January interest in Robinson",
+       "title": "Man Utd reportedly prepare January move for Robinson",
+       "source": "Goal",
+       "url": "https://www.goal.com/en/news/man-utd-antonee-robinson-january-transfer-target/blta52d321fb17b6076",
+       "outlets": 2,
+       "about": [
+        "Antonee Robinson"
+       ],
+       "impact": -1,
+       "why": "A key defender may be tempted away from a relegation fight just as the window opens."
+      },
+      {
+       "date": "2026-12-19",
+       "event": "Leeds 3-0 Fulham",
+       "title": "Robinson sent off as ten-man Fulham lose 0-3 at Leeds",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/leeds-vs-fulham/report/559599",
+       "outlets": 5,
+       "about": [
+        "team",
+        "Antonee Robinson"
+       ],
+       "impact": -1,
+       "why": "The team held out until the 78th minute, then collapsed, and the coach was left arguing about the penalty and the red card."
+      },
+      {
+       "date": "2026-12-18",
+       "event": "Muniz credits Arbeloa for his form",
+       "title": "Muniz credits Arbeloa's advice for his scoring run",
+       "source": "Sports Mole",
+       "url": "https://sportsmole.co.uk/football/fulham/news/muniz-reveals-how-arbeloas-advice-helped-him-find-his-best-form-at-fulham_611426.html",
+       "outlets": 2,
+       "about": [
+        "Rodrigo Muniz"
+       ],
+       "impact": 1,
+       "why": "The only forward in form has won his place and speaks well of the coach in public."
+      },
+      {
+       "date": "2026-12-12",
+       "event": "Fulham 0-2 Brentford",
+       "title": "Fulham lose the home derby to Brentford 0-2",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/fulham-vs-brentford/report/559588",
+       "outlets": 5,
+       "about": [
+        "team"
+       ],
+       "impact": -1,
+       "why": "Two goals conceded in twelve minutes against a local rival began the present run of defeats without scoring."
+      },
+      {
+       "date": "2026-12-06",
+       "event": "King and Sessegnon injured at Everton",
+       "title": "King and Sessegnon injured in the draw at Everton",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/everton-vs-fulham/report/559578",
+       "outlets": 8,
+       "about": [
+        "Josh King",
+        "Ryan Sessegnon"
+       ],
+       "impact": -1,
+       "why": "The team lost its main number 10 and a wide player at once, which took the edge off a point won by coming back twice."
+      },
+      {
+       "date": "2026-12-02",
+       "event": "Bobb needs groin surgery",
+       "title": "Bobb needs groin surgery and is out until the new year",
+       "source": "Goal",
+       "url": "https://www.goal.com/en/news/fulham-alvaro-arbeloa-oscar-bobb-groin-surgery/blt075475c03cb9cf07",
+       "outlets": 7,
+       "about": [
+        "Oscar Bobb"
+       ],
+       "impact": -1,
+       "why": "One of the two best creators, an automatic starter until then, is missing for the whole festive period."
+      },
+      {
+       "date": "2026-11-30",
+       "event": "Smith Rowe and Kevin may leave in January",
+       "title": "Arbeloa ready to hear Smith Rowe and Kevin about leaving",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/arbeloa-opens-door-to-double-january-exit-for-out-of-favour-duo_610243.html",
+       "outlets": 2,
+       "about": [
+        "Emile Smith Rowe",
+        "Kevin"
+       ],
+       "impact": -1,
+       "why": "Two costly attackers are out of favour while the team is short of goals and fit forwards."
+      },
+      {
+       "date": "2026-11-29",
+       "event": "Fulham 1-2 Bournemouth",
+       "title": "Home loss to Bournemouth ends five-match unbeaten league run",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/fulham-equal-unwanted-27-year-old-premier-league-record-in-defeat-to-bournemouth_610142.html",
+       "outlets": 7,
+       "about": [
+        "team"
+       ],
+       "impact": -1,
+       "why": "The defeat ended the one stable spell of the season and showed again how hard the team finds it to score more than once."
+      },
+      {
+       "date": "2026-11-27",
+       "event": "Arbeloa rules out Bassey sale and confirms contract talks",
+       "title": "Arbeloa: no chance Bassey leaves, new contract in the works",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/no-chance-arbeloa-sends-clear-bassey-transfer-message-to-man-united_610013.html",
+       "outlets": 5,
+       "about": [
+        "Calvin Bassey"
+       ],
+       "impact": 1,
+       "why": "The coach backs one of his captains in public and the club wants to tie him down for longer."
+      },
+      {
+       "date": "2026-11-21",
+       "event": "Manchester City 1-1 Fulham",
+       "title": "Draw at Man City ends a 20-match losing streak",
+       "source": "Premier League",
+       "url": "https://www.premierleague.com/en/news/4767948/post-man-city-press-conference",
+       "outlets": 10,
+       "about": [
+        "team",
+        "David Affengruber",
+        "Rodrigo Muniz"
+       ],
+       "impact": 1,
+       "why": "Proof that this squad can stand up to a top side when it plays with courage, which the coach still refers to."
+      },
+      {
+       "date": "2026-10-31",
+       "event": "Aston Villa 1-1 Fulham",
+       "title": "Fulham come back at Villa Park and end losing run there",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/we-can-beat-anyone-arbeloa-makes-bold-claim-after-fulham-end-villa-park-losing-run_608167.html",
+       "outlets": 7,
+       "about": [
+        "team"
+       ],
+       "impact": 1,
+       "why": "A strong second half gave the team belief that it can compete away to strong opponents."
+      },
+      {
+       "date": "2026-10-24",
+       "event": "Coventry 0-1 Fulham",
+       "title": "Bobb's late goal brings a second straight win at Coventry",
+       "source": "Irish Examiner",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41928639.html",
+       "outlets": 4,
+       "about": [
+        "team",
+        "Oscar Bobb"
+       ],
+       "impact": 1,
+       "why": "It lifted the pressure on the coach at the time, but it is still the last win in any competition."
+      },
+      {
+       "date": "2026-10-17",
+       "event": "Fulham 1-0 Hull City",
+       "title": "Iwobi's goal beats Hull for Arbeloa's first league win",
+       "source": "Irish Examiner",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41925412.html",
+       "outlets": 8,
+       "about": [
+        "team",
+        "Alex Iwobi"
+       ],
+       "impact": 1,
+       "why": "The squad answered the first threat to the coach's job with a win when it had to."
+      },
+      {
+       "date": "2026-10-12",
+       "event": "Arbeloa given two games to save his job",
+       "title": "Arbeloa reportedly given two matches to save his job",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/fulham/sack-race/news/how-many-games-does-arbeloa-have-to-save-his-job-at-fulham_606749.html",
+       "outlets": 3,
+       "about": [
+        "team"
+       ],
+       "impact": -1,
+       "why": "According to The Standard the coach was already on the brink in October, so doubts about him have lasted most of the season."
+      }
+     ],
+     "players": {
+      "Calvin Bassey": {
+       "news": 1,
+       "health": 0,
+       "why": "The coach calls him one of the best centre-backs in the world and the club is negotiating a better contract. Reported Manchester United interest is a distraction, but a January sale is ruled out.",
+       "url": "https://www.premierleague.com/en/news/4764932/arbeloa-bassey-is-one-of-the-best-centre-backs-in-the-world"
+      },
+      "Bernd Leno": {
+       "news": -1,
+       "health": 0,
+       "why": "He fumbled the ball over the line for the third Brighton goal, which outweighs the penalty he saved at Leeds a week earlier. No fitness news.",
+       "url": "https://www.skysports.com/football/fulham-vs-brighton/report/559608"
+      },
+      "Sander Berge": {
+       "news": 0,
+       "health": 0,
+       "why": "No individual news found. He has played every minute of the last five matches, with no reports of fatigue."
+      },
+      "Alex Iwobi": {
+       "news": 0,
+       "health": 0,
+       "why": "His winner against Hull and the praise for his passing date from October, nothing newer was found. No fitness news.",
+       "url": "https://www.fourfourtwo.com/person/player/fulhams-disappointing-start-is-concealing-one-of-the-most-underappreciated-players-in-the-premier-league"
+      },
+      "Shea Charles": {
+       "news": 0,
+       "health": 1,
+       "why": "No news apart from his one-match ban for yellow cards. He returns rested and is expected straight back in the team.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html"
+      },
+      "Antonee Robinson": {
+       "news": -1,
+       "health": 1,
+       "why": "He was sent off at Leeds and is reportedly wanted by Manchester United, while contract talks are only planned. He returns rested after the ban.",
+       "url": "https://www.goal.com/en/news/man-utd-antonee-robinson-january-transfer-target/blta52d321fb17b6076"
+      },
+      "David Affengruber": {
+       "news": 1,
+       "health": 0,
+       "why": "The coach singled out his marking of Erling Haaland in the draw at Manchester City and has kept him in the team since. No fitness news.",
+       "url": "https://www.premierleague.com/en/news/4767948/post-man-city-press-conference"
+      },
+      "Timothy Castagne": {
+       "news": 0,
+       "health": 0,
+       "why": "No individual news found. He is expected to make way for the returning Robinson, which is a prediction and not a decision of the coach.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html"
+      },
+      "Josh King": {
+       "news": 0,
+       "health": -1,
+       "why": "Out since 6 December with an ankle injury, return expected in mid-January. No other news.",
+       "url": "https://www.skysports.com/football/everton-vs-fulham/report/559578"
+      },
+      "Gonzalo García": {
+       "news": -1,
+       "health": 0,
+       "why": "Seventeen matches without a goal cost him his place, although the coach says he is happy with all his players. No fitness news.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/17-game-goal-drought-exposes-garcias-crisis-at-fulham_612049.html"
+      },
+      "Oscar Bobb": {
+       "news": 0,
+       "health": -2,
+       "why": "Out since late November and needed groin surgery, the coach expected him back in January or February. No other news.",
+       "url": "https://www.goal.com/en/news/fulham-alvaro-arbeloa-oscar-bobb-groin-surgery/blt075475c03cb9cf07"
+      },
+      "Rodrigo Muniz": {
+       "news": 1,
+       "health": 0,
+       "why": "He won the place in attack with a scoring run and publicly thanked the coach for his advice. No fitness news.",
+       "url": "https://sportsmole.co.uk/football/fulham/news/muniz-reveals-how-arbeloas-advice-helped-him-find-his-best-form-at-fulham_611426.html"
+      },
+      "Ryan Sessegnon": {
+       "news": 0,
+       "health": -2,
+       "why": "Out since 6 December with a thigh injury and no return date. No other news.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html"
+      },
+      "Kevin": {
+       "news": -1,
+       "health": 0,
+       "why": "The coach is open to his leaving in January, and talkSPORT reports that the two have fallen out. No fitness news.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html"
+      },
+      "Hugo Larsson": {
+       "news": 0,
+       "health": -1,
+       "why": "He was a doubt with a groin problem in October and went off injured at Everton after scoring his first league goal. He was back in training before Brighton.",
+       "url": "https://sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html"
+      },
+      "Tom Cairney": {
+       "news": 0,
+       "health": 0,
+       "why": "No individual news found at the approved outlets. He is tipped to start tonight, which is a prediction only.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html"
+      },
+      "Emile Smith Rowe": {
+       "news": -1,
+       "health": -1,
+       "why": "Out of favour, free to discuss leaving in January and reportedly at odds with the coach. He has only just returned to training after hip trouble in November.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html"
+      },
+      "Harrison Reed": {
+       "news": 0,
+       "health": 0,
+       "why": "No individual news found. He was taken off at half-time against Brighton, the reason is not stated.",
+       "url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html"
+      }
+     },
+     "team": {
+      "dressing_room": {
+       "mark": -1,
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html",
+       "why": "The coach may be replaced within days and has reportedly fallen out with Kevin and Smith Rowe. There is no open revolt: he says the players support him, and Muniz has praised him in public."
+      },
+      "pressure": {
+       "mark": -2,
+       "url": "https://www.sportsmole.co.uk/football/fulham/news/former-ipswich-boss-considered-as-fulham-locate-arbeloa-replacement_612093.html",
+       "why": "Fulham are 18th with nine league matches without a win, though the club is used to mid-table. The home crowd has turned on the coach and the next opponent is the league leader."
+      }
+     },
+     "conclusion": "Morale is poor: three defeats in a row without a goal, a place in the bottom three and a home crowd that called for the coach to go. Bassey's contract talks, the form of Muniz and memories of draws with strong sides, above all at Manchester City, hold it up. The uncertainty over Álvaro Arbeloa weighs most, together with the injuries of Bobb, King and Sessegnon. It affects García, Kevin and Smith Rowe, who are out of favour, and Leno after his mistake against Brighton. A brave performance against Arsenal with Robinson and Charles back could calm things, while another heavy defeat may bring a change of coach."
+    }
+   },
+   {
+    "news": [
+     {
+      "date": "2026-12-29",
+      "title": "Manchester City drew 0:0 at Everton and helped Arsenal's lead",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/everton-0-0-manchester-city-marescas-side-hand-arsenal-golden-opportunity-in-title-race-2026-12-29"
+     },
+     {
+      "date": "2026-12-29",
+      "title": "Arteta called Dowman a special talent who deserves his chance",
+      "url": "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF"
+     },
+     {
+      "date": "2026-12-27",
+      "title": "Arsenal lost a late lead and drew 1:1 at Crystal Palace",
+      "url": "https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points"
+     }
+    ],
+    "club": "Arsenal",
+    "formation": "4-3-3",
+    "official": false,
+    "is_formation_known": true,
+    "starters": [
+     "David Raya",
+     "Ben White",
+     "William Saliba",
+     "Gabriel Magalhães",
+     "Riccardo Calafiori",
+     "Declan Rice",
+     "Bruno Guimarães",
+     "Mikel Merino",
+     "Noni Madueke",
+     "Kai Havertz",
+     "Christos Tzolis"
+    ],
+    "ratings": [
+     {
+      "name": "David Raya",
+      "rating": 6.9708970695936685,
+      "reliability": "high"
+     },
+     {
+      "name": "Ben White",
+      "rating": 7.202978405618961,
+      "reliability": "medium"
+     },
+     {
+      "name": "William Saliba",
+      "rating": 7.059400848170884,
+      "reliability": "medium"
+     },
+     {
+      "name": "Gabriel Magalhães",
+      "rating": 7.304652181973008,
+      "reliability": "high"
+     },
+     {
+      "name": "Riccardo Calafiori",
+      "rating": 6.91158867141255,
+      "reliability": "medium"
+     },
+     {
+      "name": "Declan Rice",
+      "rating": 6.973245701550754,
+      "reliability": "high"
+     },
+     {
+      "name": "Bruno Guimarães",
+      "rating": 6.9993488293621136,
+      "reliability": "high"
+     },
+     {
+      "name": "Mikel Merino",
+      "rating": 6.660072481189602,
+      "reliability": "medium"
+     },
+     {
+      "name": "Noni Madueke",
+      "rating": 6.589190557952966,
+      "reliability": "medium"
+     },
+     {
+      "name": "Kai Havertz",
+      "rating": 6.4973393345072195,
+      "reliability": "medium"
+     },
+     {
+      "name": "Christos Tzolis",
+      "rating": 6.555785295379415,
+      "reliability": "low"
+     }
+    ],
+    "unavailable": [
+     "Saka"
+    ],
+    "coach": {
+     "updated": "2026-12-27",
+     "conclusion": "Over the career at Arsenal Arteta has most often chosen 4-3-3. The present choice is a 4-2-3-1, but Rice's forward runs allow a switch to a midfield three with one holding midfielder. Crystal Palace are a comfortable opponent, Manchester City an awkward one. Watch whether the opponent can get out of defence before …"
+    },
+    "morale": {
+     "updated": "2026-12-30",
+     "conclusion": "The mood is steady: irritation after the draw at Crystal Palace, but no sense of crisis. First place, Arteta's contract until 2030 and the December renewals of Rice, Timber and Hincapié hold it up, and Manchester City's draw at Everton on 29 December softened the last slip. Three wins in the last ten matches, nine …"
+    },
+    "review": {
+     "updated": "2026-12-30",
+     "news": [
+      {
+       "date": "2026-12-29",
+       "event": "Everton v Manchester City 29 December 2026",
+       "title": "Manchester City drew 0:0 at Everton and helped Arsenal's lead",
+       "source": "beIN Sports",
+       "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/everton-0-0-manchester-city-marescas-side-hand-arsenal-golden-opportunity-in-title-race-2026-12-29",
+       "outlets": 8,
+       "about": [
+        "team"
+       ],
+       "impact": 1,
+       "why": "The slip at Palace can be repaired at once, because a win at Fulham would restore the six-point lead."
+      },
+      {
+       "date": "2026-12-29",
+       "event": "Arteta backs Dowman before Fulham",
+       "title": "Arteta called Dowman a special talent who deserves his chance",
+       "source": "Arsenal",
+       "url": "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF",
+       "outlets": 8,
+       "about": [
+        "Max Dowman"
+       ],
+       "impact": 1,
+       "why": "The coach publicly supports the 16-year-old after his missed chances at Palace and leaves another start open."
+      },
+      {
+       "date": "2026-12-27",
+       "event": "Crystal Palace v Arsenal 27 December 2026",
+       "title": "Arsenal lost a late lead and drew 1:1 at Crystal Palace",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points",
+       "outlets": 9,
+       "about": [
+        "team"
+       ],
+       "impact": -1,
+       "why": "Another lead was lost to an opponent who sat deep, and both the coach and pundits questioned the team's standards."
+      },
+      {
+       "date": "2026-12-23",
+       "event": "Saka recovery update before Christmas",
+       "title": "Arteta said Saka's recovery is ahead of schedule",
+       "source": "Arsenal",
+       "url": "https://www.arsenal.com/news/arteta-offers-saka-injury-update-before-christmas-fixtures-ayfxA5V48pYD",
+       "outlets": 9,
+       "about": [
+        "Bukayo Saka"
+       ],
+       "impact": 1,
+       "why": "The return of a player the coach says he misses a lot is close, although the club refuses to rush him."
+      },
+      {
+       "date": "2026-12-23",
+       "event": "Hincapie new contract December 2026",
+       "title": "Hincapié signed a new long-term contract",
+       "source": "Arsenal",
+       "url": "https://www.arsenal.com/news/piero-hincapie-signs-new-long-term-contract-akmD26i3Kefy",
+       "outlets": 7,
+       "about": [
+        "Piero Hincapié"
+       ],
+       "impact": 2,
+       "why": "It was the third renewal in December and another sign that the champions' squad wants to stay together."
+      },
+      {
+       "date": "2026-12-20",
+       "event": "Arsenal v Manchester United 20 December 2026",
+       "title": "Tzolis's first goal helped Arsenal beat Manchester United 3:2",
+       "source": "Arsenal",
+       "url": "https://www.arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq",
+       "outlets": 8,
+       "about": [
+        "Christos Tzolis",
+        "Kai Havertz"
+       ],
+       "impact": 1,
+       "why": "The win kept the lead at six points for Christmas and eased the talk about Tzolis's finishing."
+      },
+      {
+       "date": "2026-12-18",
+       "event": "Odegaard contract talks confirmed",
+       "title": "Arteta confirmed contract talks with captain Ødegaard",
+       "source": "Goal",
+       "url": "https://www.goal.com/en-gb/news/mikel-arteta-confirms-martin-odegaard-contract-talks-warns-man-utd-arsenal/blt95152b54fd439995",
+       "outlets": 9,
+       "about": [
+        "Martin Ødegaard"
+       ],
+       "impact": 1,
+       "why": "The coach says the captain is very happy at the club and wants the deal finished before the season ends."
+      },
+      {
+       "date": "2026-12-16",
+       "event": "Timber new contract December 2026",
+       "title": "Timber signed a new contract until 2031",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/news/13624377/arsenals-jurrien-timber-signs-new-contract-as-defender-commits-to-deal-until-2031-with-gunners",
+       "outlets": 5,
+       "about": [
+        "Jurriën Timber"
+       ],
+       "impact": 2,
+       "why": "The defender tied his future to the club even though his place in the team is no longer certain."
+      },
+      {
+       "date": "2026-12-13",
+       "event": "Arsenal v Bournemouth 13 December 2026",
+       "title": "Arsenal beat Bournemouth 4:1 and ended a six-match winless run",
+       "source": "Irish Examiner",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41950018.html",
+       "outlets": 9,
+       "about": [
+        "Martin Ødegaard",
+        "Bruno Guimarães"
+       ],
+       "impact": 1,
+       "why": "The win eased the anxiety after the longest winless run under Arteta and gave Guimarães an emotional goal after a hard autumn."
+      },
+      {
+       "date": "2026-12-09",
+       "event": "Arsenal v Real Madrid 9 December 2026",
+       "title": "Real Madrid won 4:2 at Arsenal in the Champions League",
+       "source": "Goal",
+       "url": "https://www.goal.com/en-us/news/mikel-arteta-arsenal-real-madrid-champions-league-defeat/blt0f52075547fa82ab",
+       "outlets": 7,
+       "about": [
+        "team"
+       ],
+       "impact": -2,
+       "why": "The only home defeat of the season exposed the defence and dropped the team out of the top eight in Europe."
+      },
+      {
+       "date": "2026-12-08",
+       "event": "Rice new contract December 2026",
+       "title": "Rice signed a new long-term contract with Arsenal",
+       "source": "Arsenal",
+       "url": "https://www.arsenal.com/news/declan-rice-signs-new-long-term-arsenal-contract-a4D5N1O4ONge",
+       "outlets": 8,
+       "about": [
+        "Declan Rice"
+       ],
+       "impact": 2,
+       "why": "The supporters' player of the season two years running chose to stay with the champions."
+      },
+      {
+       "date": "2026-12-06",
+       "event": "Tottenham v Arsenal 6 December 2026",
+       "title": "Gabriel saved a point at Tottenham in a fourth straight league draw",
+       "source": "Irish Examiner",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41947132.html",
+       "outlets": 12,
+       "about": [
+        "Gabriel Magalhães"
+       ],
+       "impact": -1,
+       "why": "The header avoided a derby defeat, but the run of draws let rivals back into the title race."
+      },
+      {
+       "date": "2026-12-02",
+       "event": "Saliba return at Brentford",
+       "title": "Saliba returned against Brentford after a long back injury",
+       "source": "LiveScore",
+       "url": "https://www.livescore.com/en/news/football/premier-league/was-it-risky-for-saliba-to-start-against-brentford-just-arsenal/",
+       "outlets": 4,
+       "about": [
+        "William Saliba"
+       ],
+       "impact": 2,
+       "why": "The defence got back one of its leaders, who had missed the whole season until then."
+      },
+      {
+       "date": "2026-11-24",
+       "event": "Arsenal v Borussia Dortmund 24 November 2026",
+       "title": "Gyökeres scored but wasted chances as Dortmund drew 1:1",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/arsenal-vs-dortmund/report/577669",
+       "outlets": 11,
+       "about": [
+        "Viktor Gyökeres"
+       ],
+       "impact": -1,
+       "why": "Thirty shots brought one goal, a second lead in a row slipped away, and the striker's misses were remembered."
+      },
+      {
+       "date": "2026-11-21",
+       "event": "Newcastle v Arsenal 21 November 2026",
+       "title": "Newcastle fans jeered Guimarães and Arsenal lost a lead, 2:2",
+       "source": "Irish Examiner",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41940870.html",
+       "outlets": 9,
+       "about": [
+        "Bruno Guimarães",
+        "Noni Madueke"
+       ],
+       "impact": -1,
+       "why": "The return to his old club was painful for Guimarães and began the run without wins, though Madueke rescued a point."
+      },
+      {
+       "date": "2026-11-07",
+       "event": "Arteta praises Madueke after Hull",
+       "title": "Arteta called Madueke a different player after the Hull win",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/news/13609559/noni-madueke-has-become-a-different-player-says-mikel-arteta-as-winger-finds-new-level-of-creativity-and-efficiency",
+       "outlets": 9,
+       "about": [
+        "Noni Madueke"
+       ],
+       "impact": 1,
+       "why": "Extra work after losing his England place made him the main replacement for the injured Saka."
+      },
+      {
+       "date": "2026-11-01",
+       "event": "Liverpool v Arsenal 1 November 2026",
+       "title": "Havertz's goal gave Arsenal a first league win at Anfield since 2012",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/liverpool/result/arsenal-exorcise-anfield-demons-as-gunners-go-top-of-premier-league_608191.html",
+       "outlets": 10,
+       "about": [
+        "Kai Havertz"
+       ],
+       "impact": 2,
+       "why": "The champions ended a long wait at a rival's ground five days after a humiliating cup exit and went top."
+      },
+      {
+       "date": "2026-10-27",
+       "event": "Fleetwood v Arsenal 27 October 2026",
+       "title": "Fourth-tier Fleetwood knocked Arsenal out of the League Cup on penalties",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/fleetwood-town-vs-arsenal/report/578610",
+       "outlets": 10,
+       "about": [
+        "Max Dowman",
+        "Bruno Guimarães"
+       ],
+       "impact": -2,
+       "why": "One trophy was lost in embarrassing fashion, with Dowman sent off and Guimarães's penalty saved."
+      },
+      {
+       "date": "2026-10-21",
+       "event": "Saka injury at Bayern",
+       "title": "Saka injured his thigh ten minutes into the Bayern match",
+       "source": "Sports Mole",
+       "url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/saka-injury-arteta-issues-worrying-update-after-bayern-setback_607399.html",
+       "outlets": 9,
+       "about": [
+        "Bukayo Saka"
+       ],
+       "impact": -2,
+       "why": "The team has played the busiest part of the season without the winger its coach calls a phenomenal player."
+      },
+      {
+       "date": "2026-10-07",
+       "event": "Arteta new contract October 2026",
+       "title": "Arteta extended his contract to June 2030",
+       "source": "Sky Sports",
+       "url": "https://www.skysports.com/football/news/13590915/mikel-arteta-contract-arsenal-boss-signs-new-deal-to-extend-stay-at-premier-league-champions",
+       "outlets": 15,
+       "about": [
+        "team"
+       ],
+       "impact": 2,
+       "why": "The club removed any doubt about the coach who won the title, so the players know whom they will work with."
+      }
+     ],
+     "players": {
+      "Gabriel Magalhães": {
+       "news": 1,
+       "health": 0,
+       "why": "His header saved a point at Tottenham and he remains the constant of the defence, though that defence has gone nine matches without a clean sheet. He is available but has played every minute of the last five matches.",
+       "url": "https://www.irishexaminer.com/sport/soccer/arid-41947132.html"
+      },
+      "David Raya": {
+       "news": 0,
+       "health": 0,
+       "why": "After Palace he admitted the team gives opponents hope, and a reported new contract is still not signed. He is available and has played every minute of the last five matches.",
+       "url": "https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points"
+      },
+      "Martin Ødegaard": {
+       "news": 1,
+       "health": 0,
+       "why": "Contract talks are under way and he set up the goal at Palace. He has started each of the last ten matches, so the workload is heavy.",
+       "url": "https://www.goal.com/en-gb/news/mikel-arteta-confirms-martin-odegaard-contract-talks-warns-man-utd-arsenal/blt95152b54fd439995"
+      },
+      "Declan Rice": {
+       "news": 2,
+       "health": 0,
+       "why": "He signed a new long-term contract on 8 December. He is available but has played every minute of the last five matches.",
+       "url": "https://www.arsenal.com/news/declan-rice-signs-new-long-term-arsenal-contract-a4D5N1O4ONge"
+      },
+      "Ezri Konsa": {
+       "news": -1,
+       "health": 1,
+       "why": "He was taken off at half-time against Real Madrid, was criticised for it and stayed on the bench at Palace now that Saliba is back. He is available and rested.",
+       "url": "https://www.goal.com/en-sa/originals/whats-wrong-arsenal-meek-premier-league-champions-risk-truly-exposed-mikel-arteta-record-low/blte06fcb49b1de1f66"
+      },
+      "Kai Havertz": {
+       "news": 1,
+       "health": 0,
+       "why": "He has scored in three league matches in a row and Arteta says he is very happy with him, although reports say talks on a new contract have not begun and Bayern are watching. He is available with a regular workload.",
+       "url": "https://www.skysports.com/football/news/13627103/arsenal-transfer-news-mikel-arteta-gives-updates-on-futures-of-kai-havertz-cristhian-mosquera-and-ethan-nwaneri-as-january-window-beckons"
+      },
+      "Noni Madueke": {
+       "news": 0,
+       "health": 0,
+       "why": "Arteta's praise in November is balanced by a place on the bench at Palace, where pundits said he changed little as a substitute. He is available and plays regularly.",
+       "url": "https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points"
+      },
+      "Riccardo Calafiori": {
+       "news": 0,
+       "health": 1,
+       "why": "No significant recent news about him was found at the allowed outlets. He is available and went off in the 56th minute at Palace, so he has had rest.",
+       "url": "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html"
+      },
+      "Bruno Guimarães": {
+       "news": 0,
+       "health": 1,
+       "why": "A goal against Bournemouth and Arteta's words that he looks freer are balanced by the debate about his place and a match on the bench at Palace. He is available and rested.",
+       "url": "https://www.skysports.com/football/news/13627017/arsenal-have-a-midfield-dilemma-so-who-should-play-alongside-declan-rice-and-martin-odegaard-in-the-middle"
+      },
+      "Ben White": {
+       "news": 1,
+       "health": 1,
+       "why": "Two assists against Manchester United earned him praise, though he was replaced early at Palace. He is available and rotation has kept his minutes down.",
+       "url": "https://www.goal.com/en/news/arsenal-player-ratings-manchester-united-ben-white-kai-havertz-victory-gunners-premier-league-title-/blt22266d2e05b10230"
+      },
+      "Christos Tzolis": {
+       "news": 1,
+       "health": 0,
+       "why": "His first goal for the club on 20 December eased the criticism of his finishing. He is available and plays regularly after the autumn injury.",
+       "url": "https://www.arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq"
+      },
+      "Jurriën Timber": {
+       "news": 2,
+       "health": 0,
+       "why": "A new contract until 2031 outweighs the dip in form and the competition from White. He took a knock at Palace, but trained fully on 29 December.",
+       "url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/pictured-arsenal-star-trains-in-major-injury-boost-before-fulham_612034.html"
+      },
+      "Viktor Gyökeres": {
+       "news": -1,
+       "health": 1,
+       "why": "Havertz is ahead of him and, according to reports, the club would listen to offers in January if it finds a replacement. He is available and rested.",
+       "url": "https://www.sportsmole.co.uk/football/arsenal/transfer-talk/news/arsenal-will-listen-to-offers-for-gyokeres-in-january-on-one-condition_611243.html"
+      },
+      "Piero Hincapié": {
+       "news": 2,
+       "health": 1,
+       "why": "He signed a new long-term contract three days after scoring against Manchester United. He is available and came on at Palace.",
+       "url": "https://www.arsenal.com/news/piero-hincapie-signs-new-long-term-contract-akmD26i3Kefy"
+      },
+      "Bukayo Saka": {
+       "news": 1,
+       "health": -2,
+       "why": "Arteta says he is ahead of schedule and badly missed. He has not played since 21 October and was not seen in training on 29 December, so he is not expected at Fulham.",
+       "url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/pictured-arsenal-star-trains-in-major-injury-boost-before-fulham_612034.html"
+      },
+      "Max Dowman": {
+       "news": 1,
+       "health": 1,
+       "why": "Arteta gave him a surprise start at Palace and says he deserves the chance and needs to feel important. He is available and fresh.",
+       "url": "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF"
+      },
+      "William Saliba": {
+       "news": 1,
+       "health": 2,
+       "why": "His blocks kept Palace out for a long time and he is a starter again. He is back after missing the start of the season with a back injury.",
+       "url": "https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points"
+      }
+     },
+     "team": {
+      "dressing_room": {
+       "mark": 1,
+       "why": "Arteta is tied to the club until 2030, and Rice, Timber and Hincapié all renewed in December. No public conflict was found, although Lewis-Skelly and Mosquera have been left out of recent squads and Arteta calls that the hardest part of his work.",
+       "url": "https://www.skysports.com/football/news/13627103/arsenal-transfer-news-mikel-arteta-gives-updates-on-futures-of-kai-havertz-cristhian-mosquera-and-ethan-nwaneri-as-january-window-beckons"
+      },
+      "pressure": {
+       "mark": 0,
+       "why": "The champions lead by three points with a match in hand and can make it six at Fulham. But they have drawn five of the last seven league matches, and pundits say they cannot afford another slip against a deep defence.",
+       "url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-premier-league-matchweek-18-fixtures-including-aston-villa-v-liverpool"
+      }
+     },
+     "conclusion": "The mood is steady: irritation after the draw at Crystal Palace, but no sense of crisis. First place, Arteta's contract until 2030 and the December renewals of Rice, Timber and Hincapié hold it up, and Manchester City's draw at Everton on 29 December softened the last slip. Three wins in the last ten matches, nine games without a clean sheet and leads that keep slipping away weigh on it. This affects Saka most, who is still not training with the team, and also Gyökeres, whose future is in doubt, while Dowman has the coach's open support. A win at Fulham would restore the six-point lead and lift the mood quickly, and another draw against a struggling side would bring back the talk of complacency."
+    }
+   }
+  ],
+  "meetings": {
+   "summary": "Fulham vs Arsenal since 2021/22: 1-2-5, goals 7:15, on average 2.8 per match. At the home ground: 1-1-2, goals 3:6.",
+   "matches": [
+    {
+     "date": "2026-05-02",
+     "competition": "Premier League",
+     "home": "Arsenal",
+     "score": "3:0",
+     "away": "Fulham"
+    },
+    {
+     "date": "2025-10-18",
+     "competition": "Premier League",
+     "home": "Fulham",
+     "score": "0:1",
+     "away": "Arsenal"
+    },
+    {
+     "date": "2025-04-01",
+     "competition": "Premier League",
+     "home": "Arsenal",
+     "score": "2:1",
+     "away": "Fulham"
+    },
+    {
+     "date": "2024-12-08",
+     "competition": "Premier League",
+     "home": "Fulham",
+     "score": "1:1",
+     "away": "Arsenal"
+    },
+    {
+     "date": "2023-12-31",
+     "competition": "Premier League",
+     "home": "Fulham",
+     "score": "2:1",
+     "away": "Arsenal"
+    },
+    {
+     "date": "2023-08-26",
+     "competition": "Premier League",
+     "home": "Arsenal",
+     "score": "2:2",
+     "away": "Fulham"
+    },
+    {
+     "date": "2023-03-12",
+     "competition": "Premier League",
+     "home": "Fulham",
+     "score": "0:3",
+     "away": "Arsenal"
+    },
+    {
+     "date": "2022-08-27",
+     "competition": "Premier League",
+     "home": "Arsenal",
+     "score": "2:1",
+     "away": "Fulham"
+    }
+   ]
+  }
+ },
+ "report": "# Fulham – Arsenal\n\nPremier League, 30.12.2026 21:30 Kyiv. Fixture 2645369. Referee: Craig Pawson. Forecast from 2026-12-30T14:12:18+00:00.\n\n## Forecast\n\n- **Result: winner Arsenal.**\n- **Score: 0:1.**\n- **Total: 1 goal, under 2.5.**\n- Both teams to score: no.\n- Confidence: medium.\n\n## Match character\n\nNobody has judged yet who will attack and whether the game will be active or passive. By statistics Arsenal should have about 53% of the ball.\n\n**Cautious.** Few risks, few shots, long settled spells. Goals run at about 0.86 of the usual rate in such matches.\n\nFulham usually spends less time high up the pitch than an average home side.\n\nNo analyst call yet, so the numbers follow statistics only.\n\nTempo by statistics: cautious 43%, balanced 33%, open 24%. Used in the forecast: cautious 43%, balanced 33%, open 24%. Expected goals 0.86 : 1.61 became 0.86 : 1.61.\n\n## Best bet\n\n**No bet named:** no BetKing prices supplied.\n\n## Cards and corners\n\n**Cards** were not checked by the analyst.\n\n**Corners** were not checked by the analyst.\n\n## Where this match differs from the norm\n\n| Selection | This match | League norm | Difference | Fair price |\n| --- | --- | --- | --- | --- |\n| Arsenal cards: under 2.5 | 75% | 54% | +21 pts | 1.34 |\n| Total shots: under 27.5 | 75% | 55% | +20 pts | 1.33 |\n| Fulham corners: under 5.5 | 72% | 56% | +16 pts | 1.39 |\n| Total cards: under 4.5 | 66% | 52% | +13 pts | 1.52 |\n\n## Expected counts\n\n| Expected | Fulham | Arsenal | Match | League average |\n| --- | --- | --- | --- | --- |\n| Card points | 2.1 | 1.7 | 3.8 | 4.6 |\n| Corners taken | 4.3 | 5.2 | 9.7 | 9.9 |\n| Shots | 11.5 | 12.5 | 24.0 | 27.0 |\n| Shots on target | 3.4 | 4.3 | 8.3 | 8.8 |\n| Set-piece goals | 0.3 | 0.3 | 0.7 | 0.7 |\n| Penalties awarded | 0.1 | 0.1 | 0.2 | 0.2 |\n\n## Teams\n\n### Fulham\n\nExpected lineup 4-3-3: Bernd Leno, Kenny Tete, David Affengruber, Calvin Bassey, Antonee Robinson, Sander Berge, Harrison Reed, Shea Charles, Macaulay Zepa, Rodrigo Muniz, Alex Iwobi. Out or doubtful: Lecomte, Bobb, King, Sessegnon.\n\nAverage rating of the starters today 6.5, known for 11 of 11.\n\nCoach (2026-12-27): Arbeloa has no single formation across the career: at Castilla the base was 4-3-3, at Real in the Champions League 4-4-2, and an analysis of the game against Manchester City confirms this. At Fulham the club's usual 4-2-3-1 stayed, with other formations tried when results are bad. The 3-4-2-1 formation of an opponent …\n\nMorale (2026-12-30): Morale is poor: three defeats in a row without a goal, a place in the bottom three and a home crowd that called for the coach to go. Bassey's contract talks, the form of Muniz and memories of draws with strong sides, above all at Manchester City, hold it up. The uncertainty over Álvaro Arbeloa weighs most, together …\n\n- 2026-12-29: [Arbeloa says he is the right man and has club support](https://www.sportsmole.co.uk/football/fulham/news/under-pressure-arbeloa-insists-he-can-change-fulhams-fortunes-ahead-of-arsenal-clash_612045.html)\n- 2026-12-29: [García without a goal in 17 matches, place lost to Muniz](https://www.sportsmole.co.uk/football/fulham/transfer-talk/news/17-game-goal-drought-exposes-garcias-crisis-at-fulham_612049.html)\n- 2026-12-28: [Fulham reportedly line up possible replacements for Arbeloa](https://www.sportsmole.co.uk/football/fulham/news/arbeloa-facing-sack-threat-as-fulham-identify-three-potential-replacements_611948.html)\n\n### Arsenal\n\nExpected lineup 4-3-3: David Raya, Ben White, William Saliba, Gabriel Magalhães, Riccardo Calafiori, Declan Rice, Bruno Guimarães, Mikel Merino, Noni Madueke, Kai Havertz, Christos Tzolis. Out or doubtful: Saka.\n\nAverage rating of the starters today 6.9, known for 11 of 11.\n\nCoach (2026-12-27): Over the career at Arsenal Arteta has most often chosen 4-3-3. The present choice is a 4-2-3-1, but Rice's forward runs allow a switch to a midfield three with one holding midfielder. Crystal Palace are a comfortable opponent, Manchester City an awkward one. Watch whether the opponent can get out of defence before …\n\nMorale (2026-12-30): The mood is steady: irritation after the draw at Crystal Palace, but no sense of crisis. First place, Arteta's contract until 2030 and the December renewals of Rice, Timber and Hincapié hold it up, and Manchester City's draw at Everton on 29 December softened the last slip. Three wins in the last ten matches, nine …\n\n- 2026-12-29: [Manchester City drew 0:0 at Everton and helped Arsenal's lead](https://www.beinsports.com/en-us/soccer/premier-league/articles/everton-0-0-manchester-city-marescas-side-hand-arsenal-golden-opportunity-in-title-race-2026-12-29)\n- 2026-12-29: [Arteta called Dowman a special talent who deserves his chance](https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF)\n- 2026-12-27: [Arsenal lost a late lead and drew 1:1 at Crystal Palace](https://www.skysports.com/football/news/13627908/arsenal-accused-of-complacency-after-crystal-palace-draw-as-premier-league-lead-cut-to-four-points)\n\n## Head to head\n\nFulham vs Arsenal since 2021/22: 1-2-5, goals 7:15, on average 2.8 per match. At the home ground: 1-1-2, goals 3:6.\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 0.88 : 1.64 | goals and xG in Premier League matches since 2024/25, recent matches carry more weight |\n| Lineups | 0.86 : 1.61 | Fulham: expected lineup creates 0.11 xG+xA less than usual; Arsenal: expected lineup creates 0.09 xG+xA less than usual |\n| Formations | 0.86 : 1.61 | 4-3-3 vs 4-3-3: same formations, no effect |\n\n# Fulham – Arsenal\n\nPremier League, 30.12.2026 21:30 Kyiv time. Fulham: Premier League position — 18, days since the previous match — 4, matches in three weeks — 3. Arsenal: Premier League position — 1, days since the previous match — 3, matches in three weeks — 4.\n\n## Forecast\n\n- **Result: winner Arsenal.**\n- **Score: 0:1.**\n- **Total: 1 goal, under 2.5.**\n- Both teams to score: no.\n- Confidence: medium.\n\n## Calculation\n\n| Step | Expected goals | Reason |\n| --- | --- | --- |\n| Team strength, home and away | 0.88 : 1.64 | goals and xG in Premier League matches since 2024/25, recent matches carry more weight |\n| Lineups | 0.86 : 1.61 | Fulham: expected lineup creates 0.11 xG+xA less than usual; Arsenal: expected lineup creates 0.09 xG+xA less than usual |\n| Formations | 0.86 : 1.61 | 4-3-3 vs 4-3-3: same formations, no effect |\n\nTeam strength already reflects form. Ratings, tactics, coaching, European performances and head-to-head results did not improve accuracy on past matches. Lineup quality highlights risks. Morale relies on news, with no historical validation. These factors explain the forecast without changing its numerical estimates.\n\n## Form\n\n| Team | Matches | Played | W-D-L | Goals | Points per match | xG : xG against | Results |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Fulham | last 5, all competitions | 5 | 0-2-3 | 3:12 | 0.40 | 1.02 : 2.40 | D D L L L |\n| Fulham | season, all competitions | 20 | 4-7-9 | 21:30 | 0.95 | 1.29 : 1.74 | D D L L L |\n| Fulham | season at home | 10 | 2-2-6 | 11:17 | 0.80 | 1.51 : 1.75 | L D L L L |\n| Fulham | last 5 at home | 5 | 0-1-4 | 2:10 | 0.20 | 1.16 : 2.01 | L D L L L |\n| Arsenal | last 5, all competitions | 5 | 2-2-1 | 11:9 | 1.60 | 1.79 : 1.65 | D L W W D |\n| Arsenal | season, all competitions | 26 | 16-8-2 | 48:26 | 2.15 | 1.74 : 1.08 | D L W W D |\n| Arsenal | season away | 14 | 7-6-1 | 20:14 | 1.93 | 1.48 : 1.17 | W D D D D |\n| Arsenal | last 5 away | 5 | 1-4-0 | 7:6 | 1.40 | 1.66 : 1.29 | W D D D D |\n\n## Starter ratings\n\n| Unit | Fulham | Players | Arsenal | Players |\n| --- | --- | --- | --- | --- |\n| GK | 6.5 | Leno 6.5 | 7.0 | Raya 7.0 |\n| DF | 6.5 | Tete 6.5, Affengruber 6.5, Bassey 6.4, Robinson 6.7 | 7.1 | White 7.2, Saliba 7.1, Gabriel 7.3, Calafiori 6.9 |\n| MF | 6.4 | Berge 6.2, Reed 6.7, Charles 6.4 | 6.9 | Rice 7.0, Bruno G. 7.0, Merino 6.7 |\n| FW | 6.6 | Zepa 6.5, Muniz 6.5, Iwobi 6.7 | 6.5 | Madueke 6.6, Havertz 6.5, Tzolis 6.6 |\n\n## Formations and tactics\n\n- Fulham: formation 4-3-3, strong Premier League style — low block. Details: [formations and tactics](team:fulham/tactics).\n- Arsenal: formation 4-3-3, strong Premier League style — possession, set pieces. Details: [formations and tactics](team:arsenal/tactics).\n\n## Coaches\n\n| Team | Coach | Current formations | Career formations on record | Against this club | Against this coach |\n| --- | --- | --- | --- | --- | --- |\n| Fulham | Álvaro Arbeloa | 4-2-3-1 — 85%, 4-3-3 — 10% | 4-2-3-1 — 61%, 4-4-2 — 21% | no matches yet | no matches yet |\n| Arsenal | Mikel Arteta | 4-3-3 — 51%, 4-2-3-1 — 35% | 4-3-3 — 51%, 4-2-3-1 — 35% | 6-3-1, goals 19:8 | no matches yet |\n\n- Álvaro Arbeloa: Arbeloa has no single formation across the career: at Castilla [the base was 4-3-3](https://es.coachesvoice.com/cv/analisis-tactico-como-juegan-los-equipos-de-alvaro-arbeloa/), at Real in the Champions League [4-4-2](team:fulham/coach#by-club), and [an analysis of the game against Manchester City](https://totalfootballanalysis.com/match-analysis/manchester-city-real-madrid-ucl-2025-2026-tactical-analysis-tactics) confirms this. At Fulham the club's usual [4-2-3-1](team:fulham/tactics#team-formations) stayed, with [other formations tried](team:fulham/lineups#all-lineups-this-season) when results are bad. The [3-4-2-1 formation](team:fulham/coach#against-opposing-formations) of an opponent is awkward. How results compare with the strength of the club is on the [coach page](team:fulham/coach#current-coach). Expect 4-2-3-1; the attacks down the flanks drilled in the summer of 2026 are less visible in the [season data](team:fulham/tactics#style-of-play). Reviewed 2026-12-27. Details: [coach](team:fulham/coach).\n- Mikel Arteta: Over the [career at Arsenal](team:arsenal/coach#formations) Arteta has most often chosen 4-3-3. The present choice is a [4-2-3-1](team:arsenal/tactics#team-formations), but Rice's forward runs allow a switch to a midfield three with one holding midfielder. [Crystal Palace](team:arsenal/coach#against-premier-league-clubs) are a comfortable opponent, Manchester City an awkward one. Watch whether the opponent can get out of defence before Arsenal make a second tackle. Reviewed 2026-12-27, matches played since then: 1. Details: [coach](team:arsenal/coach).\n\n## Absences and lineups\n\n### Fulham\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Josh King | MF | injured | Ankle injury - Expected back 16 Jan | 2026-12-06 | 63% | 2 of 21 | 1/5 |\n| Oscar Bobb | MF | injured | Groin injury - Expected back 16 Jan | 2026-11-28 | 54% | 2 of 21 | 0/5 |\n| Ryan Sessegnon | DF | injured | Thigh injury - Unknown return date | 2026-12-06 | 28% | 1 of 21 | 2/5 |\n| Benjamin Lecomte | GK | injured | Achilles injury - Unknown return date | 2026-11-20 | 15% | 0 of 21 | 0/5 |\n\nLineup. Expected, official lineup not yet published. **4-3-3** — Bernd Leno; Kenny Tete, David Affengruber, Calvin Bassey, Antonee Robinson; Sander Berge, Harrison Reed, Shea Charles; Macaulay Zepa, Rodrigo Muniz, Alex Iwobi.\n\nAvailable players who started at least half of the last 6 Premier League matches, but are missing here: Timothy Castagne. Check club news for possible returns.\n\nUnavailable players among recent starters: Ryan Sessegnon.\n\nDefensive line: Kenny Tete, David Affengruber, Calvin Bassey, Antonee Robinson, started together in 1 of 20 matches this season, 0-1-0, conceded 1.00 per match. Most frequent this season — Timothy Castagne – David Affengruber – Calvin Bassey – Antonee Robinson, matches 7. Details: [lineups and units](team:fulham/lineups).\n\n### Arsenal\n\n| Player | Position | Status | News | Date | Season minutes | Team goals | Starts in last 5 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Bukayo Saka | MF | injured | Thigh injury - Expected back 2 Jan | 2026-10-21 | 31% | 4 of 48 | 0/5 |\n\nLineup. Expected, official lineup not yet published. **4-3-3** — David Raya; Ben White, William Saliba, Gabriel Magalhães, Riccardo Calafiori; Declan Rice, Bruno Guimarães, Mikel Merino; Noni Madueke, Kai Havertz, Christos Tzolis.\n\nAvailable players who started at least half of the last 6 Premier League matches, but are missing here: Martin Ødegaard, Ezri Konsa. Check club news for possible returns.\n\nDefensive line: Ben White, William Saliba, Gabriel Magalhães, Riccardo Calafiori, started together in 2 of 26 matches this season, 1-1-0, conceded 1.00 per match. Most frequent this season — Jurriën Timber – Ezri Konsa – Gabriel Magalhães – Riccardo Calafiori, matches 7. Details: [lineups and units](team:arsenal/lineups).\n\n## Lineup quality\n\n**Fulham:** lineup not yet published, assessment pending. Regular lineup and key players: [lineups and units](team:fulham/lineups).\n\n**Arsenal:** lineup not yet published, assessment pending. Regular lineup and key players: [lineups and units](team:arsenal/lineups).\n\n## Morale\n\n- Fulham: 2.6 of 10, low. Morale is poor: three defeats in a row without a goal, a place in the bottom three and a home crowd that called for the coach to go. Bassey's contract talks, the form of Muniz and memories of draws with strong sides, above all at Manchester City, hold it up. The uncertainty over Álvaro Arbeloa weighs most, together with the injuries of Bobb, King and Sessegnon. It affects García, Kevin and Smith Rowe, who are out of favour, and Leno after his mistake against Brighton. A brave performance against Arsenal with Robinson and Charles back could calm things, while another heavy defeat may bring a change of coach. Details: [morale](team:fulham/morale).\n- Arsenal: 4.7 of 10, steady. The mood is steady: irritation after the draw at Crystal Palace, but no sense of crisis. First place, Arteta's contract until 2030 and the December renewals of Rice, Timber and Hincapié hold it up, and Manchester City's draw at Everton on 29 December softened the last slip. Three wins in the last ten matches, nine games without a clean sheet and leads that keep slipping away weigh on it. This affects Saka most, who is still not training with the team, and also Gyökeres, whose future is in doubt, while Dowman has the coach's open support. A win at Fulham would restore the six-point lead and lift the mood quickly, and another draw against a struggling side would bring back the talk of complacency. Details: [morale](team:arsenal/morale).\n\n## European competitions\n\n| Season | Fulham | Arsenal |\n| --- | --- | --- |\n| 2026/27 | did not play | Champions League: league phase, in progress, 3-2-1 |\n| 2025/26 | did not play | Champions League: runner-up, 11-4-0 |\n| 2024/25 | did not play | Champions League: semi-final, 9-2-3 |\n\nOverall since 2024/25:\n\n- Fulham: no matches. Next match in 3 days: Premier League, Nottingham Forest. Details: [European competitions](team:fulham/europe).\n- Arsenal: 23-8-4, goals 72:25, last 5: W D W D L. Next match in 3 days: Premier League, Ipswich Town. Details: [European competitions](team:arsenal/europe).\n\n## Head to head\n\nFulham vs Arsenal since 2021/22: 1-2-5, goals 7:15, on average 2.8 per match. At the home ground: 1-1-2, goals 3:6. All matches: [head to head](team:fulham/head-to-head).\n\n| Date | Competition | Home | Score | Away |\n| --- | --- | --- | --- | --- |\n| 02.05.2026 | Premier League | Arsenal | 3:0 | Fulham |\n| 18.10.2025 | Premier League | Fulham | 0:1 | Arsenal |\n| 01.04.2025 | Premier League | Arsenal | 2:1 | Fulham |\n| 08.12.2024 | Premier League | Fulham | 1:1 | Arsenal |\n| 31.12.2023 | Premier League | Fulham | 2:1 | Arsenal |\n| 26.08.2023 | Premier League | Arsenal | 2:2 | Fulham |\n| 12.03.2023 | Premier League | Fulham | 0:3 | Arsenal |\n| 27.08.2022 | Premier League | Arsenal | 2:1 | Fulham |\n\n## Probabilities for verification\n\nOmit from the reply unless requested.\n\n| Home | Draw | Away | Over 2.5 | Both teams to score | Most likely scores |\n| --- | --- | --- | --- | --- | --- |\n| 20% | 25% | 55% | 45% | 46% | 0:1 (14%), 1:1 (12%), 0:2 (11%) |\n\n## Documentation\n\n- Fulham: [profile](team:fulham/profile), [form](team:fulham/form), [lineups](team:fulham/squad), [ratings](team:fulham/ratings)\n- Arsenal: [profile](team:arsenal/profile), [form](team:arsenal/form), [lineups](team:arsenal/squad), [ratings](team:arsenal/ratings)\n"
+}

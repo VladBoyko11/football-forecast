@@ -1,18 +1,18 @@
 # Liverpool
 
-АПЛ 2026/27 · Andoni Iraola
+Premier League 2026/27 · Andoni Iraola
 
-[Високі відбори](../tactics/high-press.md) й негайна атака. За спинами захисників є простір.
+Liverpool [win the ball high](../tactics/high-press.md) and attack immediately. They leave room behind the defence.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) після відбору десятка шукає пас у хід вінгерам. Найбільше простору для ривка виникає, коли крайній захисник суперника вже пішов уперед.
+After a regain in a [4-2-3-1](../tactics/4-2-3-1.md), the No. 10 looks to play the wingers into space. The biggest opening comes when an opposing full-back has already pushed forward.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник виходить із тиску одним пасом за спини, центральним захисникам доводиться розвертатися до власних воріт.
+If opponents beat the press with one pass in behind, Liverpool’s centre-backs must turn towards their own goal.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи може гравець між лініями віддати передачу в один дотик?
-- Хто страхує центр під час одночасного виходу обох флангів у пресинг?
+- Can the player between the lines release the ball first time?
+- Who protects the centre when both flanks press at once?

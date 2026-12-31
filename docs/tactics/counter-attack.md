@@ -1,15 +1,15 @@
-# Контратака
+# Counter-attack
 
-Після відбору команда просуває м’яч, поки суперник повертається в оборону. Перший пас може бути коротким, якщо він звільняє партнера від тиску.
+After regaining possession, the team attacks while opponents retreat. Even a short first pass can release a team-mate from pressure.
 
-## Як виникає момент
+## How chances develop
 
-Один гравець веде м’яч на захисника, змушуючи його обирати між виходом уперед і контролем ривка. Передача в момент виходу відкриває партнеру шлях до удару.
+The ball carrier runs at a defender, forcing a choice between stepping out and tracking a runner. Passing as the defender steps forward can give the runner a clear shot.
 
-## Як відповідає суперник
+## How opponents respond
 
-Проти [низького блоку](low-block.md) місця за спинами мало. Навіть після високого відбору суперник може залишити досить гравців між м’ячем і воротами.
+A [low block](low-block.md) leaves little space behind. Even after losing possession near their goal, opponents may have enough players between the ball and goal.
 
-## Що перевірити
+## What to check
 
-Скільки захисників залишалося за м’ячем у момент втрати? Чи встигав другий нападник підтримати ривок до повернення опорників?
+How many defenders were behind the ball at the turnover? Did a second attacker join the break before the holding midfielders recovered?

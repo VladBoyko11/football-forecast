@@ -1,18 +1,18 @@
 # Leeds United
 
-АПЛ 2026/27 · Daniel Farke
+Premier League 2026/27 · Daniel Farke
 
-[Високий пресинг](../tactics/high-press.md), атаки флангами. Дозволяє мало моментів.
+Leeds use a [high press](../tactics/high-press.md), attack down the flanks and concede few chances.
 
-## Як грає команда
+## How they play
 
-У [3-4-2-1](../tactics/3-4-2-1.md) ширину дають вінгбеки, а дві десятки можуть атакувати проміжки між захисниками. Довгі аути створюють додаткові нагоди для боротьби в штрафному.
+In a [3-4-2-1](../tactics/3-4-2-1.md), the wing-backs provide width while the two No. 10s attack gaps between defenders. Long throws create extra opportunities to contest the ball in the box.
 
-## Взаємодія із суперником
+## Matchup
 
-Коли вінгбек виходить у пресинг, крайній центральний захисник має закрити простір за ним. Швидке переведення перевіряє, чи встигає зміститися вся трійка.
+When a wing-back presses, the outside centre-back has to cover behind. A quick switch tests whether the back three can shift across in time.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи доходять передачі з флангу під удар із центру?
-- Хто забирає відскоки після довгих аутів?
+- Do wide passes lead to shots from central areas?
+- Who wins the second ball after long throws?

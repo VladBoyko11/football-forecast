@@ -1,15 +1,15 @@
-# Пряма гра
+# Direct play
 
-Команда намагається пройти одну або кілька ліній швидкою передачею вперед. Адресатом може бути форвард у боротьбі або вінгер, який біжить у вільну зону.
+A quick forward pass aims to bypass one or more lines. It can target a striker contesting the ball or a winger running into space.
 
-## Як виникає момент
+## How chances develop
 
-Пас на форварда дає шанс на скидку під удар. Передача за спину переводить боротьбу в біг і особливо корисна проти [високого пресингу](high-press.md).
+A pass to the striker sets up a lay-off for a shot. A ball in behind turns the contest into a race, particularly against a [high press](high-press.md).
 
-## Як відповідає суперник
+## How opponents respond
 
-Коли захисник заважає прийому, а опорник забирає відскок, атака обривається навіть після виграної верхової дуелі.
+If a defender disrupts the first touch and a holding midfielder collects the loose ball, even a successful aerial duel can lead nowhere.
 
-## Що перевірити
+## What to check
 
-Чи повторюються адресати довгих передач? Вимушені виноси без підтримки варто рахувати окремо від підготовлених атак.
+Do the same players repeatedly receive long passes? Count unsupported clearances separately from planned attacks.

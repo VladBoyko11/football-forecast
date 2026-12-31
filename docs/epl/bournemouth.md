@@ -1,18 +1,18 @@
 # Bournemouth
 
-АПЛ 2026/27 · Marco Rose
+Premier League 2026/27 · Marco Rose
 
-[Високий пресинг](../tactics/high-press.md) створює моменти. Вразливі, коли суперник проходить першу лінію.
+A [high press](../tactics/high-press.md) creates chances but leaves Bournemouth exposed when opponents beat the first line.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) десятка може приєднатися до форварда й закрити пас у центр. Проти сильного розіграшу команда здатна відійти до середини поля й чекати на помилку.
+In a [4-2-3-1](../tactics/4-2-3-1.md), the No. 10 can join the striker and cut off the central pass. Against teams that build well from the back, Bournemouth can drop into a mid-block and wait for a mistake.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник залучає воротаря й переводить м’яч на вільний фланг, ближній опорник змушений залишити центр.
+When opponents use their goalkeeper to switch play to the open flank, the nearest holding midfielder has to leave the centre.
 
-## Що перевірити перед матчем
+## What to check
 
-- Де відбуваються відбори та скільки з них ведуть до удару в тій самій атаці?
-- Чи встигає дальній вінгер звузити позицію після зміни флангу?
+- Where do Bournemouth regain the ball and how often does the same move end in a shot?
+- Does the far winger tuck in quickly enough after a switch?

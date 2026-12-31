@@ -1,18 +1,18 @@
 # Sunderland
 
-АПЛ 2026/27 · Régis Le Bris
+Premier League 2026/27 · Régis Le Bris
 
-Небезпечний на [стандартах](../tactics/set-pieces.md). Важко довго грати без м’яча.
+Sunderland are dangerous at [set pieces](../tactics/set-pieces.md) but struggle through long spells without the ball.
 
-## Як грає команда
+## How they play
 
-Зазвичай команда захищається глибоко, а на ударах суперника від воріт може пресингувати високо. Довгі аути доповнюють кутові й штрафні.
+They usually defend deep but may press high at opposition goal kicks. Long throws complement corners and free kicks.
 
-## Взаємодія із суперником
+## Matchup
 
-У [4-2-3-1](../tactics/4-2-3-1.md) після тривалої оборони десятці треба швидко наблизитися до форварда. Інакше [довга передача](../tactics/direct-play.md) залишає м’яч супернику.
+In a [4-2-3-1](../tactics/4-2-3-1.md), the No. 10 needs to get close to the striker quickly after prolonged defending. Otherwise a [long pass](../tactics/direct-play.md) hands possession back.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи вдається змусити воротаря суперника вибивати під тиском?
-- Хто виграє другий м’яч після вкидання біля штрафного?
+- Can Sunderland force the opposing goalkeeper to clear under pressure?
+- Who wins the second ball after a throw near the box?

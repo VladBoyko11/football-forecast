@@ -1,18 +1,18 @@
 # Crystal Palace
 
-АПЛ 2026/27 · Thomas Frank
+Premier League 2026/27 · Thomas Frank
 
-[Низький блок](../tactics/low-block.md), вичікує, але дозволяє супернику багато моментів.
+Palace wait in a [low block](../tactics/low-block.md) but still concede plenty of chances.
 
-## Як грає команда
+## How they play
 
-У [3-4-2-1](../tactics/3-4-2-1.md) після глибокого відбору першу довгу передачу може прийняти форвард, а дві десятки мають наблизитися до нього для скидки.
+After a deep regain in a [3-4-2-1](../tactics/3-4-2-1.md), the striker can take the first long pass. Both No. 10s need to get close for the lay-off.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо вінгбеки притиснуті до захисту, після виносу важко вийти всією командою. Суперник отримує час для повторної подачі.
+With the wing-backs pinned back, the team struggle to push out after a clearance. Opponents have time to cross again.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи доходить [довгий пас](../tactics/direct-play.md) до партнера, який може втримати м’яч?
-- Звідки суперник б’є після підборів — із центру штрафного чи здалеку?
+- Does the [long pass](../tactics/direct-play.md) reach someone who can hold it up?
+- After winning second balls, do opponents shoot from the centre of the box or from distance?

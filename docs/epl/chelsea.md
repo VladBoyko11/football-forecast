@@ -1,18 +1,18 @@
 # Chelsea
 
-АПЛ 2026/27 · Xabi Alonso
+Premier League 2026/27 · Xabi Alonso
 
-Любить відкриту гру. Важко розкрити [низький блок](../tactics/low-block.md) і захищати стандарти.
+Chelsea thrive in open games. They struggle to break down a [low block](../tactics/low-block.md) and defend set pieces.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) після відбору десятка може вивести вінгера за спину крайньому захиснику. Для [контратаки](../tactics/counter-attack.md) важливо, щоб хоча б один із флангів уже рухався вперед.
+After a regain in a [4-2-3-1](../tactics/4-2-3-1.md), the No. 10 can release a winger behind the full-back. A [counter-attack](../tactics/counter-attack.md) needs at least one wide player already moving forward.
 
-## Взаємодія із суперником
+## Matchup
 
-Проти щільної оборони простору за спинами мало. Переведення на дальній фланг корисне, якщо за ним іде прохід до лицьової або пас у штрафний.
+A compact defence leaves little space behind. A switch helps if it leads to a run to the byline or a pass into the box.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи отримує десятка м’яч між лініями обличчям до воріт?
-- Хто контролює дальню стійку й підбір на кутових суперника?
+- Can the No. 10 receive between the lines facing goal?
+- Who covers the far post and second balls when Chelsea defend corners?

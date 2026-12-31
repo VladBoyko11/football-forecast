@@ -1,18 +1,18 @@
 # Arsenal
 
-АПЛ 2026/27 · Mikel Arteta
+Premier League 2026/27 · Mikel Arteta
 
-[Контроль м’яча](../tactics/possession.md), мало шансів біля своїх воріт. Складніше, коли суперник сам довго тримає м’яч.
+Arsenal control games through [possession](../tactics/possession.md) and concede few chances. Opponents who keep the ball for long spells can cause problems.
 
-## Як грає команда
+## How they play
 
-[4-2-3-1](../tactics/4-2-3-1.md) дає змогу одному опорнику йти вперед, поки інший страхує центр. Коли вінгер зміщується всередину, крайній захисник відкривається вздовж бічної лінії.
+In a [4-2-3-1](../tactics/4-2-3-1.md), one holding midfielder can push forward while the other protects the centre. When a winger cuts inside, the full-back provides width.
 
-## Взаємодія із суперником
+## Matchup
 
-Проти [низького блоку](../tactics/low-block.md) важлива передача назад під удар із лицьової. Якщо суперник закриває цей пас, атака може звестися до подач.
+Against a [low block](../tactics/low-block.md), the cutback from the byline is a key route to goal. If opponents close that lane, Arsenal may have to rely on crosses.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи є вільний гравець на підборі після [стандартів](../tactics/set-pieces.md)?
-- Чи змушує суперник обох опорників довго оборонятися?
+- Who is free to collect second balls after [set pieces](../tactics/set-pieces.md)?
+- Can the opposition keep both holding midfielders pinned back?

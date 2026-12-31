@@ -1,10 +1,10 @@
-# Прогнози АПЛ
+# Premier League forecasts
 
-У Codex або Claude Code відкрий проєкт із доступом до вебпошуку й напиши «Арсенал — Челсі, прогноз». Першими вкажи господарів. За потреби додай дату.
+Open the project in Codex or Claude Code with web search enabled and ask for a forecast, for example, “Arsenal vs Chelsea, match forecast”. List the home team first and include the date if needed.
 
-[Основний агент](AGENTS.md) за даними Fantasy Premier League оцінює близькість складів до основи та силу стартових одинадцяток, коротко пояснює вплив змін, прогнозує рахунок і загальну кількість ударів. За [порядком прогнозу](forecast.md) він пропонує одну або дві ставки, перевіряє коефіцієнти в BetKing і пояснює ризики. Усі дані матчу й відповідь залишаються в чаті.
+The [main agent](AGENTS.md) uses Fantasy Premier League data to assess the strength of each starting XI and how closely it matches the club’s regular XI. It explains the impact of changes and predicts the score and total shots. Following the [forecast procedure](forecast.md), it suggests one or two bets, checks the odds on BetKing and explains the risks. All match data and the response stay in the chat.
 
-## АПЛ · 2026/27
+## Premier League · 2026/27
 
 - [Arsenal](docs/epl/arsenal.md)
 - [Aston Villa](docs/epl/aston-villa.md)
@@ -27,9 +27,9 @@
 - [Sunderland](docs/epl/sunderland.md)
 - [Tottenham Hotspur](docs/epl/tottenham-hotspur.md)
 
-## Тактика
+## Tactics
 
-Відкривай лише потрібну схему або стиль.
+Open only the formation or playing style relevant to the question.
 
 - [3-4-2-1](docs/tactics/3-4-2-1.md)
 - [3-4-3](docs/tactics/3-4-3.md)
@@ -47,6 +47,6 @@
 - [possession](docs/tactics/possession.md)
 - [set-pieces](docs/tactics/set-pieces.md)
 
-## Оновлення
+## Updates
 
-Під час прогнозу агент автоматично оновлює підтверджені зміни тренера й стилю. При зміні сезону заміни перелік клубів та профілі поточного сезону без архіву. Для нової ліги додай окремий каталог за зразком `docs/epl/`, розділ з посиланнями тут і правило вибору ліги в AGENTS.md.
+When preparing a forecast, the agent automatically updates profiles for confirmed managerial changes and lasting changes in style. At the start of a new season, replace the club list and profiles without archiving them. To add a league, create a directory modelled on `docs/epl/`, add a section of links here and define how to select the league in AGENTS.md.

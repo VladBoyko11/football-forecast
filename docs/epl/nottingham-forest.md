@@ -1,18 +1,18 @@
 # Nottingham Forest
 
-АПЛ 2026/27 · Oliver Glasner
+Premier League 2026/27 · Oliver Glasner
 
-Вичікує й тікає в [контратаки](../tactics/counter-attack.md). Вразливий на стандартах.
+Forest wait for opportunities to [counter-attack](../tactics/counter-attack.md). They are vulnerable at set pieces.
 
-## Як грає команда
+## How they play
 
-У [3-4-2-1](../tactics/3-4-2-1.md) дві десятки можуть розбігатися обабіч форварда. Довга передача після відбору дає змогу оминути центр і використати вільний фланг.
+In a [3-4-2-1](../tactics/3-4-2-1.md), the two No. 10s can break either side of the striker. A long pass after a regain bypasses midfield and exploits an open flank.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник залишає позаду трьох гравців і перекриває перший пас, форварду доводиться чекати на підключення вінгбеків.
+When opponents keep three players back and block the first pass, the striker must wait for the wing-backs to join in.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи виходить хтось із десяток за спину захиснику під скидку?
-- Хто першим реагує на відскок після подачі суперника зі штрафного?
+- Does either No. 10 run behind a defender to meet a flick-on?
+- Who reacts first to a loose ball after an opposing free kick into the box?

@@ -1,18 +1,18 @@
 # Brighton
 
-АПЛ 2026/27 · Fabian Hürzeler
+Premier League 2026/27 · Fabian Hürzeler
 
-[Пресинг](../tactics/high-press.md), володіння й флангові атаки. Лишає простір для контратак.
+Brighton combine [pressing](../tactics/high-press.md), possession and wide attacks. They leave space for counter-attacks.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) після високого відбору можна одразу шукати удар або перевести м’яч на фланг. У позиційній атаці важлива взаємодія вінгера з крайнім захисником.
+After a high regain in a [4-2-3-1](../tactics/4-2-3-1.md), Brighton can shoot immediately or move the ball wide. In settled attacks, the winger and full-back need to combine.
 
-## Взаємодія із суперником
+## Matchup
 
-Коли обидва крайні захисники високо, швидка діагональ суперника запускає [контратаку](../tactics/counter-attack.md) повз найближчих гравців.
+When both full-backs push high, a quick diagonal can launch a [counter-attack](../tactics/counter-attack.md) beyond the nearest players.
 
-## Що перевірити перед матчем
+## What to check
 
-- Скільки гравців зустрічають подачу в штрафному?
-- Хто перекриває перший пас назовні після втрати?
+- How many players attack crosses in the box?
+- Who blocks the first pass out wide after a turnover?

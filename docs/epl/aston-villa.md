@@ -1,18 +1,18 @@
 # Aston Villa
 
-АПЛ 2026/27 · Unai Emery
+Premier League 2026/27 · Unai Emery
 
-Виманює суперника й атакує [вільні зони](../tactics/counter-attack.md). Потребує простору за обороною.
+Villa draw opponents out and [break into space](../tactics/counter-attack.md). They need room behind the defence.
 
-## Як грає команда
+## How they play
 
-Воротар і центральні захисники затримують пас, щоб витягнути пресинг на себе. За першою лінією тиску півзахисник має прийняти м’яч обличчям до чужих воріт.
+The goalkeeper and centre-backs delay the pass to invite pressure. Beyond the first line of the press, a midfielder needs to receive facing goal.
 
-## Взаємодія із суперником
+## Matchup
 
-Без м’яча [4-2-3-1](../tactics/4-2-3-1.md) переходить у компактну [4-4-2](../tactics/4-4-2.md). Якщо суперник теж вичікує, для прискорень залишається мало місця.
+Without the ball, the [4-2-3-1](../tactics/4-2-3-1.md) becomes a compact [4-4-2](../tactics/4-4-2.md). If opponents also sit back, Villa have little room to accelerate.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи йде опорник суперника за гравцем, який опускається по м’яч?
-- Хто атакує штрафний, якщо форвард відтягується в глибину?
+- Does the opposing holding midfielder follow a player dropping deep to receive?
+- Who attacks the box when the striker drops off?

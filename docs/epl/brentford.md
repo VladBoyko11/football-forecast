@@ -1,18 +1,18 @@
 # Brentford
 
-АПЛ 2026/27 · Keith Andrews
+Premier League 2026/27 · Keith Andrews
 
-Організований [пресинг](../tactics/high-press.md). Під зустрічним тиском губить м’яч, є ризик фолів.
+Brentford [press](../tactics/high-press.md) in a coordinated way. Pressure in return can force turnovers and fouls.
 
-## Як грає команда
+## How they play
 
-Команда чергує короткі відрізки тиску з відходом у [низький блок](../tactics/low-block.md). У [4-2-3-1](../tactics/4-2-3-1.md) десятка може виходити до другого центрального захисника суперника.
+Brentford alternate short bursts of pressure with spells in a [low block](../tactics/low-block.md). In a [4-2-3-1](../tactics/4-2-3-1.md), the No. 10 can press the second centre-back.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник одразу тисне після втрати, перший пас має вивести м’яч із зони боротьби. Запізнення з передачею створює ризик втрати й фолу у відповідь.
+Against an immediate counter-press, the first pass needs to escape the congested area. A delay can lead to a turnover and a recovery foul.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи є вільний адресат для довгої передачі після відбору?
-- Де команда фолить після невдалого виходу з оборони?
+- Is anyone free for a long pass after a regain?
+- Where do Brentford foul after failing to play out?

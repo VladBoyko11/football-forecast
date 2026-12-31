@@ -1,18 +1,18 @@
 # Manchester United
 
-АПЛ 2026/27 · Mauricio Pochettino
+Premier League 2026/27 · Mauricio Pochettino
 
-Часто б’є і створює моменти. Вразливий до [високого пресингу](../tactics/high-press.md).
+United shoot frequently and create plenty of chances. They are vulnerable to a [high press](../tactics/high-press.md).
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) команда поєднує позиційні атаки з [контратаками](../tactics/counter-attack.md). Перехід на трьох захисників під час гри може дати вільного гравця для першого пасу.
+In a [4-2-3-1](../tactics/4-2-3-1.md), United combine settled attacks with [counter-attacks](../tactics/counter-attack.md). Switching to a back three during the game can free a player for the first pass.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник перекриває обох опорників, важливо, чи опускається десятка на допомогу і хто тоді залишається поруч із форвардом.
+When opponents screen both holding midfielders, watch whether the No. 10 drops to help and who stays near the striker.
 
-## Що перевірити перед матчем
+## What to check
 
-- Яка частина ударів іде зі штрафного після передач між лініями?
-- Чи зберігається темп атак, коли суперник закриває короткий розіграш?
+- What share of shots come from inside the box after passes between the lines?
+- Can United maintain their attacking tempo when opponents cut off short passes from the back?

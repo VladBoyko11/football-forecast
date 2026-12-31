@@ -1,86 +1,99 @@
-# Перед матчем
+# Before kick-off
 
-Збирай дані для обох команд одним проходом за темою. Виконуй самостійно. Якщо делегування дозволене й потрібне, передай відповідний блок одному помічнику один раз на пару. Не дублюй його пошук.
+Research both teams in one pass per topic. Work independently. If delegation is permitted and necessary, assign each topic to one assistant once per fixture. Avoid duplicating the assistant’s research.
 
-- **lineup-analyst** — виконай розділ «Склади» для обох команд. Поверни брифінг, індекс основного складу, рейтинги за FPL, зміни порівняно з попередніми матчами та прогалини в даних.
-- **match-analyst** — виконай розділ «Вибірка». Оціни форму обох команд за всіма зіграними матчами поточного сезону АПЛ до початку прогнозованої гри. Врахуй турнірне становище, мотивацію, календар, дні відпочинку та втому.
+## Shared sample for both analysts
 
-## Склади
+- For each club, select its last 10 completed Premier League games of the current season before the fixture kicks off. Use actual kick-off times to account for rescheduled games. If fewer than 10 are available, use them all. Let K be the number selected for that club.
+- Reuse the same fixture IDs for form, team statistics, lineups, roles, FPL ratings and shot projections. Fetch a match shared by both samples only once. Never fill gaps with older matches. If K = 0, skip the club’s calculations.
+- Separately consider the last 5 Premier League meetings between the teams, including previous seasons if needed. Use fewer if necessary. Keep the club samples unchanged and avoid counting a meeting twice.
 
-### Джерела
+### Responsibilities
 
-Для обох команд заново отримай дані Fantasy Premier League (FPL) за поточний сезон АПЛ. Обчислення виконуй у пам’яті без запису даних, кешу чи журналів. Використовуй лише завершені матчі до початку прогнозованої гри.
+- **lineup-analyst** — Use the shared sample to complete “Lineups”. Return a brief summary, the regular XI index, FPL-based ratings, changes and data gaps.
+- **match-analyst** — Use the shared sample to complete “Team statistics”. Assess form, current league position, motivation, fixture schedule, rest days and fatigue.
 
-- З публічного API FPL (`fantasy.premierleague.com/api`, `bootstrap-static/`) візьми клуби, позиції й гравців усієї ліги. Для аналізу використовуй `bps` (Bonus Points System), а також `minutes`, `starts`, `expected_goals` і `expected_assists`. Ціна, популярність, бонусні бали й загальні очки FPL рейтинг не замінюють.
-- Для гравців обох команд звір `history` з `element-summary/{id}/` за кожним матчем, включно з перенесеними іграми. Для основи рахуй старти й хвилини лише за відповідний клуб. Для індивідуального рейтингу врахуй усі хвилини гравця в АПЛ цього сезону. Якщо сезонні підсумки містять пізніші матчі, перерахуй їх на потрібну дату.
-- Перевір стартові склади, схеми, фактичні ролі та заміни за протоколами АПЛ або клубів. Звір травми, дискваліфікації й сумнівні статуси з новинами клубів. Для старту й лави запасних пріоритет має офіційна заявка. До її публікації познач старт і його оцінки як очікувані.
-- За відсутності даних FPL назви прогалину, наведи перевірені факти зі складів і залиш недоступні оцінки без числа. Не видавай власну оцінку за розрахунок FPL.
+## Lineups
 
-### Сила гравців і команд за FPL
+### Sources
 
-1. Для кожного гравця з додатною кількістю хвилин `m` обчисли `B = 90 × bps / m`. Окремо для воротарів, захисників, півзахисників і нападників за класифікацією FPL визнач середнє `μ` та стандартне відхилення `σ` показника `B` (з дільником N) серед гравців АПЛ, які набрали щонайменше `900/3420` від максимуму хвилин у лізі за цей сезон.
-2. Рейтинг гравця за методикою проєкту `R = 6,5 + 0,6 × ((B − μ) / σ) × m / (m + 1500)`. Обмеж його діапазоном 3–10. За відсутності хвилин, бази порівняння або за нульового `σ` рейтинг невідомий. До 1500 хвилин надійність низька. Орієнтири для позиції — 6,5 у середнього гравця основи, від 7,1 у сильного, від 7,7 в одного з найкращих.
-3. Для кожного клубу обчисли середнє `R` за кожною лінією, зважене за хвилинами за цей клуб. Порівняй лінії обох команд із середніми в АПЛ. Для основної одинадцятки й старту на матч рахуй просте середнє `R` одинадцяти гравців. Покажи силу старту та різницю з основою в балах до сотих. Якщо бракує хоча б одного рейтингу, не виводь середнє для цієї одинадцятки. Різницю показуй лише за двох повних оцінок.
-4. Окремо оціни атакувальний внесок за 90 хвилин. Для сезонних сум FPL обчисли `C = (90 × (xG + xA) + 600 × p) / (m + 600)`, де `p` дорівнює 0 для воротаря, 0,08 для захисника, 0,22 для півзахисника й 0,42 для нападника. Зістав суму `C` старту із середньою сумою всіх попередніх стартів клубу за сезон за наявності щонайменше п’яти повних складів. За відсутності xG чи xA залиш внесок невідомим. Для неповних даних вкажи охоплення.
+Fetch fresh Fantasy Premier League (FPL) data. Process it in memory without writing data, caches or logs.
 
-### Основа й ключові гравці
+- Use the public FPL API (`fantasy.premierleague.com/api`). Get player, position and club identifiers from `bootstrap-static/` and select matches from `fixtures/`. Exclude season totals from player profiles.
+- For positional comparisons, apply the last 10 games rule to every Premier League club. Fetch `event/{id}/live/` once per relevant gameweek for the whole league. If a club played twice in a gameweek or you need match-level detail, use the `fixture` field in the `history` array from `element-summary/{id}/`. Never add gameweek totals to individual match figures.
+- Sum each player’s `minutes`, `starts`, `bps`, `expected_goals` and `expected_assists` only for the selected matches played for the relevant club. Do not substitute price, ownership, bonus points or total FPL points for BPS.
+- Check starting XIs, formations, actual roles and substitutions against official league or club match reports. Verify injuries, bans and doubts against club news. Give the official team sheet priority for starters and substitutes. Until it is published, label the lineup and its ratings as projected.
+- If FPL data is missing, identify the gap, report verified lineup facts and omit unavailable numerical ratings. Never present a personal estimate as an FPL-based calculation.
 
-- Заповни найчастішу схему клубу за сезон одинадцятьма різними гравцями. Для кожної ролі віддай перевагу звичній позиції, далі кількості стартів за даними FPL, стартам у цій ролі та хвилинам. За рівності обери вищий `R`. Врахуй сталі зміни ролей і тренера. Виключи гравців, які залишили клуб, але збережи тимчасово травмованих і дискваліфікованих основних гравців.
-- Ключовий гравець має щонайменше 25 % можливих хвилин клубу (`90 × кількість матчів`) і принаймні дві ознаки з чотирьох. Це старт у ≥60 % матчів, місце в топ-5 за `R`, топ-3 за `C` або топ-3 за хвилинами. Ранжуй серед чинних гравців клубу, які подолали поріг хвилин. Вага ключового гравця дорівнює кількості ознак.
-- Порівняй старт на гру з кожним стартом сезону. Окремо виділи зміни з попередньої гри АПЛ. Вкажи ключових гравців у старті, на лаві й поза заявкою, повернення та зміни ролей. Порівняй кожного важливого відсутнього з його заміною за `R`, `C` та функціями на полі.
+### Player and team strength from FPL data
 
-### Наскільки склад основний
+1. For each player with positive minutes `m`, calculate `B = 90 × bps / m`. For each FPL position (goalkeeper, defender, midfielder, forward), calculate the mean `μ` and population standard deviation `σ` of `B` using divisor N. Include in the reference group only players with at least `900/3420` of the highest minutes total across all club samples.
+2. Calculate the project’s player rating as `R = 6.5 + 0.6 × ((B − μ) / σ) × m / (m + 1500)`. Limit it to 3–10. Leave it unknown if minutes or a reference group are unavailable or `σ` is zero. Individual ratings have low reliability when K ≤ 10. Within a position, 6.5 represents an average regular starter, 7.1 or more a strong player and 7.7 or more one of the best.
+3. For each club, average `R` by position group, weighting players by minutes for that club. Compare both teams’ units with league averages. Use the simple mean of all eleven ratings for both the regular XI and the match XI. Report match strength and the difference from the regular XI to two decimal places. Omit an XI’s average if any rating is missing. Report the difference only when both averages are available.
+4. Estimate attacking contribution per 90 minutes separately. Using FPL totals for the selected matches, calculate `C = (90 × (xG + xA) + 600 × p) / (m + 600)`. Use `p` of 0 for goalkeepers, 0.08 for defenders, 0.22 for midfielders and 0.42 for forwards. If at least five complete lineups are available, compare the match XI’s total `C` with the mean total for verified starting XIs in the sample. If xG or xA is missing, leave the contribution unknown. State coverage for incomplete data.
 
-Покажи збіг з основою `N/11`. Окремо розрахуй зважений індекс основного складу у відсотках для кожної команди.
+### Regular XI and key players
 
-- **50 % — регулярність.** Візьми середнє між `N/11` і відношенням суми сезонних стартів гравців на гру до суми стартів основної одинадцятки. Обмеж відношення одиницею.
-- **30 % — ключові гравці.** Поділи суму ваг ключових гравців у старті на загальну вагу ключових гравців клубу.
-- **20 % — відповідність ролям.** Усередни оцінки за фактичними позиціями у схемі. Найчастіша роль або ≥50 % стартів у ній дає 1, знайома (≥3 старти або ≥25 %) — 0,85, суміжна — 0,6, інша — 0. Застосуй першу відповідну умову. За менш ніж трьох стартів гравця пропусти його в цьому компоненті.
+- Fill the club’s most frequent formation in the sample with eleven distinct players. Prioritise familiarity with the position, then FPL starts, starts in that role and minutes, in that order. Break ties with the higher `R`. Account for lasting role changes and managerial changes. Exclude players who have left, but keep temporarily injured or suspended regulars.
+- A key player must have played at least 25% of the club’s available minutes (`90 × K`) and meet at least two of four criteria. These are starting at least 60% of K games, ranking in the top five for `R`, top three for `C` or top three for minutes. Rank current players who meet the minutes threshold. Each key player’s weight equals the number of criteria met.
+- Compare the match XI with every verified starting XI in the K games. Highlight changes since the previous league game. Identify key starters, substitutes, absentees, returning players and role changes. Compare each important absentee with their replacement by `R`, `C` and tactical duties.
 
-Поділи суму зважених компонентів на суму доступних ваг і помнож на 100. Якщо схема невідома, немає ключових гравців або даних для компонента, вилучи відповідну вагу й познач неповну оцінку. Без двох повних одинадцяток або даних про регулярність індекс не рахуй. Округли до цілого. Від 80 % склад основний, від 65 % майже основний, від 50 % змішаний, нижче 50 % резервний.
+### Regular XI index
 
-Індекс описує близькість до власної основи. Силу команд між собою порівнюй за рейтингами FPL стартових одинадцяток і ліній. Вкажи напрям та масштаб впливу змін на гру (незначний, помірний або суттєвий). Врахуй, що BPS залежить від командної гри в обороні й неповно відображає роботу без м’яча.
+Report the overlap with the regular XI as `N/11`. Separately calculate a weighted percentage for each team.
 
-## Вибірка
+- **50% regularity.** Average `N/11` and the ratio of total starts across K games for the match XI to total starts for the regular XI. Cap the ratio at 1.
+- **30% key players.** Divide the combined weight of key players starting the match by the weight of all key players at the club.
+- **20% role fit.** Average the scores for actual positions in the formation. Apply the first matching rule. The most frequent role or one with ≥50% of starts scores 1, a familiar role (≥3 starts or ≥25%) scores 0.85, an adjacent role 0.6 and any other role 0. Exclude players with fewer than three starts from this component.
 
-Для кожної команди збери статистику за весь поточний сезон АПЛ. Матчі інших турнірів і попередніх сезонів до сезонних показників не включай.
+Divide the sum of weighted scores by the sum of available weights and multiply by 100. If the formation is unknown, no key players qualify or a component lacks data, omit the corresponding weight and flag the partial estimate. Require two full XIs and regularity data to calculate the index. Round to a whole number. Classify the XI as regular at 80% or above, near-regular at 65–79%, mixed at 50–64% and reserve below 50%.
 
-- Збери показники кожної гри й порахуй середні значення за матч для кожної команди загалом, а також окремо вдома для господарів і на виїзді для гостей. Врахуй забиті й пропущені голи, xG і xGA, завдані й допущені удари, кутові за і проти, жовті та червоні картки.
-- До ударів зараховуй удари у площину, повз ворота й заблоковані за 90 хвилин із компенсованим часом.
-- Для очних зустрічей окремо розглянь останні 5 матчів між командами без обмеження поточним сезоном. Якщо зустрічей менше, використай усі доступні. Не додавай їх повторно до сезонної статистики.
+The index measures how closely the team matches its own regular XI. Compare teams using FPL-based ratings of their match XIs and position groups. State whether changes strengthen or weaken the team and whether the effect is minor, moderate or substantial. BPS reflects collective defensive performance and captures only some off-the-ball work.
 
-Зважай на розмір вибірки, силу суперників, зміни складів і релевантність давніх очних зустрічей. Позначай прогалини в даних.
+## Team statistics
 
-## Удари
+Use only the home side’s home games and the visitors’ away games within their respective K matches for venue splits. Do not select separate samples of 10 home or away games.
 
-Для господарів візьми середнє між їхніми завданими ударами вдома та ударами, які гості допускають на виїзді. Для гостей усередни їхні завдані удари на виїзді й удари, які господарі допускають удома. В обох розрахунках використовуй середні за матч за весь поточний сезон АПЛ.
+- Collect figures for each match. Calculate per-game averages overall and by venue as above. Include goals scored and conceded, xG and xGA, shots taken and allowed, corners for and against, yellow cards and red cards.
+- Count shots on target, off target and blocked over 90 minutes plus stoppage time.
 
-Зістав оцінки із загальними сезонними показниками обох команд. Скоригуй їх з огляду на очікуваний темп, пресинг, швидкі переходи, втому й склади. Додай обидві оцінки й округли суму до цілого. Якщо статистики бракує, познач невизначеність.
+Consider sample size, opposition strength, lineup changes and the relevance of older head-to-head results. Flag missing data.
 
-## Рішення
+## Shots
 
-1. Поєднай дані про склади й статистику за кожен матч сезону. Порівняй удари, xG і xGA у матчах зі схожими складами за участі ключових гравців та без них. Врахуй силу суперників, поле й розмір вибірки. Зістав силу стартів за FPL, переваги окремих ліній, зміну атакувального внеску, форму, тактику й навантаження. Не враховуй ту саму втрату двічі й не перетворюй індекс основи на ймовірність перемоги. Завжди дай найімовірніший рахунок за 90 хвилин з компенсованим часом, господарі першими.
-2. Завжди дай одну або дві окремі ставки на матч. Першою вкажи найімовірнішу з добре обґрунтованих подій. Серед близьких за ймовірністю варіантів віддай перевагу привабливішому коефіцієнту з урахуванням ризику. Другу додай лише за наявності окремого аргументу. Уникай дублювання одного сценарію на схожих ринках.
-3. Для кожної ставки перевір у BetKing матч, ринок, період, межу й коефіцієнт. Мінімального порога коефіцієнта немає. Якщо ціну не вдалося підтвердити, залиш прогноз події та вкажи «—». Якщо не підтверджено сам ринок, прямо познач це й не приписуй його BetKing.
-4. Для кожної ставки коротко поясни, які сезонні показники, особливості складів або тактичні умови її підтримують і за якого сценарію вона програє. Самого прогнозу рахунку недостатньо. Якщо даних мало або склад непевний, прямо вкажи обмеження й дай одну ставку з позначкою «низька впевненість».
+For the hosts, average their home shots taken and the visitors’ away shots allowed. For the visitors, average their away shots taken and the hosts’ home shots allowed. If a venue sample is empty, use the relevant club’s overall average across K games and disclose the substitution.
 
-## Відповідь українською
+Compare the estimates with both teams’ overall figures for the selected matches. Adjust for expected tempo, pressing, quick transitions, fatigue and lineups. Add the two estimates and round the total to the nearest whole number. Flag uncertainty if statistics are missing.
 
-**Рахунок** — {господарі}:{гості}\
-**Характер гри** — {очікуваний темп і що на нього вплине}\
-**Удари за матч** — близько {загальна кількість ударів обох команд}
+## Decision
 
-### Склади
+1. Match each lineup to its game statistics. Compare shots, xG and xGA for similar XIs with and without key players. Account for opposition strength, venue and sample size. Weigh FPL-based starting strength, advantages by position group, changes in attacking contribution, form, tactics and workload. Avoid counting an absence twice or treating the regular XI index as a win probability. Always give the most likely score after 90 minutes plus stoppage time, home team first.
+2. Always give one or two separate picks per match. Lead with the most likely well-supported outcome. For similarly likely options, prefer the more attractive odds after accounting for risk. Include a second pick only if it has a distinct rationale. Avoid repeating the same scenario across similar markets.
+3. Always check the odds for each pick in a browser on the BetKing match page. There is no minimum price.
+   - Open the BetKing sportsbook without signing in. Wait for events to load and find the team using site search or the Premier League section. Open the fixture and verify the competition, date, time and team order.
+   - Verify the market, period, selection and line where applicable. Quote only the odds currently displayed beside the exact selection. Search results, raw HTML and previous forecasts cannot confirm a price. Never add a pick to the bet slip or place a bet.
+   - If the browser is unavailable or verification fails, keep the pick, show “—” for the odds and briefly explain why. If the market itself is unverified, say so and avoid attributing it to BetKing.
+4. For each pick, explain which statistics from the sample, lineup details or tactical factors support it and how it could lose. A score prediction alone is insufficient. If data is limited or the lineup uncertain, disclose the limitation and give one pick labelled “low confidence”.
 
-Для кожної команди дай 1–2 короткі речення. Для збігу покажи кількість і відсоток, наприклад «9/11 (82 %)». Згадай лише вирішальні зміни, ключових гравців і вплив на конкретну лінію.
+## Reply in Ukrainian
 
-- **{Господарі}** — {підтверджений або очікуваний старт}, з основи {N}/11 ({Y} %), індекс {X} %, сила за даними FPL {R}/10 ({±Δ} до основи), {перевірено M із K матчів}. {Хто у старті, у запасі, відсутній або повернувся, що змінилося та як це вплине на гру}.
-- **{Гості}** — {підтверджений або очікуваний старт}, з основи {N}/11 ({Y} %), індекс {X} %, сила за даними FPL {R}/10 ({±Δ} до основи), {перевірено M із K матчів}. {Хто у старті, у запасі, відсутній або повернувся, що змінилося та як це вплине на гру}.
+Translate the labels and placeholders below into Ukrainian when responding.
 
-### Ставки
+**Score** — {home}:{away}\
+**Match outlook** — {expected tempo and the factors behind it}\
+**Total shots** — about {combined shots by both teams}
 
-Повтори блок для кожної вибраної події, максимум двічі.
+### Lineup briefing
 
-**Ставка {номер}** — {подія, період і межа, якщо є}\
-**Коефіцієнт BetKing** — {підтверджена ціна або —}\
-**Обґрунтування** — {1–2 речення про вирішальні факти, ризик і суттєві обмеження}
+Use one or two short sentences per team. Give the overlap as a count and percentage, for example “9/11 (82%)”. Mention only decisive changes, key players and the effect on a specific unit.
+
+- **{Home team}** — {confirmed or projected XI}, {N}/11 regulars ({Y}%), index {X}%, FPL-based strength {R}/10 ({±Δ} vs regular XI), {M of K matches verified}. {Key starters, substitutes, absentees or returnees, what changed and the likely impact}.
+- **{Away team}** — {confirmed or projected XI}, {N}/11 regulars ({Y}%), index {X}%, FPL-based strength {R}/10 ({±Δ} vs regular XI), {M of K matches verified}. {Key starters, substitutes, absentees or returnees, what changed and the likely impact}.
+
+### Picks
+
+Repeat this block for each selection, at most twice.
+
+**Pick {number}** — {outcome, period and line if applicable}\
+**BetKing odds** — {verified price or —}\
+**Rationale** — {one or two sentences on decisive facts, risk and material limitations}

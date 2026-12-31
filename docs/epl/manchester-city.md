@@ -1,18 +1,18 @@
 # Manchester City
 
-АПЛ 2026/27 · Enzo Maresca
+Premier League 2026/27 · Enzo Maresca
 
-Тривале [володіння](../tactics/possession.md). Команда часто виводить Голанда на удар.
+City sustain long spells of [possession](../tactics/possession.md) and often create shooting chances for Haaland.
 
-## Як грає команда
+## How they play
 
-Під час атаки [4-2-3-1](../tactics/4-2-3-1.md) може перетворитися на 2-3-5. Широкі гравці розтягують оборону, а партнери обабіч форварда відкриваються між лініями.
+In attack, the [4-2-3-1](../tactics/4-2-3-1.md) can become a 2-3-5. Wide players stretch the defence while the players either side of the striker find space between the lines.
 
-## Взаємодія із суперником
+## Matchup
 
-Коли обидва центральні захисники стежать за Голандом, простір під удар може з’явитися у гравця, який набігає з глибини.
+When both centre-backs track Haaland, a late runner from midfield may find room to shoot.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи доходять до форварда простріли з близької відстані?
-- Чи повертає трійка за лінією атаки м’яч після виносів?
+- Do low crosses reach the striker close to goal?
+- Do the three players behind the front line recover clearances?

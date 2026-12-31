@@ -1,15 +1,15 @@
-# Контроль м’яча
+# Possession
 
-Гравці створюють кілька варіантів короткої передачі навколо м’яча. Пас назад може виманити суперника, а переведення на інший фланг дає вільному партнеру час для прийому.
+Players offer several short passing options around the ball. A back-pass can draw opponents out and a switch can give an unmarked team-mate time to receive.
 
-## Як виникає момент
+## How chances develop
 
-Коли суперник виходить із лінії, гравець між лініями скидає м’яч третьому партнеру. Той отримує його обличчям до воріт і може віддати пас у штрафний.
+When an opponent steps out of line, a player between the lines lays the ball off to a third player. Facing goal, that player can pass into the box.
 
-## Як відповідає суперник
+## How opponents respond
 
-За [високого пресингу](high-press.md) втрата біля своїх воріт особливо небезпечна. Проти [низького блоку](low-block.md) тривалі серії передач можуть проходити далеко від воріт.
+A [high press](high-press.md) makes turnovers near the team’s own goal especially dangerous. Against a [low block](low-block.md), long passing sequences can unfold far from goal.
 
-## Що перевірити
+## What to check
 
-Як часто володіння приводить до входу в штрафний і удару? Хто залишається за м’ячем для зупинки контратаки?
+How often does possession lead to a box entry and a shot? Who stays behind the ball to stop a counter-attack?

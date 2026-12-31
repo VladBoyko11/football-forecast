@@ -1,18 +1,18 @@
 # Newcastle United
 
-АПЛ 2026/27 · Matthias Jaissle
+Premier League 2026/27 · Matthias Jaissle
 
-Швидка [вертикальна гра](../tactics/direct-play.md). Слабке місце — захист на стандартах.
+Newcastle play [quickly and directly](../tactics/direct-play.md) through the lines. Defending set pieces is a weakness.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) після відбору пріоритет має пас уперед. Швидкість переходу залежить від того, чи відкривається партнер за спиною найближчого опорника.
+After a regain in a [4-2-3-1](../tactics/4-2-3-1.md), Newcastle look forward first. The speed of the transition depends on a player getting free behind the nearest holding midfielder.
 
-## Взаємодія із суперником
+## Matchup
 
-Проти [низького блоку](../tactics/low-block.md) форвард може приймати м’яч спиною до воріт. Тоді потрібен другий гравець для скидки й удару з ходу.
+Against a [low block](../tactics/low-block.md), the striker may receive with his back to goal. A second player needs to arrive for a lay-off and a first-time shot.
 
-## Що перевірити перед матчем
+## What to check
 
-- Скільки вертикальних передач закінчуються входом у штрафний?
-- Чи вдається закрити підбір після кутових суперника?
+- How many forward passes lead to entries into the box?
+- Can Newcastle win second balls when defending corners?

@@ -1,18 +1,18 @@
 # Tottenham Hotspur
 
-АПЛ 2026/27 · Roberto De Zerbi
+Premier League 2026/27 · Roberto De Zerbi
 
-[Контроль м’яча](../tactics/possession.md) короткими пасами. Вразливий до високого пресингу.
+Spurs control [possession](../tactics/possession.md) through short passes but are vulnerable to a high press.
 
-## Як грає команда
+## How they play
 
-У [4-2-3-1](../tactics/4-2-3-1.md) опорники пропонують короткий пас і виманюють суперника. Мета розіграшу — знайти десятку за спиною гравця, який пішов у пресинг.
+In a [4-2-3-1](../tactics/4-2-3-1.md), the holding midfielders offer short options and draw opponents forward. The aim is to find the No. 10 behind the pressing player.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник тисне на м’яч і водночас перекриває десятку, пас назад воротарю може стати єдиним виходом. Важлива наявність вільного гравця на дальньому фланзі.
+If opponents pressure the ball while screening the No. 10, passing back to the goalkeeper may be the only escape. A free player on the far side becomes important.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи приймає десятка м’яч із можливістю розвернутися?
-- Як часто втрати біля власних воріт одразу ведуть до удару суперника?
+- Can the No. 10 turn on receiving the ball?
+- How often do turnovers near goal lead directly to an opposition shot?

@@ -1,15 +1,15 @@
-# Стандартні положення
+# Set pieces
 
-На кутових, штрафних і довгих аутах розрізняй першу передачу, боротьбу за м’яч і продовження після виносу. Для прямого штрафного окремо оціни позицію та виконавця.
+At corners, free kicks and long throws, distinguish the delivery, the first challenge and play after the clearance. For direct free kicks, assess the location and the taker separately.
 
-## Як виникає момент
+## How chances develop
 
-Ривок до ближньої стійки може звільнити дальню. За короткого розіграшу вихід захисника до м’яча відкриває кут для подачі або передачі назад під удар.
+A near-post run can free space at the far post. At a short corner, a defender stepping out can open an angle for a cross or cutback.
 
-## Як відповідає суперник
+## How opponents respond
 
-Проти зонного захисту важливо, хто атакує проміжок між зонами. За персональної опіки простеж, чи губить захисник свого гравця під час перехресних ривків.
+Against zonal marking, watch who attacks the gaps between zones. Against man-marking, check whether defenders lose their runners when attackers cross paths.
 
-## Що перевірити
+## What to check
 
-Хто подає з кожного боку, хто виграє перший контакт і хто б’є після підбору? Перевір також, чи є страхування від [контратаки](counter-attack.md).
+Who delivers from each side, who wins the first contact and who shoots from second balls? Check the cover against a [counter-attack](counter-attack.md) as well.

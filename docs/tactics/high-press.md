@@ -1,15 +1,15 @@
-# Високий пресинг
+# High press
 
-Команда тисне біля чужих воріт. Сигналом може бути пас назад, невдалий прийом або передача до бічної лінії. Найближчий гравець атакує м’яч, партнери закривають варіанти пасу.
+The team applies pressure near the opposition goal. A back-pass, poor touch or pass towards the touchline can trigger the press. The nearest player closes down the ball while others cut off passing options.
 
-## Як виникає момент
+## How chances develop
 
-Відбір перед штрафним дозволяє пробити до того, як захист відновить позиції. Вимушений винос теж корисний, якщо команда забирає підбір.
+Winning the ball near the box can lead to a shot before the defence resets. Forcing a clearance also helps if the pressing side wins the second ball.
 
-## Як відповідає суперник
+## How opponents respond
 
-[Довгий пас](direct-play.md) за першу лінію або розіграш через воротаря відкриває простір у центрі. Якщо захист залишається глибоко, між лініями виникає розрив.
+A [long pass](direct-play.md) over the first line or a move through the goalkeeper can open the centre. If the defence stays deep, a gap appears between the lines.
 
-## Що перевірити
+## What to check
 
-Чи весь блок виходить одночасно? Зістав частоту високих відборів на початку й наприкінці гри з відпочинком і замінами.
+Does the whole team step up together? Compare early and late high regains in light of rest days and substitutions.

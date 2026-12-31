@@ -1,18 +1,18 @@
 # Coventry City
 
-АПЛ 2026/27 · Frank Lampard
+Premier League 2026/27 · Frank Lampard
 
-[Пряма гра](../tactics/direct-play.md), швидкий вихід у штрафний. Вразливий перший пас під тиском.
+Coventry use [direct play](../tactics/direct-play.md) to reach the box quickly. Their first pass is vulnerable under pressure.
 
-## Як грає команда
+## How they play
 
-Воротар довгою передачею шукає форварда або вільний фланг. Після відбору крайній гравець може одразу прискоритися за спину захиснику.
+The goalkeeper looks long for the striker or an open flank. After a regain, a wide player can immediately run behind the full-back.
 
-## Взаємодія із суперником
+## Matchup
 
-У [4-2-3-1](../tactics/4-2-3-1.md) дистанція між десяткою й нападником визначає, хто підбере скидку. Якщо суперник забирає підбір, наступна атака знову йде на ворота «Ковентрі».
+In a [4-2-3-1](../tactics/4-2-3-1.md), the gap between the No. 10 and the striker determines who collects the knockdown. If opponents win it, Coventry have to defend again.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи встигає партнер під першу верхову дуель?
-- Чи змушує пресинг воротаря вибивати м’яч без адресата?
+- Is a team-mate close enough to support the first aerial duel?
+- Does the press force the goalkeeper to clear without a target?

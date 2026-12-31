@@ -1,15 +1,15 @@
-# Низький блок
+# Low block
 
-Команда збирає більшість гравців біля свого штрафного, скорочує відстані між лініями й спрямовує атаки суперника на фланги. Так можуть захищатися і [5-4-1](5-4-1.md), і [4-4-2](4-4-2.md).
+Most players gather near their own box, narrow the gaps between lines and force opponents wide. Both [5-4-1](5-4-1.md) and [4-4-2](4-4-2.md) can work this way.
 
-## Як виникає момент
+## How chances develop
 
-Після відбору потрібен адресат попереду. Якщо форвард утримує перший пас, крайні гравці отримують час вийти в [контратаку](counter-attack.md).
+After a regain, the team need an outlet. A striker who holds up the first pass gives wide players time to launch a [counter-attack](counter-attack.md).
 
-## Як відповідає суперник
+## How opponents respond
 
-Швидке переведення й простріл назад змушують захисників розвертатися. Заблоковані подачі можуть давати супернику кутові та повторні атаки.
+A quick switch and a cutback force defenders to turn. Blocked crosses can lead to corners and repeat attacks.
 
-## Що перевірити
+## What to check
 
-Зістав удари здалеку й із центру штрафного. В обох групах перевір, скільки ударів заблоковано. Чи виходить захист після виносу, щоб закрити підбір?
+Compare long shots with shots from the centre of the box. How many in each group are blocked? Does the defence step out after clearances to challenge for second balls?

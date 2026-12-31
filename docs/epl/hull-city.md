@@ -1,18 +1,18 @@
 # Hull City
 
-АПЛ 2026/27 · Sergej Jakirovic
+Premier League 2026/27 · Sergej Jakirovic
 
-Глибокий захист і [довгі передачі](../tactics/direct-play.md). Покладається на воротаря, мало створює.
+Hull defend deep and play [long passes](../tactics/direct-play.md). They rely on their goalkeeper and create few chances.
 
-## Як грає команда
+## How they play
 
-У [5-4-1](../tactics/5-4-1.md) форвард часто сам приймає довгий пас. Варіант [5-3-2](../tactics/5-3-2.md) додає другого адресата попереду, але вимагає більших зміщень від трійки в центрі.
+In a [5-4-1](../tactics/5-4-1.md), the striker often receives long passes alone. A [5-3-2](../tactics/5-3-2.md) adds a second target but asks the midfield three to cover more ground laterally.
 
-## Взаємодія із суперником
+## Matchup
 
-Якщо суперник швидко повертає винесений м’яч, п’ятірка залишається біля воріт. Навіть виграна верхова дуель тоді дає лише коротку паузу.
+If opponents recycle clearances quickly, the back five stay pinned near goal. Even winning an aerial duel offers only brief relief.
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи є підтримка в радіусі скидки форварда?
-- Які удари доводиться відбивати воротарю — з дистанції чи після передач уздовж воріт?
+- Is anyone close enough to collect the striker’s knockdown?
+- Does the goalkeeper face long shots or finishes from passes across goal?

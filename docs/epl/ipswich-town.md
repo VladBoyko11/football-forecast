@@ -1,18 +1,18 @@
 # Ipswich Town
 
-АПЛ 2026/27 · Sone Aluko
+Premier League 2026/27 · Sone Aluko
 
-Стиль ще формується. Складно проти [високого пресингу](../tactics/high-press.md) й контролю м’яча.
+Ipswich are still developing their style. They struggle against a [high press](../tactics/high-press.md) and teams that control possession.
 
-## Як грає команда
+## How they play
 
-Після зміни тренера зістав кілька матчів нового штабу. Окремо визначай розташування під час розіграшу від воріт і після переходу до оборони.
+After a managerial change, compare several matches under the new staff. Identify the shape at goal kicks separately from the defensive shape after a turnover.
 
-## Взаємодія із суперником
+## Matchup
 
-Проти команди, що довго тримає м’яч, перевір, чи вдається після відбору вийти з власної третини. Серія виносів під тиском ще не свідчить про свідому [пряму гру](../tactics/direct-play.md).
+Against teams that keep the ball, check whether Ipswich can escape their own third after a regain. Repeated clearances under pressure alone do not establish a preference for [direct play](../tactics/direct-play.md).
 
-## Що перевірити перед матчем
+## What to check
 
-- Чи повторюється вибір короткого або довгого пасу за різного рахунку?
-- Хто підтримує нападника, коли суперник закриває центр?
+- Do they make the same choice between short and long passes at different scorelines?
+- Who supports the striker when opponents close the centre?

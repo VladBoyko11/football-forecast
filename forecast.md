@@ -11,7 +11,7 @@ Research both teams in one pass per topic. Work independently. If delegation is 
 ### Responsibilities
 
 - **lineup-analyst** — Use the shared sample to complete “Lineups”. Return a brief summary, the regular XI index, FPL-based ratings, changes and data gaps.
-- **match-analyst** — Use the shared sample to complete “Team statistics”. Assess form, current league position, motivation, fixture schedule, rest days and fatigue.
+- **match-analyst** — Use the shared sample to complete “Team statistics”. Assess form, current league position, motivation, fixture schedule, rest days and fatigue. Check the referee separately as described below.
 
 ## Lineups
 
@@ -59,6 +59,12 @@ Use only the home side’s home games and the visitors’ away games within thei
 
 Consider sample size, opposition strength, lineup changes and the relevance of older head-to-head results. Flag missing data.
 
+## Referee
+
+- For every fixture, verify the appointed on-field referee against the latest official Premier League or PGMOL announcement, including any replacements. If unconfirmed, report this and make no referee-specific adjustment.
+- Use completed Premier League matches officiated by that referee in the current season before kick-off. Report the sample size and compare fouls, yellow cards, red cards and penalties awarded per game with league averages for the same period. For relevant lines, check hit rates using the bookmaker’s settlement rules where possible.
+- Before ranking picks, weigh the referee’s tendencies alongside both teams’ discipline, playing styles and expected match tempo. Explain any material effect on market choice, line and estimated probability, especially for cards, fouls and penalties. Avoid double-counting shared games. Give small samples and rare events little weight and flag missing data.
+
 ## Shots
 
 For the hosts, average their home shots taken and the visitors’ away shots allowed. For the visitors, average their away shots taken and the hosts’ home shots allowed. If a venue sample is empty, use the relevant club’s overall average across K games and disclose the substitution.
@@ -68,15 +74,16 @@ Compare the estimates with both teams’ overall figures for the selected matche
 ## Decision
 
 1. Match each lineup to its game statistics. Compare shots, xG and xGA for similar XIs with and without key players. Account for opposition strength, venue and sample size. Weigh FPL-based starting strength, advantages by position group, changes in attacking contribution, form, tactics and workload. Avoid counting an absence twice or treating the regular XI index as a win probability. Always give the most likely score after 90 minutes plus stoppage time, home team first.
-2. For every match, compare singles and same-match BetKing Bet Builder combinations in one ranking. Consider combinations such as over 1.5 goals AND over 6.5 corners in regular time. Choose markets and lines based on the match analysis.
+2. For every match, compare singles and same-match BetKing Bet Builder combinations in one ranking. Review the available markets for this fixture, including results, goals, corners, shots, shots on target and cards, both match and team totals. Compare alternative lines against the sample distribution, venue splits, projected lineups and expected tempo. Distinguish shots from shots on target and yellow cards from all cards or booking points. Choose lines individually without a default threshold or combination.
    - Assess how likely all legs are to win together. Check how often they occurred together in the same sample games when data permits. Account for how the score and tempo affect each leg. Never assume independence or multiply individual probabilities or odds.
-   - For each of the three picks, report your own estimated chance of winning as a whole percentage, even when odds are unavailable. Base it on match statistics, lineups and the expected match scenario. Estimate it independently of bookmaker odds. For a Bet Builder, give one joint probability for all legs winning together.
-   - Give the three strongest distinct picks in descending order, with no quota by type. Each combination counts as one pick. Lead with the most likely well-supported outcome. For similarly likely options, prefer the more attractive odds after accounting for risk. Avoid repeating one scenario through similar lines or a combination and its individual legs.
-3. Use [Chrome DevTools MCP](AGENTS.md) to check candidate odds on the BetKing match page before finalising the ranking. There is no minimum price.
+   - For each ranked pick, report your own estimated chance of winning as a whole percentage. Base it on match statistics, lineups and the expected match scenario. Estimate it independently of bookmaker odds. For a Bet Builder, give one joint probability for all legs winning together.
+   - Give up to three of the strongest distinct picks in descending order, with no quota by type. Each combination counts as one pick. Lead with the most likely well-supported outcome. For similarly likely options, prefer the more attractive odds after accounting for risk. Avoid repeating one scenario through similar lines or a combination and its individual legs.
+3. Use [Chrome DevTools MCP](AGENTS.md) to check candidate odds on the BetKing match page before finalising the ranking. Recommend only verified decimal odds of 1.20 or higher for the complete pick. Apply the threshold to the combined price for a Bet Builder.
+   - Use the `$chrome-devtools-check` skill when available, with a separate tab and explicit `pageId` for each parallel fixture. If the skill is unavailable, use Chrome DevTools MCP directly.
    - Open the BetKing sportsbook without signing in. Wait for events to load and find the team using site search or the Premier League section. Open the fixture and verify the competition, date, time and team order.
    - Verify the market, period, selection and line where applicable. Quote only the odds currently displayed beside the exact selection. Search results, raw HTML and previous forecasts cannot confirm a price. Never add a pick to the bet slip or place a bet.
-   - Use the Bet Builder preview to verify that all legs are allowed together without adding anything to the bet slip. Exclude incompatible combinations. Quote only the single combined price displayed for all exact legs. If compatibility cannot be verified, flag it explicitly and prefer a similarly strong verified option.
-   - If Chrome DevTools MCP is unavailable or verification fails, keep the pick, show “—” for the odds and briefly explain why. If the market itself is unverified, say so and avoid attributing it to BetKing.
+   - Use the Bet Builder preview to verify that all legs are allowed together without adding anything to the bet slip. Exclude incompatible combinations. Quote only the single combined price displayed for all exact legs. Exclude combinations without verified compatibility and a verified combined price.
+   - If Chrome DevTools MCP is unavailable or verification fails, explain the gap and omit unverified picks. If fewer than three qualify, give only those that qualify.
 4. For each pick, explain which statistics from the sample, lineup details or tactical factors support it and how it could lose. A score prediction alone is insufficient. If data is limited or the lineup uncertain, disclose the limitation and label each affected pick “low confidence”.
 
 ## Reply in Ukrainian
@@ -85,6 +92,7 @@ Translate the labels and placeholders below into Ukrainian when responding.
 
 **Score** — {home}:{away}\
 **Match outlook** — {expected tempo and the factors behind it}\
+**Referee** — {name or unconfirmed, sample size, relevant comparison with league averages and impact on picks}\
 **Total shots** — about {combined shots by both teams}
 
 ### Lineup briefing
@@ -96,9 +104,9 @@ Use one or two short sentences per team. Give the overlap as a count and percent
 
 ### Top 3 picks for this match
 
-Repeat this block for ranks 1, 2 and 3 in order.
+Repeat this block for each qualifying pick in rank order.
 
 **Pick #{rank}** — {single or Bet Builder} · {each selection with period and line, joined by AND}\
 **Estimated win probability** — {your estimate for the whole pick}%\
-**BetKing odds** — {verified price for the whole pick or —}\
+**BetKing odds** — {verified price of at least 1.20 for the whole pick}\
 **Rationale** — {decisive facts, main risk and material limitations. For a combination, explain why all legs can win together and which is most at risk.}

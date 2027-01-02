@@ -1,0 +1,447 @@
+{
+  "updated": "2026-12-28",
+  "news": [
+    {
+      "date": "2026-12-27",
+      "event": "Coventry 1-3 Chelsea, 27 December 2026",
+      "title": "Joao Pedro hat-trick sinks Coventry at home, Mason-Clark scores late",
+      "source": "Goal",
+      "url": "https://www.goal.com/en-us/news/frank-lampard-coventry-city-chelsea-joao-pedro-hat-trick/blt54600edfe6dd9d67",
+      "outlets": 8,
+      "about": [
+        "team",
+        "Ephron Mason-Clark"
+      ],
+      "impact": -1,
+      "why": "A fourth league match without a win, though Lampard defended the effort and put the defeat down to the quality of Chelsea's attackers."
+    },
+    {
+      "date": "2026-12-27",
+      "event": "Yirenkyi suspended after fifth league booking",
+      "title": "Yirenkyi banned for the Brentford match after a stoppage-time booking",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+      "outlets": 3,
+      "about": [
+        "Caleb Yirenkyi"
+      ],
+      "impact": -1,
+      "why": "A stoppage-time card with the match already lost rules the midfielder out of an important home game, soon after his return from an ankle injury."
+    },
+    {
+      "date": "2026-12-27",
+      "event": "Rudoni shoulder injury, December 2026",
+      "title": "Lampard: Rudoni has severe shoulder bone bruise, hopes for Brentford return",
+      "source": "Goal",
+      "url": "https://www.goal.com/en-in/news/lampard-admits-the-bitter-truth-as-chelsea-star-reveals-the-secret-behind-joao-pedro-s-form/bltf8cd2dec68d48b61",
+      "outlets": 5,
+      "about": [
+        "Jack Rudoni"
+      ],
+      "impact": -1,
+      "why": "The team's top scorer stayed on the bench against Chelsea, and his readiness for the next match is only a hope."
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Coventry plans for the January 2027 window",
+      "title": "Coventry plan January signings, with an experienced striker the priority",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window",
+      "outlets": 3,
+      "about": [
+        "team"
+      ],
+      "impact": 1,
+      "why": "The club intends to back Lampard in the survival fight and does not intend to sell Rudoni."
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Haji Wright returns to partial team training",
+      "title": "Haji Wright trains more with the team after thigh injury",
+      "source": "LiveScore",
+      "url": "https://www.livescore.com/en/news/football/more/lampard-on-rudoni-injury-worry-and-wrights-return-hayters/",
+      "outlets": 3,
+      "about": [
+        "team"
+      ],
+      "impact": 1,
+      "why": "A forward who has missed the whole season is getting closer while the attack is short of options, although there is no return date."
+    },
+    {
+      "date": "2026-12-22",
+      "event": "Ellis Simms January transfer interest",
+      "title": "Simms reportedly wanted by West Ham and Wolves in January",
+      "source": "Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/coventry-city/transfer-talk/news/two-championship-promotion-contenders-admirers-of-coventrys-simms_611645.html",
+      "outlets": 4,
+      "about": [
+        "Ellis Simms"
+      ],
+      "impact": -1,
+      "why": "With a contract ending in the summer and few minutes, the striker is reportedly likely to leave."
+    },
+    {
+      "date": "2026-12-19",
+      "event": "Bournemouth 1-1 Coventry, 19 December 2026",
+      "title": "Sakamoto saved a draw at Bournemouth in the 89th minute",
+      "source": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4798163/matchweek-16-saturday-what-we-learned",
+      "outlets": 3,
+      "about": [
+        "Tatsuhiro Sakamoto"
+      ],
+      "impact": 1,
+      "why": "The first away point in three months came six days after the thrashing by Villa, and Lampard said he was proud of the response."
+    },
+    {
+      "date": "2026-12-17",
+      "event": "Awoniyi ankle injury, November 2026",
+      "title": "Lampard expects Awoniyi back no earlier than February",
+      "source": "LiveScore",
+      "url": "https://www.livescore.com/en/news/football/premier-league/coventry-city-striker-set-to-be-out-until-at-least-february-hayters/",
+      "outlets": 2,
+      "about": [
+        "Taiwo Awoniyi"
+      ],
+      "impact": -2,
+      "why": "An ankle tendon injury stopped the striker just as he was gaining momentum and leaves the attack short through the winter."
+    },
+    {
+      "date": "2026-12-13",
+      "event": "Coventry 0-6 Aston Villa, 13 December 2026",
+      "title": "Aston Villa scored six without reply at Coventry's ground",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/coventry-city-vs-aston-villa/7639191650982603232",
+      "outlets": 3,
+      "about": [
+        "team"
+      ],
+      "impact": -2,
+      "why": "Lampard publicly criticised the last twenty minutes, when the team went under."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "Manchester United 3-1 Coventry, 5 December 2026",
+      "title": "Coventry lose 1:3 at Old Trafford after a long protest delay",
+      "source": "NBC Sports",
+      "url": "https://www.nbcsports.com/soccer/live/manchester-united-vs-coventry-live-updates-score-goals-highlights-stats-2026-december-5",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "Three goals conceded in half an hour stopped the lift from the Ipswich win against a direct rival at the bottom."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "Coventry 2-0 Ipswich, 1 December 2026",
+      "title": "Thomas-Asante's first Premier League goals brought victory over Ipswich",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/coventry-city-vs-ipswich-town/559568",
+      "outlets": 5,
+      "about": [
+        "Brandon Thomas-Asante"
+      ],
+      "impact": 2,
+      "why": "The striker's brace won a match Lampard had called season-defining and opened a six-point gap to the relegation zone."
+    },
+    {
+      "date": "2026-11-28",
+      "event": "Leeds 3-0 Coventry, 28 November 2026",
+      "title": "Lampard says Coventry switched off in 3:0 defeat at Leeds",
+      "source": "TEAMtalk",
+      "url": "https://www.teamtalk.com/leeds-united/leeds-coventry-city-elland-road-frank-lampard-verdict",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "The coach said the team fell below its usual energy and that both first-half goals were its own errors."
+    },
+    {
+      "date": "2026-11-25",
+      "event": "Lampard rules out Rudoni sale",
+      "title": "Lampard on Leeds and Newcastle interest in Rudoni: \"going nowhere\"",
+      "source": "TEAMtalk",
+      "url": "https://www.teamtalk.com/leeds-united/jack-rudoni-transfer-farke-learn-instant-response-january-dream-lampard-strong-stance",
+      "outlets": 3,
+      "about": [
+        "Jack Rudoni"
+      ],
+      "impact": 1,
+      "why": "The coach publicly backed his most productive player and told him to use the interest as fuel."
+    },
+    {
+      "date": "2026-11-21",
+      "event": "Coventry 3-2 Crystal Palace, 21 November 2026",
+      "title": "Late own goal gives Coventry a 3:2 win over Palace",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/coventry-city-vs-crystal-palace/7087006116038406232",
+      "outlets": 4,
+      "about": [
+        "Tatsuhiro Sakamoto",
+        "Taiwo Awoniyi"
+      ],
+      "impact": 2,
+      "why": "A second home win in a row over a relegation rival lifted the team to 13th, with goals from Sakamoto and Awoniyi."
+    },
+    {
+      "date": "2026-11-14",
+      "event": "Japan 3-2 Brazil, 14 November 2026",
+      "title": "Sakamoto scores stoppage-time winner for Japan against Brazil",
+      "source": "beIN Sports",
+      "url": "https://www.beinsports.com/en-au/football/friendlies/articles/japan-stuns-brazil-with-late-friendly-winner-2026-11-14",
+      "outlets": 6,
+      "about": [
+        "Tatsuhiro Sakamoto"
+      ],
+      "impact": 1,
+      "why": "A winner off the bench for his country confirmed the best spell of his season."
+    },
+    {
+      "date": "2026-11-11",
+      "event": "Manchester City plan new Mfuni contract",
+      "title": "Manchester City reportedly plan a new contract for on-loan Mfuni",
+      "source": "TEAMtalk",
+      "url": "https://www.teamtalk.com/manchester-city/stephen-mfuni-deal-versatile-defender-flourishing-coventry",
+      "outlets": 2,
+      "about": [
+        "Stephen Mfuni"
+      ],
+      "impact": 1,
+      "why": "Regular football at Coventry has raised the 18-year-old's standing with his parent club, according to TEAMtalk."
+    },
+    {
+      "date": "2026-11-06",
+      "event": "Everton 3-1 Coventry, 6 November 2026",
+      "title": "Lampard criticises VAR after three disputed calls in Everton defeat",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13609067/everton-3-1-coventry-frank-lampard-says-var-didnt-do-its-job-after-three-incidents-went-against-sky-blues-in-premier-league-defeat",
+      "outlets": 5,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "The team lost a lead and felt wronged after penalty appeals involving Yirenkyi and Awoniyi were rejected."
+    },
+    {
+      "date": "2026-10-31",
+      "event": "Coventry 3-1 Sunderland, 31 October 2026",
+      "title": "Coventry beat Sunderland 3:1 and leave the relegation zone",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13606096/coventry-3-1-sunderland-frank-lampards-side-climb-out-of-premier-league-relegation-zone-with-win-over-rock-bottom-black-cats",
+      "outlets": 4,
+      "about": [
+        "Tatsuhiro Sakamoto",
+        "Taiwo Awoniyi",
+        "Jack Rudoni"
+      ],
+      "impact": 2,
+      "why": "Three attackers scored in one match, including a first Premier League goal for Sakamoto, and Lampard praised the approach."
+    },
+    {
+      "date": "2026-10-24",
+      "event": "Coventry 0-1 Fulham, 24 October 2026",
+      "title": "Late Bobb goal sends Coventry down to 19th",
+      "source": "Irish Examiner",
+      "url": "https://www.irishexaminer.com/sport/soccer/arid-41928639.html",
+      "outlets": 4,
+      "about": [
+        "team"
+      ],
+      "impact": -1,
+      "why": "Lampard admitted a lack of zip in the final third after a second defeat in a row."
+    },
+    {
+      "date": "2026-10-12",
+      "event": "Coventry 4-1 Newcastle, 12 October 2026",
+      "title": "Coventry beat Newcastle 4:1 and left the relegation zone",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/coventry-city-vs-newcastle-united/report/6150385348226459232",
+      "outlets": 3,
+      "about": [
+        "Jack Rudoni",
+        "Sidiki Cherif",
+        "Ellis Simms",
+        "Stephen Mfuni"
+      ],
+      "impact": 2,
+      "why": "The first home league win of the season had four different scorers, and Lampard called it a complete performance."
+    }
+  ],
+  "archive": [
+    {
+      "event": "After the loan Coventry bought Rushworth from Brighton",
+      "date": "2026-08-04",
+      "title": "After the loan Coventry bought Rushworth from Brighton",
+      "source": "Goal",
+      "url": "https://www.goal.com/en-us/lists/coventry-city-complete-club-record-deal-carl-rushworth-brighton/bltd39970e8e944ecd5",
+      "outlets": 6,
+      "about": [
+        "Carl Rushworth"
+      ],
+      "impact": 2,
+      "why": "The club confirmed its trust in the goalkeeper who helped win the Championship."
+    },
+    {
+      "event": "Dasilva delivered the first Premier League win in 25 years",
+      "date": "2026-09-19",
+      "title": "Dasilva delivered the first Premier League win in 25 years",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/nottingham-forest-vs-coventry-city/559492",
+      "outlets": 5,
+      "about": [
+        "Jay Dasilva",
+        "Carl Rushworth"
+      ],
+      "impact": 2,
+      "why": "A goal from goalkeeper Rushworth's pass brought Coventry their first points of the season and ended the goalless run in the Premier League."
+    },
+    {
+      "event": "Awoniyi's sending-off and a 0:5 home defeat to Brighton",
+      "date": "2026-09-13",
+      "title": "Awoniyi's sending-off and a 0:5 home defeat to Brighton",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/coventry-vs-brighton/559477",
+      "outlets": 4,
+      "about": [
+        "Taiwo Awoniyi"
+      ],
+      "impact": -2,
+      "why": "The team remained bottom with no points or goals, and the striker let his teammates down by leaving them a man short."
+    },
+    {
+      "event": "After securing promotion to the Premier League, Coventry won the Championship",
+      "date": "2026-04-21",
+      "title": "After securing promotion to the Premier League, Coventry won the Championship",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/11710/13534639/coventry-city-5-1-portsmouth-sky-blues-seal-championship-title-after-seeing-off-pompey",
+      "outlets": 3,
+      "about": [
+        "team"
+      ],
+      "impact": 2,
+      "why": "The title, after a win over Portsmouth, gave the players a shared reason to be proud of the season."
+    },
+    {
+      "event": "Frank Lampard signed a contract until 2029",
+      "date": "2026-06-30",
+      "title": "Frank Lampard signed a contract until 2029",
+      "source": "Sky Sports",
+      "url": "https://www.skysports.com/football/news/13559326/frank-lampard-coventry-city-head-coach-signs-new-deal-until-2029-ahead-of-premier-league-return",
+      "outlets": 6,
+      "about": [
+        "team"
+      ],
+      "impact": 1,
+      "why": "The players were preparing for the return to the top flight with the coach who had taken them there."
+    }
+  ],
+  "players": {
+    "Carl Rushworth": {
+      "news": 1,
+      "health": 0,
+      "why": "The permanent move after his loan and the assist for the Forest winner remain his main personal news. There is nothing newer about him, and the heavy defeats by Villa and Chelsea temper the mark. Available, no data on fatigue."
+    },
+    "Bobby Thomas": {
+      "news": 0,
+      "health": 0,
+      "why": "No recent personal news that changes the score. Available and playing full matches, freshness not confirmed."
+    },
+    "Ethan Pinnock": {
+      "news": 0,
+      "health": 0,
+      "why": "No recent personal news. Available, and the drop in his level is already counted separately."
+    },
+    "Milan van Ewijk": {
+      "news": 0,
+      "health": 0,
+      "why": "Football365 lists him among players whose contracts reportedly end in 2027 but notes confusion about the length, so this stays neutral. Available, starting every match since his hamstring problem in the autumn.",
+      "url": "https://www.football365.com/news/best-footballers-players-out-of-contract-in-summer-2027"
+    },
+    "Jack Rudoni": {
+      "news": 1,
+      "health": -1,
+      "why": "Lampard publicly refused to sell him, and Sky Sports reports the same position from the club. A severe bone bruise on the shoulder operated on in the summer kept him on the bench against Chelsea. Fantasy no longer flags him, but the coach only hopes to have him ready for Brentford.",
+      "url": "https://www.goal.com/en-in/news/lampard-admits-the-bitter-truth-as-chelsea-star-reveals-the-secret-behind-joao-pedro-s-form/bltf8cd2dec68d48b61"
+    },
+    "Jay Dasilva": {
+      "news": 0,
+      "health": 0,
+      "why": "His winner at Forest is now more than three months old, and there is no recent personal news. Available, no data on freshness."
+    },
+    "Tatsuhiro Sakamoto": {
+      "news": 2,
+      "health": 0,
+      "why": "After the equaliser at Bournemouth Lampard called him special and a role model, and said he believes contract talks are under way. He also scored a late winner for Japan against Brazil. Available, no data on fatigue.",
+      "url": "https://www.goal.com/jp/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/tatsuhiro-sakamoto-lampard-coventry-transfer-202612134/blt4dc33891bdacbedb"
+    },
+    "Stephen Mfuni": {
+      "news": 1,
+      "health": 0,
+      "why": "Lampard has praised him publicly, and Manchester City reportedly want to give him a new contract. Available, no data on fatigue.",
+      "url": "https://www.goal.com/en/originals/stephen-mfuni-man-city-sensation-inspired-josko-gvardiol-coventry-premier-league-survival/blta927b7bf8f5c84ea"
+    },
+    "Matt Grimes": {
+      "news": 0,
+      "health": 0,
+      "why": "He is still listed as club captain, and there are no public comments about his reduced playing time. Available, the lack of minutes is already counted in his role.",
+      "url": "https://www.premierleague.com/en/news/4706912/premier-league-club-captains-for-202627-season/"
+    },
+    "Brandon Thomas-Asante": {
+      "news": 1,
+      "health": 0,
+      "why": "His brace beat Ipswich, and he came off the bench to set up the goal against Chelsea. Available, no data on fatigue."
+    },
+    "Victor Torp": {
+      "news": 0,
+      "health": 0,
+      "why": "No recent personal news. Available, and his regular starts are already counted in his role."
+    },
+    "Caleb Yirenkyi": {
+      "news": -1,
+      "health": 0,
+      "why": "A fifth league booking, confirmed by [Fox Sports](https://www.foxsports.com/soccer/caleb-marfo-yirenkyi-player), rules him out against Brentford, and he can return at Liverpool. He has recovered from the ankle injury that cost him matches in November and December."
+    },
+    "Taiwo Awoniyi": {
+      "news": 0,
+      "health": -2,
+      "why": "Goals against Sunderland and Palace and warm words from Lampard balance the sending-off in September. The tendon injury in his ankle keeps him out until February at the earliest."
+    },
+    "Sidiki Cherif": {
+      "news": 0,
+      "health": 0,
+      "why": "His goal against Newcastle is the only notable personal news. He started against Chelsea but was replaced after 57 minutes. Available."
+    },
+    "Ephron Mason-Clark": {
+      "news": 1,
+      "health": -1,
+      "why": "Scored against Chelsea as a substitute, and Lampard hopes it lifts his confidence. The coach also said he has had a few minor injuries this season.",
+      "url": "https://www.goal.com/en-in/news/lampard-admits-the-bitter-truth-as-chelsea-star-reveals-the-secret-behind-joao-pedro-s-form/bltf8cd2dec68d48b61"
+    },
+    "Ellis Simms": {
+      "news": -1,
+      "health": 0,
+      "why": "West Ham and Wolves are reportedly interested, his contract ends in the summer, and a January sale is considered likely. Available, the lack of starts is not explained by health."
+    },
+    "Kaine Kesler-Hayden": {
+      "news": -1,
+      "health": 0,
+      "why": "Sheffield United reportedly want him on loan because he hardly plays, although Coventry may resist. Available after a hamstring injury, but full readiness cannot be judged from three minutes.",
+      "url": "https://www.livescore.com/en/news/football/team/coventry-city/daily/thursday-coventry-city-daily-news-20261217/"
+    }
+  },
+  "team": {
+    "dressing_room": {
+      "mark": 1,
+      "why": "Lampard has a contract until 2029 and defended the players' effort after the Chelsea defeat. The team had responded to the 0:6 against Villa with a draw at Bournemouth, and no public conflict was found.",
+      "url": "https://www.goal.com/en-us/news/frank-lampard-coventry-city-chelsea-joao-pedro-hat-trick/blt54600edfe6dd9d67"
+    },
+    "pressure": {
+      "mark": -1,
+      "why": "Coventry are 16th, three points above the relegation zone, after four league matches without a win. Lampard says a difficult season was always likely, and the club is looking at January signings.",
+      "url": "https://www.livescore.com/en/news/football/premier-league/frank-lampard-suggests-coventry-need-more-premier-league-experience-after-chelsea-defeat-football-muse/"
+    }
+  },
+  "conclusion": "Morale is steady but fragile: Coventry are 16th and have gone four league matches without a win, conceding 13 goals in them. Trust in Lampard holds it up, along with the late draw at Bournemouth and Sakamoto, whom the coach publicly calls a role model. The heavy defeats and the absences weigh on it: Awoniyi is out until at least February, Yirenkyi is suspended against Brentford, and Rudoni's shoulder is still a worry. Simms and Kesler-Hayden are the least settled because of reported January interest and a lack of minutes. The home match against Brentford on 30 December, Rudoni's return and January signings could change the mood soon."
+}
